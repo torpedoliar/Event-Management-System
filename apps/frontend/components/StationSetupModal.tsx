@@ -103,26 +103,26 @@ export default function StationSetupModal({ isOpen, onComplete, existingConfig }
 
   return (
     <div
-      className="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+      className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-label={existingConfig ? 'Pengaturan Station' : 'Setup Station Baru'}
       onClick={(e) => { if (e.target === e.currentTarget) handleClose(); }}
     >
-      <div className="surface-elevated max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-panel">
+      <div className="surface-elevated max-w-lg w-full max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] flex flex-col overflow-hidden shadow-panel">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-brand-border flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-brand-primary/10 rounded-lg flex items-center justify-center">
-              <svg className="w-6 h-6 text-brand-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-b border-brand-border flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 bg-brand-primary/10 rounded-lg flex items-center justify-center shrink-0">
+              <svg className="w-5 h-5 sm:w-6 sm:h-6 text-brand-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
               </svg>
             </div>
-            <div>
-              <h2 className="text-xl font-bold text-brand-text">
+            <div className="min-w-0">
+              <h2 className="text-lg sm:text-xl font-bold text-brand-text truncate">
                 {existingConfig ? 'Pengaturan Station' : 'Setup Station Baru'}
               </h2>
-              <p className="text-sm text-brand-textMuted">
+              <p className="text-xs sm:text-sm text-brand-textMuted truncate">
                 Konfigurasi identitas dan mode offline
               </p>
             </div>
@@ -133,6 +133,7 @@ export default function StationSetupModal({ isOpen, onComplete, existingConfig }
               size="sm"
               onClick={handleClose}
               aria-label="Tutup"
+              className="shrink-0"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -142,7 +143,7 @@ export default function StationSetupModal({ isOpen, onComplete, existingConfig }
         </div>
 
         {/* Body */}
-        <div className="px-6 py-6 space-y-6">
+        <div className="px-4 py-4 sm:px-6 sm:py-6 space-y-5 overflow-y-auto min-h-0 flex-1">
           {/* Intro explanation */}
           <div className="bg-brand-primary/5 border border-brand-primary/10 rounded-lg p-4">
             <div className="flex gap-3">
@@ -177,21 +178,16 @@ export default function StationSetupModal({ isOpen, onComplete, existingConfig }
           </div>
 
           {/* Station ID Display */}
-          <div className="bg-brand-bg/50 rounded-lg p-4 border border-brand-border">
-            <div className="flex items-center gap-2 mb-1">
-              <label className="text-xs font-medium text-brand-textDim">
-                Station ID (Otomatis)
-              </label>
-              <div className="group relative">
-                <HelpCircle size={12} className="text-brand-textDim cursor-help" />
-                <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-2 bg-brand-bgElevated border border-brand-border rounded-lg text-xs text-brand-text shadow-panel w-56 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity z-10">
-                  ID unik untuk perangkat ini. Dibuat otomatis — Anda tidak perlu mengubahnya. Digunakan sistem untuk membedakan data check-in antar perangkat.
-                </div>
-              </div>
-            </div>
-            <code className="text-xs text-brand-textMuted break-all">
+          <div className="bg-brand-bg/50 rounded-lg p-3.5 sm:p-4 border border-brand-border">
+            <label className="block text-xs font-medium text-brand-textDim mb-1">
+              Station ID (Otomatis)
+            </label>
+            <code className="text-xs text-brand-textMuted break-all block">
               {stationId}
             </code>
+            <p className="mt-1.5 text-[11px] text-brand-textDim leading-relaxed">
+              ID unik perangkat untuk membedakan data check-in antar stasiun.
+            </p>
           </div>
 
           {/* Offline Mode Toggle */}
@@ -243,7 +239,7 @@ export default function StationSetupModal({ isOpen, onComplete, existingConfig }
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 border-t border-brand-border flex justify-end gap-3">
+        <div className="px-4 py-3.5 sm:px-6 sm:py-4 border-t border-brand-border flex justify-end gap-3 shrink-0">
           {existingConfig ? (
             <Button
               variant="ghost"

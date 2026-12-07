@@ -976,7 +976,8 @@
   .kiosk-event-meta {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
     font-size: 0.75rem;
     color: #71717a;
     font-variant-numeric: tabular-nums;
@@ -1140,6 +1141,16 @@
     object-fit: cover;
     flex: none;
     background: #1e1e2a;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    color: #52525b;
+  }
+  .kiosk-result-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
   .kiosk-result-photo.is-empty {
     display: grid;
@@ -1194,7 +1205,9 @@
     display: flex;
     align-items: center;
     gap: 0.7rem;
-    margin-bottom: clamp(0.8rem, 1.6vw, 1.2rem);
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    margin-bottom: clamp(0.9rem, 1.8vw, 1.25rem);
   }
   .kiosk-stamp-icon {
     width: 2.5rem;
@@ -1219,7 +1232,7 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .kiosk-stamp-main { display: flex; align-items: flex-end; gap: 1.25rem; }
+  .kiosk-stamp-main { display: flex; align-items: center; gap: 1.25rem; }
   .kiosk-stamp-text { flex: 1; min-width: 0; }
   .kiosk-stamp-name {
     font-size: clamp(1.6rem, 3.4vw, 2.5rem);
@@ -1246,7 +1259,12 @@
     color: color-mix(in oklab, var(--tone) 20%, #a1a1aa);
     max-width: 52ch;
   }
-  .kiosk-stamp-table { text-align: right; flex: none; }
+  .kiosk-stamp-table {
+    text-align: right;
+    flex: none;
+    padding-left: 1.1rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+  }
   .kiosk-stamp-table span {
     display: block;
     font-size: 0.7rem;
@@ -1288,17 +1306,57 @@
 @keyframes kiosk-drain { from { transform: scaleX(1); } to { transform: scaleX(0); } }
 
 @media (max-width: 640px) {
-  .kiosk-bar { gap: 0.5rem; padding: 0.7rem 1rem; }
-  .kiosk-event-name { white-space: normal; font-size: 0.85rem; }
-  .kiosk-bar-right .kiosk-link { display: none; }
-  .kiosk-field { height: 3.6rem; padding: 0 0.9rem; gap: 0.65rem; }
+  .kiosk-bar { gap: 0.6rem; padding: 0.75rem 1rem; }
+  .kiosk-event { width: 100%; }
+  .kiosk-event-name { white-space: normal; font-size: 0.9rem; }
+  .kiosk-divider { display: none; }
+  .kiosk-bar-right {
+    width: 100%;
+    gap: 0.5rem;
+    justify-content: flex-start;
+  }
+  .kiosk-bar-right .kiosk-link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.45rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+    font-size: 0.74rem;
+    color: #a1a1aa;
+  }
+  .kiosk-operator { margin-left: auto; }
+  .kiosk-field { height: 3.5rem; padding: 0 0.9rem; gap: 0.65rem; }
   .kiosk-kbd { display: none; }
   /* Primary action owns a full row; secondary actions share the next. */
   .kiosk-actions { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
   .kiosk-actions > :first-child { grid-column: 1 / -1; }
-  .kiosk-stamp-main { flex-direction: column; align-items: flex-start; gap: 0.6rem; }
-  .kiosk-stamp-table { text-align: left; }
-  .kiosk-stamp-table strong { font-size: 3.25rem; }
+  .kiosk-stamp-main {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.85rem;
+  }
+  .kiosk-stamp-text:first-child { grid-column: 1 / -1; }
+  .kiosk-stamp-table {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding: 0.65rem 0.9rem;
+    border-left: 0;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .kiosk-stamp-table strong { font-size: 2rem; line-height: 1; }
+  .kiosk-stamp-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    gap: 0.5rem;
+  }
+  .kiosk-stamp-actions > * { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1346,10 +1404,16 @@
     display: grid;
     place-items: center;
     padding: 1rem;
-    background: rgba(0, 0, 0, 0.72);
-    backdrop-filter: blur(3px);
+    overflow-y: auto;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(4px);
   }
-  .kiosk-overlay .kiosk-stamp { max-width: 44rem; }
+  .kiosk-overlay .kiosk-stamp {
+    max-width: 44rem;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+  }
 
   .kiosk-stamp-media {
     flex: none;
@@ -1360,7 +1424,6 @@
     background: rgba(255, 255, 255, 0.05);
     display: grid;
     place-items: center;
-    align-self: flex-start;
   }
   .kiosk-stamp-media img { width: 100%; height: 100%; object-fit: cover; }
   .kiosk-stamp-photo-empty { color: #52525b; }
@@ -1424,9 +1487,12 @@
 }
 
 @media (max-width: 640px) {
-  .kiosk-overlay { padding: 0.5rem; align-items: end; }
-  .kiosk-overlay .kiosk-stamp { max-width: 100%; }
-  .kiosk-stamp-media { width: 3.5rem; height: 3.5rem; }
+  .kiosk-overlay { padding: 0.75rem; place-items: center; }
+  .kiosk-overlay .kiosk-stamp {
+    max-width: 100%;
+    max-height: calc(100dvh - 1.5rem);
+  }
+  .kiosk-stamp-media { width: 3.75rem; height: 3.75rem; }
 }
 
 @layer components {
@@ -1440,7 +1506,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
     margin-bottom: 0.5rem;
     font-size: 0.78rem;
     color: #71717a;

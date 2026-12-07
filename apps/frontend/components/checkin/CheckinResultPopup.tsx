@@ -86,7 +86,7 @@ export default function CheckinResultPopup({
           </div>
 
           <div className="kiosk-stamp-text">
-            <p className="kiosk-stamp-name">{guest.name}</p>
+            <p className="kiosk-stamp-name break-words">{guest.name}</p>
             <p className="kiosk-stamp-meta">
               <span className="gid">{guest.guestId}</span>
               {guest.company && <span>· {guest.company}</span>}

@@ -92,7 +92,7 @@ export default function ConnectionStatusIndicator({ className = '', onShowQueue,
       {/* Main Indicator */}
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className={`inline-flex items-center gap-2 px-3 py-2 rounded-lg border transition-all hover:shadow-md ${getStatusBg()}`}
+        className={`inline-flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-lg border transition-all hover:shadow-md ${getStatusBg()}`}
       >
         {getStatusIcon()}
         <span className="text-sm font-medium text-brand-text">
@@ -115,7 +115,7 @@ export default function ConnectionStatusIndicator({ className = '', onShowQueue,
 
       {/* Expanded Panel */}
       {isExpanded && (
-        <div className="absolute top-full mt-2 right-0 w-80 surface-elevated shadow-panel z-50">
+        <div className="fixed inset-x-3 top-28 sm:inset-x-auto sm:absolute sm:top-full sm:mt-2 sm:right-0 sm:w-80 max-h-[75dvh] overflow-y-auto surface-elevated shadow-panel z-50">
           <div className="p-4 space-y-3">
             {/* Status Header */}
             <div className="flex items-center gap-3 pb-3 border-b border-brand-border">

@@ -29,7 +29,7 @@ export function Modal({ open, onClose, title, children, className, footer, descr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto animate-fadeIn"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -38,22 +38,25 @@ export function Modal({ open, onClose, title, children, className, footer, descr
     >
       <div
         ref={panelRef}
-        className={cn('bg-brand-surface border border-brand-border w-full max-w-md rounded-2xl shadow-panel overflow-hidden animate-scaleIn', className)}
+        className={cn(
+          'bg-brand-surface border border-brand-border w-full max-w-md max-h-[calc(100dvh-1.5rem)] sm:max-h-[90dvh] flex flex-col rounded-2xl shadow-panel overflow-hidden animate-scaleIn',
+          className,
+        )}
         onClick={(e) => e.stopPropagation()}
       >
         {(title || description) && (
-          <div className="flex items-start justify-between gap-4 border-b border-brand-border p-5">
-            <div className="space-y-1">
-              {title && <div id="modal-title" className="text-lg font-semibold text-brand-text">{title}</div>}
-              {description && <div id="modal-desc" className="text-sm text-brand-textMuted">{description}</div>}
+          <div className="flex items-start justify-between gap-3 border-b border-brand-border p-4 sm:p-5 shrink-0">
+            <div className="space-y-1 min-w-0">
+              {title && <div id="modal-title" className="text-base sm:text-lg font-semibold text-brand-text break-words">{title}</div>}
+              {description && <div id="modal-desc" className="text-xs sm:text-sm text-brand-textMuted break-words">{description}</div>}
             </div>
             <Button variant="ghost" size="sm" onClick={onClose} aria-label="Tutup" className="shrink-0 -mr-2">
               <X size={18} />
             </Button>
           </div>
         )}
-        <div className="p-5">{children}</div>
-        {footer && <div className="border-t border-brand-border p-5">{footer}</div>}
+        <div className="p-4 sm:p-5 overflow-y-auto min-h-0 flex-1">{children}</div>
+        {footer && <div className="border-t border-brand-border p-4 sm:p-5 shrink-0">{footer}</div>}
       </div>
     </div>
   );

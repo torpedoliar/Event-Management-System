@@ -129,22 +129,22 @@ export function PhotoCaptureModal({
         </div>
         <canvas ref={canvasRef} className="hidden" />
 
-        <div className="flex gap-3 justify-center">
+        <div className="flex gap-3">
           {!capturedPhoto ? (
             <>
-              <Button variant="outline" onClick={onClose}>
+              <Button variant="outline" className="flex-1" onClick={onClose}>
                 <X size={18} /> Batal
               </Button>
-              <Button onClick={onCapture}>
+              <Button className="flex-1" onClick={onCapture}>
                 <Camera size={18} /> Ambil Foto
               </Button>
             </>
           ) : (
             <>
-              <Button variant="outline" onClick={onRetake}>
+              <Button variant="outline" className="flex-1" onClick={onRetake}>
                 <Camera size={18} /> Ulangi
               </Button>
-              <Button onClick={onUpload} loading={uploading}>
+              <Button className="flex-1" onClick={onUpload} loading={uploading}>
                 {!uploading && <CheckCircle size={18} />}
                 {uploading ? 'Menyimpan...' : 'Simpan Foto'}
               </Button>

@@ -19,7 +19,7 @@ export function EventChangeBanner({
   if (!message) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-[100] max-w-md p-4 rounded-xl bg-brand-warning/20 border border-brand-warning/30 backdrop-blur-xl">
+    <div className="fixed bottom-3 inset-x-3 sm:inset-x-auto sm:bottom-4 sm:right-4 z-[100] sm:max-w-md p-3.5 sm:p-4 rounded-xl bg-brand-warning/20 border border-brand-warning/30 backdrop-blur-xl">
       <div className="flex items-start gap-3">
         <div className="flex-1 text-sm text-brand-warning">{message}</div>
         <button
@@ -44,7 +44,7 @@ export function PendingSyncBanner({
   if (count === null) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 z-[100] max-w-md p-4 rounded-xl bg-brand-info/20 border border-brand-info/30 backdrop-blur-xl">
+    <div className="fixed bottom-3 inset-x-3 sm:inset-x-auto sm:bottom-4 sm:left-4 z-[100] sm:max-w-md p-3.5 sm:p-4 rounded-xl bg-brand-info/20 border border-brand-info/30 backdrop-blur-xl">
       <div className="flex items-start gap-3">
         <div className="flex-1 text-sm text-brand-info">
           Anda masih memiliki {count} antrean sinkronisasi dari event sebelumnya. Harap pastikan

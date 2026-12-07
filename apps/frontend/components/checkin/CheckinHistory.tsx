@@ -12,14 +12,14 @@ import type { Guest } from '@/lib/checkin/types';
  */
 export default function CheckinHistory({ history }: { history: Guest[] }) {
   return (
-    <div className="relative z-10 px-4 pb-6 flex justify-center">
-      <div className="w-full max-w-3xl surface-elevated p-4 md:p-6">
-        <div className="mb-4 flex items-center justify-between">
+    <div className="relative z-10 kiosk-results-wrap pb-8">
+      <div className="w-full surface-elevated p-4 md:p-5">
+        <div className="mb-4 flex items-center justify-between gap-2">
           <div className="font-semibold flex items-center gap-2 text-brand-text">
-            <Clock size={18} className="text-brand-primary" />
-            Riwayat Check-in Terbaru
+            <Clock size={18} className="text-brand-primary shrink-0" />
+            <span>Riwayat Check-in Terbaru</span>
           </div>
-          <span className="text-xs text-brand-textMuted">{history.length} tamu</span>
+          <span className="text-xs text-brand-textMuted shrink-0">{history.length} tamu</span>
         </div>
 
         {!history.length && (
@@ -34,9 +34,9 @@ export default function CheckinHistory({ history }: { history: Guest[] }) {
             {history.map((h) => (
               <div
                 key={h.id}
-                className="flex items-center gap-3 rounded-xl border border-brand-border surface-interactive p-3 hover:shadow-gold transition-all"
+                className="flex items-center gap-3 rounded-xl border border-brand-border surface-interactive p-3 hover:shadow-gold transition-all min-w-0"
               >
-                <div className="h-12 w-12 rounded-lg bg-brand-text/5 overflow-hidden flex-shrink-0">
+                <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-lg bg-brand-text/5 overflow-hidden flex-shrink-0">
                   {h.photoUrl ? (
                     <img
                       src={toApiUrl(h.photoUrl)}
@@ -52,13 +52,17 @@ export default function CheckinHistory({ history }: { history: Guest[] }) {
                 <div className="min-w-0 flex-1">
                   <div className="font-medium text-brand-text truncate">{h.name}</div>
                   <div className="text-xs text-brand-textMuted truncate flex items-center gap-1.5">
-                    <span className="font-mono text-brand-primary/70">{h.guestId}</span>
-                    <span>•</span>
-                    <span>{h.tableLocation}</span>
+                    <span className="font-mono text-brand-primary/70 shrink-0">{h.guestId}</span>
+                    {h.tableLocation && (
+                      <>
+                        <span>•</span>
+                        <span className="truncate">{h.tableLocation}</span>
+                      </>
+                    )}
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <div className="text-xs text-brand-success font-medium">#{h.queueNumber}</div>
+                  <div className="text-xs text-brand-success font-medium font-mono">#{h.queueNumber}</div>
                 </div>
               </div>
             ))}

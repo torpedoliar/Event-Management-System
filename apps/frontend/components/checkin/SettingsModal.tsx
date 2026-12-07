@@ -107,12 +107,12 @@ export default function SettingsModal({
 
           <Button
             variant="outline"
-            className="w-full justify-start text-brand-text"
+            className="w-full justify-start h-auto py-3 text-left text-brand-text whitespace-normal"
             onClick={onDownloadGuests}
             loading={downloadingGuests}
           >
-            <Users size={18} />
-            <span className="text-left">
+            <Users size={18} className="shrink-0" />
+            <span className="text-left min-w-0">
               <span className="block font-medium">Download data tamu</span>
               <span className="block text-xs text-brand-textMuted font-normal">
                 Simpan ke perangkat untuk pencarian offline
@@ -122,11 +122,11 @@ export default function SettingsModal({
 
           <Button
             variant="outline"
-            className="w-full justify-start text-brand-danger border-brand-danger/30 hover:bg-brand-danger/10"
+            className="w-full justify-start h-auto py-3 text-left text-brand-danger border-brand-danger/30 hover:bg-brand-danger/10 whitespace-normal"
             onClick={onClearCache}
           >
-            <Trash2 size={18} />
-            <span className="text-left">
+            <Trash2 size={18} className="shrink-0" />
+            <span className="text-left min-w-0">
               <span className="block font-medium">Hapus cache lokal</span>
               <span className="block text-xs text-brand-textMuted font-normal">
                 Hapus semua data tamu tersimpan di perangkat ini

@@ -14,29 +14,30 @@ export default function ScanHistory({ logs }: { logs: ScanLogItem[] }) {
   if (logs.length === 0) return null;
 
   return (
-    <div className="mt-4 surface-elevated p-4 text-sm max-h-48 overflow-y-auto">
-      <div className="flex items-center gap-2 mb-3">
-        <h3 className="text-brand-text font-semibold">Riwayat Scan</h3>
-        <div className="group relative">
-          <HelpCircle size={13} className="text-brand-textDim cursor-help" />
-          <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-3 py-2 bg-brand-bgElevated border border-brand-border rounded-lg text-xs text-brand-text shadow-panel w-64 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-opacity z-10">
-            Log scan terakhir. Warna hijau = berhasil, kuning = sudah check-in, merah =
-            error/tidak ditemukan.
-          </div>
+    <div className="mt-4 surface-elevated p-3.5 sm:p-4 text-sm max-h-52 overflow-y-auto">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div className="flex items-center gap-2">
+          <h3 className="text-brand-text font-semibold">Riwayat Scan</h3>
+          <HelpCircle size={13} className="text-brand-textDim" aria-hidden="true" />
         </div>
+        <span className="text-[11px] text-brand-textDim">
+          Hijau = masuk · Kuning = duplikat · Merah = gagal
+        </span>
       </div>
       <ul className="space-y-2">
         {logs.map((log) => (
           <li
             key={log.id}
-            className="flex justify-between items-center bg-brand-bgSubtle px-3 py-2 rounded-lg"
+            className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-3 bg-brand-bgSubtle px-3 py-2 rounded-lg"
           >
-            <div className="flex gap-3">
-              <span className="text-brand-textMuted">{log.timestamp.toLocaleTimeString()}</span>
-              <strong className="text-brand-text">{log.guestIdOrName}</strong>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <span className="text-xs font-mono text-brand-textMuted shrink-0">
+                {log.timestamp.toLocaleTimeString()}
+              </span>
+              <strong className="text-brand-text truncate">{log.guestIdOrName}</strong>
             </div>
             <span
-              className={`font-medium ${
+              className={`text-xs sm:text-sm font-medium break-words sm:text-right ${
                 log.status === 'SUCCESS'
                   ? 'text-brand-success'
                   : log.status === 'DUPLICATE'
