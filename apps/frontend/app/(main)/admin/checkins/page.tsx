@@ -101,8 +101,8 @@ export default function AdminCheckinHistoryPage() {
   const [error, setError] = useState<string | null>(null);
   const { addEventListener, removeEventListener } = useSSE();
 
-  const load = useCallback(async () => {
-    setLoading(true);
+  const load = useCallback(async (silent = false) => {
+    if (!silent) setLoading(true);
     setError(null);
     try {
       const [sortBy, sortOrder] = sortOption.split(':');
@@ -126,7 +126,7 @@ export default function AdminCheckinHistoryPage() {
     } catch (e: any) {
       setError(e?.message || 'Gagal memuat riwayat check-in');
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   }, [page, pageSize, q, tableFilter, sortOption]);
 
@@ -136,9 +136,23 @@ export default function AdminCheckinHistoryPage() {
 
   useEffect(() => {
     const onChange = () => {
-      load();
+      load(true);
     };
-    const events = ['checkin', 'uncheckin', 'guest-update', 'event_change', 'sync_complete'];
+    const events = [
+      'checkin',
+      'uncheckin',
+      'guest-update',
+      'guest_created_souvenir',
+      'souvenir_given',
+      'souvenir_removed',
+      'souvenir_reset',
+      'prize_draw',
+      'prize_reset',
+      'prize_collected',
+      'prize_uncollected',
+      'event_change',
+      'sync_complete',
+    ];
     events.forEach((ev) => addEventListener(ev, onChange));
     return () => {
       events.forEach((ev) => removeEventListener(ev, onChange));
@@ -163,7 +177,7 @@ export default function AdminCheckinHistoryPage() {
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <Button variant="secondary" size="sm" onClick={load} disabled={loading}>
+            <Button variant="secondary" size="sm" onClick={() => load()} disabled={loading}>
               <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
               Refresh
             </Button>
