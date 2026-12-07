@@ -12,6 +12,7 @@ import Alert from '@/components/ui/Alert';
 import CheckinAnalyticsPanel, {
   type CheckinAnalyticsData,
 } from '@/components/checkin/CheckinAnalyticsPanel';
+import ReportExportButtons from '@/components/ReportExportButtons';
 import {
   BarChart3,
   Building2,
@@ -229,6 +230,7 @@ export default function AdminCheckinHistoryPage() {
               <BarChart3 size={15} />
               {showCharts ? 'Sembunyikan Grafik' : 'Tampilkan Grafik'}
             </Button>
+            <ReportExportButtons onError={(msg) => setError(msg)} />
             <Button variant="secondary" size="sm" onClick={() => load()} disabled={loading}>
               <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
               Refresh

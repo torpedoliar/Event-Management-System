@@ -1,7 +1,7 @@
 import { Injectable, LoggerService as NestLoggerService } from '@nestjs/common';
 import * as winston from 'winston';
 import DailyRotateFile from 'winston-daily-rotate-file';
-import { join } from 'path';
+import { basename, join } from 'path';
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync } from 'fs';
 
 export interface LogEntry {
@@ -139,10 +139,12 @@ export class LoggerService implements NestLoggerService {
   }
 
   getLogContent(filename: string, options: { lines?: number; level?: string; search?: string } = {}): LogEntry[] {
+    if (!filename) return [];
+    const safeName = basename(filename);
     const { lines = 100, level, search } = options;
-    const filepath = join(this.logsDir, filename);
-    
-    if (!existsSync(filepath) || !filename.endsWith('.log')) {
+    const filepath = join(this.logsDir, safeName);
+
+    if (!existsSync(filepath) || !safeName.endsWith('.log')) {
       return [];
     }
 

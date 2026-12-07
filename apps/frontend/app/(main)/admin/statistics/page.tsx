@@ -13,6 +13,7 @@ import CompanyStatsChart from '@/components/CompanyStatsChart';
 import CheckinAnalyticsPanel, {
   type CheckinAnalyticsData,
 } from '@/components/checkin/CheckinAnalyticsPanel';
+import ReportExportButtons from '@/components/ReportExportButtons';
 import {
   Bar,
   BarChart,
@@ -215,6 +216,7 @@ export default function StatisticsPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <ReportExportButtons onError={(msg) => setError(msg)} />
               <Button variant="secondary" size="sm" onClick={() => fetchAllData(false)} disabled={refreshing}>
                 <RefreshCw size={15} className={refreshing ? 'animate-spin' : ''} />
                 Refresh
