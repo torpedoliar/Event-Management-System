@@ -13,7 +13,7 @@ import {
   UseInterceptors,
   Patch,
   Request,
-  UnauthorizedException,
+  ForbiddenException,
   BadRequestException,
 } from '@nestjs/common';
 import { FileInterceptor } from '@nestjs/platform-express';
@@ -796,7 +796,8 @@ export class GuestsController {
     // Verify password
     const isValidPassword = await this.auth.verifyPasswordById(adminId, body.password);
     if (!isValidPassword) {
-      throw new UnauthorizedException('Password salah');
+      // Gunakan 403 agar frontend apiFetch tidak menganggap salah password sebagai sesi JWT kadaluwarsa (401).
+      throw new ForbiddenException('Password salah');
     }
 
     // Proceed with uncheckin (includes audit logging)

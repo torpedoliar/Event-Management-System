@@ -73,6 +73,14 @@ export class GuestsService {
     return where;
   }
 
+  private buildOrderBy(query: QueryGuestsDto): Prisma.GuestOrderByWithRelationInput[] {
+    const sortOrder = query.sortOrder === 'desc' ? 'desc' : 'asc';
+    if (query.sortBy === 'checkedInAt') {
+      return [{ checkedInAt: { sort: sortOrder, nulls: 'last' } }, { queueNumber: 'asc' }];
+    }
+    return [{ queueNumber: 'asc' }, { createdAt: 'asc' }];
+  }
+
   async list(query: QueryGuestsDto) {
     const page = query.page ?? 1;
     const pageSize = query.pageSize ?? 10;
@@ -84,12 +92,13 @@ export class GuestsService {
     }
 
     const where = this.buildWhere(query);
+    const orderBy = this.buildOrderBy(query);
 
     const [total, data] = await this.prisma.$transaction([
       this.prisma.guest.count({ where }),
       this.prisma.guest.findMany({
         where,
-        orderBy: [{ queueNumber: 'asc' }, { createdAt: 'asc' }],
+        orderBy,
         skip: (page - 1) * pageSize,
         take: pageSize,
         include: {
@@ -123,12 +132,13 @@ export class GuestsService {
     }
 
     const where = this.buildWhere(query);
+    const orderBy = this.buildOrderBy(query);
 
     const [total, data] = await this.prisma.$transaction([
       this.prisma.guest.count({ where }),
       this.prisma.guest.findMany({
         where,
-        orderBy: [{ queueNumber: 'asc' }, { createdAt: 'asc' }],
+        orderBy,
         skip: (page - 1) * pageSize,
         take: pageSize,
         include: {

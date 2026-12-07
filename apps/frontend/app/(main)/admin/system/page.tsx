@@ -243,7 +243,7 @@ function SystemPage() {
   if (loading && tab === 'health') {
     return (
       <main className="min-h-screen pt-20 pb-10 px-4">
-        <div className="max-w-7xl mx-auto space-y-6">
+        <div className="w-full max-w-[1680px] mx-auto space-y-6">
           <SkeletonStats />
           <SkeletonTable rows={5} />
         </div>
@@ -253,7 +253,7 @@ function SystemPage() {
 
   return (
     <main className="min-h-screen py-5 sm:py-8 px-4">
-      <div className="max-w-7xl mx-auto space-y-5 sm:space-y-6">
+      <div className="w-full max-w-[1680px] mx-auto space-y-5 sm:space-y-6">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">

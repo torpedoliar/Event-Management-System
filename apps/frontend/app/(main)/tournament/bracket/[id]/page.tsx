@@ -140,7 +140,7 @@ export default function PublicBracketViewerPage() {
           isDarkMode ? "bg-brand-bg/95 border-brand-border" : "bg-white/95 border-gray-200"
         } backdrop-blur-sm`}
       >
-        <div className="max-w-7xl mx-auto px-3 md:px-4 py-3 md:py-4">
+        <div className="w-full max-w-[1720px] mx-auto px-3 md:px-6 py-3 md:py-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 md:gap-4 min-w-0 flex-1">
               <Link

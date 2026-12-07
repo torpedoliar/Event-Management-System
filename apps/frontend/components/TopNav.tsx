@@ -243,6 +243,7 @@ export default function TopNav() {
       label: 'Operasional',
       links: [
         { href: '/admin/guests', label: 'Tamu', icon: <Users size={16} /> },
+        { href: '/admin/checkins', label: 'Riwayat Check-in', icon: <UserCheck size={16} /> },
         { href: '/luckydraw', label: 'Undian', icon: <Dices size={16} /> },
         { href: '/souvenir', label: 'Souvenir', icon: <Package size={16} /> },
         ...(eventCfg?.enableTournament

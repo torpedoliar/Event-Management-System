@@ -141,7 +141,7 @@ export default function StatisticsPage() {
     return (
         <RequireAuth>
             <div className="min-h-screen p-4 md:p-8">
-                <div className="mx-auto max-w-7xl space-y-6">
+                <div className="mx-auto w-full max-w-[1680px] space-y-6">
                     {/* Header */}
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                         <div className="flex items-center gap-4">

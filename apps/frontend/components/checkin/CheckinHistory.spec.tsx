@@ -60,4 +60,13 @@ describe('CheckinHistory', () => {
     }
     expect(screen.getByText('4 tamu')).toBeInTheDocument();
   });
+
+  it('menampilkan badge Meja dan tautan ke halaman riwayat lengkap saat login', () => {
+    render(<CheckinHistory history={[guest({ tableLocation: 'VIP-A' })]} isAuth={true} />);
+
+    expect(screen.getByText('Meja:')).toBeInTheDocument();
+    expect(screen.getByText('VIP-A')).toBeInTheDocument();
+    const link = screen.getByRole('link', { name: /data lengkap/i });
+    expect(link).toHaveAttribute('href', '/admin/checkins');
+  });
 });

@@ -505,7 +505,7 @@ export default function EventsPage() {
   return (
     <RequireAuth>
       <div className="min-h-screen p-4 sm:p-6 md:p-8">
-        <div className="mx-auto max-w-5xl space-y-6">
+        <div className="mx-auto w-full max-w-[1680px] space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
             <h1 className="admin-title">Event Management</h1>
             <div className="flex flex-wrap items-center gap-2">

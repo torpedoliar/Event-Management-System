@@ -92,7 +92,7 @@ export default function TournamentBracketsPage() {
     <div className="min-h-screen bg-brand-bg">
       {/* Header */}
       <div className="bg-brand-bg/80 backdrop-blur-sm border-b border-brand-border">
-        <div className="max-w-6xl mx-auto px-4 py-8">
+        <div className="w-full max-w-[1680px] mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center gap-3 mb-2">
             <Trophy className="w-8 h-8 text-brand-warning" />
             <h1 className="text-3xl font-bold text-brand-text">Tournament Brackets</h1>

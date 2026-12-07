@@ -503,7 +503,7 @@ export default function GuestsListPage() {
 
   return (
     <RequireAuth>
-      <div className="min-h-screen p-4 sm:p-6 md:p-8 mx-auto max-w-7xl space-y-5 sm:space-y-6">
+      <div className="min-h-screen w-full p-4 sm:p-6 lg:px-8 mx-auto max-w-[1800px] space-y-5 sm:space-y-6">
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <Input
             className="w-full sm:max-w-sm text-brand-text placeholder:text-brand-textMuted"

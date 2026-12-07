@@ -74,7 +74,7 @@ export default function AdminTournamentsPage() {
   );
 
   return (
-    <div className="px-4 py-6 md:p-6 max-w-7xl mx-auto">
+    <div className="w-full px-4 py-6 md:px-8 max-w-[1680px] mx-auto">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
           <h1 className="admin-title">Tournaments</h1>

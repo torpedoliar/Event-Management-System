@@ -165,7 +165,7 @@ export default function DashboardPage() {
       setUncheckGuestInfo(null);
       setAdminGuestId('');
     } catch (e: any) {
-      setUncheckError(parseErrorMessage(e.message) || 'Gagal membatalkan check-in');
+      setUncheckError(e?.message || 'Gagal membatalkan check-in');
     } finally { setBusyAdminUncheck(false); }
   };
 

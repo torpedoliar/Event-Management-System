@@ -804,10 +804,10 @@ export default function CheckinPage() {
   const doUncheckin = async () => {
     if (!uncheckTarget) return;
 
-    setError(null);
+    setUncheckError(null);
     const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
     if (!token) {
-      setError('Login diperlukan untuk membatalkan check-in');
+      setUncheckError('Login diperlukan untuk membatalkan check-in');
       return;
     }
 
@@ -836,7 +836,7 @@ export default function CheckinPage() {
       refreshHistory();
       closeUncheckModal();
     } catch (e: any) {
-      setError(e.message || 'Gagal membatalkan check-in');
+      setUncheckError(e.message || 'Gagal membatalkan check-in');
     } finally {
       setUnchecking(false);
     }
@@ -1455,7 +1455,7 @@ export default function CheckinPage() {
         />
 
         {/* History */}
-        <CheckinHistory history={history} />
+        <CheckinHistory history={history} isAuth={isAuth} />
 
         <Modal
           open={!!pendingNameCheckin}

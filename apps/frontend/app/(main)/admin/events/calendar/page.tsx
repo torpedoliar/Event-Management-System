@@ -293,7 +293,7 @@ export default function EventCalendarPage() {
   return (
     <RequireAuth>
       <div className="min-h-screen p-6 md:p-8">
-        <div className="mx-auto max-w-7xl space-y-6">
+        <div className="mx-auto w-full max-w-[1680px] space-y-6">
           {/* Header */}
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>

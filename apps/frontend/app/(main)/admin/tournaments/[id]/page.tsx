@@ -182,7 +182,7 @@ export default function TournamentDetailPage() {
 
   if (error || !tournament) {
     return (
-      <div className="p-6 max-w-7xl mx-auto">
+      <div className="w-full p-6 max-w-[1680px] mx-auto">
         <div className="bg-brand-danger/10 text-brand-danger p-4 rounded-xl border border-brand-danger/20 font-medium mb-4">
           {error || "Tournament not found"}
         </div>
@@ -198,7 +198,7 @@ export default function TournamentDetailPage() {
   const completedMatches = matches.filter((m) => m.status === "COMPLETED");
 
   return (
-    <div className="px-4 py-6 md:p-6 max-w-7xl mx-auto">
+    <div className="w-full px-4 py-6 md:px-8 max-w-[1680px] mx-auto">
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between mb-6 md:mb-8">
         <div className="flex items-start gap-3 md:gap-4 min-w-0">
           <Link
