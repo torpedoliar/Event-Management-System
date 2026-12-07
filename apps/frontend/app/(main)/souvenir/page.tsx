@@ -882,7 +882,7 @@ export default function SouvenirPage() {
             />
 
             {/* Search */}
-            <div className="relative z-10 p-6 flex flex-col items-center">
+            <div className="relative z-10 px-4 py-4 sm:p-6 flex flex-col items-center">
                 <div className="w-full max-w-3xl">
                     {/* Souvenir Selector Dropdown */}
                     <SouvenirSelector
@@ -919,12 +919,12 @@ export default function SouvenirPage() {
                                 <h3 className="text-brand-text font-semibold mb-3">Rapid Scan Logs</h3>
                                 <ul className="space-y-2">
                                     {rapidLogs.map((log) => (
-                                        <li key={log.id} className="flex justify-between items-center bg-brand-bgSubtle px-3 py-2 rounded-lg">
-                                            <div className="flex gap-3">
-                                                <span className="text-brand-textDim">{log.timestamp.toLocaleTimeString()}</span>
-                                                <strong className="text-brand-text">{log.guestIdOrName}</strong>
+                                        <li key={log.id} className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-1 sm:gap-3 bg-brand-bgSubtle px-3 py-2 rounded-lg">
+                                            <div className="flex items-center gap-2.5 min-w-0">
+                                                <span className="text-xs font-mono text-brand-textDim shrink-0">{log.timestamp.toLocaleTimeString()}</span>
+                                                <strong className="text-brand-text truncate">{log.guestIdOrName}</strong>
                                             </div>
-                                            <span className={`font-medium ${
+                                            <span className={`text-xs sm:text-sm font-medium break-words sm:text-right ${
                                                 log.status === 'SUCCESS' ? 'text-brand-success' :
                                                 log.status === 'DUPLICATE' ? 'text-brand-warning' :
                                                 'text-brand-danger'
@@ -939,8 +939,8 @@ export default function SouvenirPage() {
                     )}
 
                     {error && (
-                        <div className="text-brand-danger mt-2 flex items-center justify-between">
-                            <span>{error}</span>
+                        <div className="text-brand-danger mt-2 flex flex-wrap items-center justify-between gap-2 text-sm">
+                            <span className="min-w-0 break-words">{error}</span>
                             {error === 'Tamu tidak ditemukan' && !autoCreateGuest && (
                                 <button
                                     onClick={() => {
@@ -999,32 +999,33 @@ export default function SouvenirPage() {
 
             {/* Settings Modal */}
             {showSettings && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-                    <div className="w-full max-w-md rounded-xl surface-elevated text-brand-text shadow-gold p-6 animate-in fade-in zoom-in duration-300">
-                        <div className="flex items-center justify-between mb-6">
-                            <h3 className="text-xl font-bold flex items-center gap-2">
-                                <Settings size={24} className="text-brand-primary" />
-                                Pengaturan Souvenir
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+                    <div className="w-full max-w-md max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-xl surface-elevated text-brand-text shadow-gold p-4 sm:p-6 animate-in fade-in zoom-in duration-300">
+                        <div className="flex items-center justify-between gap-3 mb-5">
+                            <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2 min-w-0">
+                                <Settings size={22} className="text-brand-primary shrink-0" />
+                                <span className="truncate">Pengaturan Souvenir</span>
                             </h3>
                             <button
                                 onClick={() => setShowSettings(false)}
-                                className="text-brand-textDim hover:text-brand-text"
+                                aria-label="Tutup"
+                                className="text-brand-textDim hover:text-brand-text shrink-0 p-1"
                             >
-                                <X size={24} />
+                                <X size={22} />
                             </button>
                         </div>
 
                         <div className="space-y-4">
                             {/* Require Check-in Toggle - Event Level Setting */}
-                            <label className="flex items-center justify-between p-4 rounded-lg border border-brand-primary/30 bg-brand-primary/10 cursor-pointer hover:bg-brand-primary/20 transition-colors">
-                                <div className="flex items-center gap-3">
-                                    <UserCheck size={20} className="text-brand-primary" />
-                                    <div>
+                            <label className="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-lg border border-brand-primary/30 bg-brand-primary/10 cursor-pointer hover:bg-brand-primary/20 transition-colors">
+                                <div className="flex items-start gap-3 min-w-0 flex-1">
+                                    <UserCheck size={20} className="text-brand-primary shrink-0 mt-0.5" />
+                                    <div className="min-w-0">
                                         <div className="font-medium text-brand-text">Wajib Check-in Dulu</div>
-                                        <div className="text-sm text-brand-textMuted">Tamu harus check-in sebelum bisa mengambil souvenir/konsumsi</div>
+                                        <div className="text-xs sm:text-sm text-brand-textMuted">Tamu harus check-in sebelum bisa mengambil souvenir/konsumsi</div>
                                     </div>
                                 </div>
-                                <div className={`w-12 h-7 rounded-full transition-colors relative ${requireCheckinForSouvenir ? 'bg-brand-primary' : 'bg-brand-surfaceMuted'}`}>
+                                <div className={`w-12 h-7 shrink-0 rounded-full transition-colors relative ${requireCheckinForSouvenir ? 'bg-brand-primary' : 'bg-brand-surfaceMuted'}`}>
                                     <div className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white transition-transform ${requireCheckinForSouvenir ? 'translate-x-5' : 'translate-x-0'}`} />
                                     <input
                                         type="checkbox"
@@ -1055,15 +1056,15 @@ export default function SouvenirPage() {
                                 </div>
                             </label>
 
-                            <label className="flex items-center justify-between p-4 rounded-lg border border-brand-border bg-brand-bgSubtle cursor-pointer hover:bg-brand-surfaceMuted transition-colors">
-                                <div className="flex items-center gap-3">
-                                    <UserPlus size={20} className="text-brand-primary" />
-                                    <div>
+                            <label className="flex items-center justify-between gap-3 p-3.5 sm:p-4 rounded-lg border border-brand-border bg-brand-bgSubtle cursor-pointer hover:bg-brand-surfaceMuted transition-colors">
+                                <div className="flex items-start gap-3 min-w-0 flex-1">
+                                    <UserPlus size={20} className="text-brand-primary shrink-0 mt-0.5" />
+                                    <div className="min-w-0">
                                         <div className="font-medium text-brand-text">Auto Buat Tamu Baru</div>
-                                        <div className="text-sm text-brand-textMuted">Jika tamu tidak ditemukan, buat tamu baru dan langsung berikan souvenir</div>
+                                        <div className="text-xs sm:text-sm text-brand-textMuted">Jika tamu tidak ditemukan, buat tamu baru dan langsung berikan souvenir</div>
                                     </div>
                                 </div>
-                                <div className={`w-12 h-7 rounded-full transition-colors relative ${autoCreateGuest ? 'bg-brand-primary' : 'bg-brand-surfaceMuted'}`}>
+                                <div className={`w-12 h-7 shrink-0 rounded-full transition-colors relative ${autoCreateGuest ? 'bg-brand-primary' : 'bg-brand-surfaceMuted'}`}>
                                     <div className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white transition-transform ${autoCreateGuest ? 'translate-x-5' : 'translate-x-0'}`} />
                                     <input
                                         type="checkbox"
@@ -1132,22 +1133,23 @@ export default function SouvenirPage() {
 
             {/* Souvenir Selection Modal */}
             {showSouvenirSelect && selected && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-                    <div className="w-full max-w-lg rounded-xl surface-elevated text-brand-text shadow-gold p-6 animate-in fade-in zoom-in duration-300">
-                        <div className="flex items-center justify-between mb-4">
-                            <h3 className="text-xl font-bold flex items-center gap-2">
-                                <Package size={24} className="text-brand-primary" />
-                                Pilih Souvenir untuk {selected.name}
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+                    <div className="w-full max-w-lg max-h-[calc(100dvh-1.5rem)] flex flex-col rounded-xl surface-elevated text-brand-text shadow-gold p-4 sm:p-6 animate-in fade-in zoom-in duration-300">
+                        <div className="flex items-start justify-between gap-3 mb-4 shrink-0">
+                            <h3 className="text-lg sm:text-xl font-bold flex items-center gap-2 min-w-0">
+                                <Package size={22} className="text-brand-primary shrink-0" />
+                                <span className="break-words">Pilih Souvenir untuk {selected.name}</span>
                             </h3>
                             <button
                                 onClick={() => setShowSouvenirSelect(false)}
-                                className="text-brand-textDim hover:text-brand-text"
+                                aria-label="Tutup"
+                                className="text-brand-textDim hover:text-brand-text shrink-0 p-1"
                             >
-                                <X size={24} />
+                                <X size={22} />
                             </button>
                         </div>
 
-                        <div className="space-y-3 max-h-[60vh] overflow-y-auto">
+                        <div className="space-y-3 overflow-y-auto min-h-0 flex-1 pr-1">
                             {souvenirs.filter(s => s.remaining > 0).length === 0 ? (
                                 <div className="text-center py-8 text-brand-textDim">
                                     Semua souvenir sudah habis
@@ -1156,22 +1158,22 @@ export default function SouvenirPage() {
                                 souvenirs.filter(s => s.remaining > 0).map((s) => (
                                     <div
                                         key={s.id}
-                                        className={`flex items-center justify-between rounded-lg border p-4 cursor-pointer transition-colors ${selectedSouvenir === s.id
+                                        className={`flex items-center justify-between gap-3 rounded-lg border p-3.5 sm:p-4 cursor-pointer transition-colors ${selectedSouvenir === s.id
                                             ? 'border-brand-primary bg-brand-primary/20'
                                             : 'border-brand-border surface-interactive'
                                             }`}
                                         onClick={() => setSelectedSouvenir(s.id)}
                                     >
-                                        <div>
-                                            <div className="font-semibold text-brand-text">{s.name}</div>
+                                        <div className="min-w-0 flex-1">
+                                            <div className="font-semibold text-brand-text break-words">{s.name}</div>
                                             {s.description && (
-                                                <div className="text-sm text-brand-textMuted">{s.description}</div>
+                                                <div className="text-xs sm:text-sm text-brand-textMuted break-words">{s.description}</div>
                                             )}
                                             <div className="text-xs text-brand-primarySoft mt-1">
                                                 Sisa: {s.remaining} / {s.quantity}
                                             </div>
                                         </div>
-                                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${selectedSouvenir === s.id
+                                        <div className={`w-5 h-5 shrink-0 rounded-full border-2 flex items-center justify-center ${selectedSouvenir === s.id
                                             ? 'border-brand-primary bg-brand-primary'
                                             : 'border-brand-border'
                                             }`}>
@@ -1184,7 +1186,7 @@ export default function SouvenirPage() {
                             )}
                         </div>
 
-                        <div className="mt-6 flex gap-3">
+                        <div className="mt-5 flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3 shrink-0">
                             <button
                                 onClick={() => setShowSouvenirSelect(false)}
                                 className="flex-1 flex items-center justify-center gap-2 rounded-lg border border-brand-border bg-brand-surfaceMuted px-4 py-3 font-medium text-brand-text hover:bg-brand-surfaceBright transition-colors"

@@ -144,23 +144,23 @@ export default function LivePage() {
   return (
     <div className="min-h-screen bg-brand-bg">
       {/* Header */}
-      <div className="sticky top-0 z-50 bg-brand-bg/80 backdrop-blur-sm border-b border-brand-border">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-4">
-              <div className="relative">
+      <div className="sticky top-16 z-40 bg-brand-bg/85 backdrop-blur-sm border-b border-brand-border">
+        <div className="max-w-7xl mx-auto px-4 py-3 sm:py-4">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+              <div className="relative shrink-0">
                 <div className="w-3 h-3 bg-brand-danger rounded-full animate-pulse" />
                 <div className="absolute inset-0 w-3 h-3 bg-brand-danger rounded-full animate-ping" />
               </div>
-              <h1 className="text-2xl font-bold text-brand-text tracking-tight">
+              <h1 className="text-lg sm:text-2xl font-bold text-brand-text tracking-tight">
                 LIVE MATCHES
               </h1>
-              <span className="px-3 py-1 bg-brand-danger/20 text-brand-danger text-sm font-medium rounded-full">
+              <span className="px-2.5 py-0.5 sm:px-3 sm:py-1 bg-brand-danger/20 text-brand-danger text-xs sm:text-sm font-medium rounded-full shrink-0">
                 {tournaments.reduce((sum, t) => sum + t.liveMatches.length, 0)} Active
               </span>
             </div>
-            <div className="flex items-center gap-4">
-              <div className="text-brand-textMuted text-sm">
+            <div className="flex items-center gap-2 sm:gap-4 ml-auto">
+              <div className="text-brand-textMuted text-xs sm:text-sm">
                 Last updated: {lastUpdated.toLocaleTimeString()}
               </div>
               <button
@@ -222,9 +222,9 @@ export default function LivePage() {
       </div>
 
       {/* Auto-refresh indicator */}
-      <div className="fixed bottom-4 right-4 flex items-center gap-2 px-3 py-2 bg-brand-bgElevated/80 backdrop-blur-sm rounded-lg border border-brand-border">
-        <div className="w-2 h-2 bg-brand-success rounded-full animate-pulse" />
-        <span className="text-brand-textMuted text-sm">Auto-refreshing every 5s</span>
+      <div className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 flex items-center gap-2 px-3 py-1.5 sm:py-2 bg-brand-bgElevated/90 backdrop-blur-sm rounded-lg border border-brand-border text-xs sm:text-sm">
+        <div className="w-2 h-2 bg-brand-success rounded-full animate-pulse shrink-0" />
+        <span className="text-brand-textMuted">Auto-refreshing every 5s</span>
       </div>
     </div>
   );

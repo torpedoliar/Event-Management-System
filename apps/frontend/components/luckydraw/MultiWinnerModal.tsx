@@ -68,7 +68,7 @@ export default function MultiWinnerModal({
           />
         )}
         <div
-          className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 ${autoScroll ? 'modal-scroll' : ''}`}
+          className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 ${autoScroll ? 'modal-scroll' : ''}`}
         >
           {winners.map((w) => (
             <div key={w.id} className="surface p-4 text-center">

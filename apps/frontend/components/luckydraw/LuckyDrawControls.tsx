@@ -19,7 +19,8 @@ export default function LuckyDrawControls({
   modeSelector: ReactNode;
 }) {
   return (
-    <>
+    <div className="draw-controls-bar">
+      <div className="draw-mode-selector">{modeSelector}</div>
       <div className="draw-operator-controls" aria-label="Kontrol operator">
         <Button
           size="sm"
@@ -40,8 +41,7 @@ export default function LuckyDrawControls({
           {soundEnabled ? <Volume2 size={17} /> : <VolumeX size={17} />}
         </Button>
       </div>
-      <div className="draw-mode-selector">{modeSelector}</div>
-    </>
+    </div>
   );
 }
 

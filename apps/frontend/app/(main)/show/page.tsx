@@ -135,11 +135,11 @@ export default function ShowPage() {
             </div>
           </div>
 
-          <div className="hidden md:flex flex-col items-end gap-2">
+          <div className="flex items-center justify-between md:flex-col md:items-end gap-2 mt-2 md:mt-0">
             <StatusBadge status={connected ? 'success' : 'danger'} pulse={connected}>
               {connected ? 'Live Display' : 'Reconnecting...'}
             </StatusBadge>
-            <div className="text-3xl font-semibold text-brand-primary font-mono">
+            <div className="text-lg md:text-3xl font-semibold text-brand-primary font-mono">
               {currentTime.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
             </div>
           </div>
@@ -161,10 +161,10 @@ export default function ShowPage() {
 
       {/* Check-in card */}
       {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-8 overflow-y-auto">
           <div className="absolute inset-0 bg-black/80" onClick={() => setSelected(null)} />
-          <div className="relative w-full max-w-5xl overflow-hidden rounded-2xl bg-brand-surface/80 backdrop-blur-xl border border-white/10 shadow-gold grid grid-cols-1 md:grid-cols-[360px_1fr]">
-            <div className="relative bg-white/5 flex items-center justify-center min-h-[280px] md:min-h-full overflow-hidden">
+          <div className="relative w-full max-w-5xl max-h-[calc(100dvh-1.5rem)] overflow-y-auto md:overflow-hidden rounded-2xl bg-brand-surface/90 backdrop-blur-xl border border-white/10 shadow-gold grid grid-cols-1 md:grid-cols-[360px_1fr]">
+            <div className="relative bg-white/5 flex items-center justify-center min-h-[200px] md:min-h-full overflow-hidden">
               {selected.photoUrl ? (
                 <>
                   <img src={toApiUrl(selected.photoUrl)} alt={selected.name} className="w-full h-full object-cover" />
@@ -184,7 +184,7 @@ export default function ShowPage() {
               </div>
             </div>
 
-            <div className="p-6 md:p-10 space-y-6 relative overflow-y-auto max-h-[60vh] md:max-h-[80vh]">
+            <div className="p-5 sm:p-6 md:p-10 space-y-5 md:space-y-6 relative md:overflow-y-auto md:max-h-[80vh]">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-brand-success/10 border border-brand-success/30 flex items-center justify-center">
                   <CheckCircle size={22} className="text-brand-success" />
@@ -208,7 +208,7 @@ export default function ShowPage() {
 
                 <div>
                   <div className="text-sm text-brand-textMuted uppercase tracking-wider mb-1">Nama</div>
-                  <div className="text-3xl md:text-5xl font-heading font-semibold text-brand-text leading-tight text-glow-gold">{selected.name}</div>
+                  <div className="text-2xl sm:text-3xl md:text-5xl font-heading font-semibold text-brand-text leading-tight text-glow-gold break-words">{selected.name}</div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

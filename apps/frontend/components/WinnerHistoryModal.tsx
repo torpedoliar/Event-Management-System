@@ -38,48 +38,48 @@ export default function WinnerHistoryModal({ isOpen, onClose, prizes, logoUrl }:
 
     return (
         <div
-            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-300"
+            className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-300"
             role="dialog"
             aria-modal="true"
             aria-label="Riwayat Pemenang Undian"
             onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
         >
-            <div className="surface-elevated border-brand-primary/30 rounded-[2.5rem] w-full max-w-5xl max-h-[90vh] overflow-hidden flex flex-col shadow-[0_0_100px_rgba(0,0,0,0.8)] animate-in zoom-in duration-300">
+            <div className="surface-elevated border-brand-primary/30 rounded-2xl sm:rounded-[2.5rem] w-full max-w-5xl max-h-[90dvh] overflow-hidden flex flex-col shadow-[0_0_100px_rgba(0,0,0,0.8)] animate-in zoom-in duration-300">
                 {/* Header */}
-                <div className="p-8 border-b border-brand-border flex justify-between items-center bg-brand-bg/30">
-                    <h2 className="text-3xl font-bold text-brand-text flex items-center gap-4 uppercase tracking-[0.2em] font-mono">
-                        <Trophy className="text-brand-primary" size={32} />
-                        Riwayat Pemenang Undian
+                <div className="p-4 sm:p-8 border-b border-brand-border flex justify-between items-center gap-3 bg-brand-bg/30 shrink-0">
+                    <h2 className="text-base sm:text-2xl md:text-3xl font-bold text-brand-text flex items-center gap-2.5 sm:gap-4 uppercase tracking-wider sm:tracking-[0.2em] font-mono min-w-0">
+                        <Trophy className="text-brand-primary shrink-0" size={24} />
+                        <span className="truncate">Riwayat Pemenang Undian</span>
                     </h2>
                     <button
                         onClick={onClose}
                         aria-label="Tutup"
-                        className="p-3 hover:bg-brand-surfaceMuted rounded-full text-brand-textDim hover:text-brand-text transition-all hover:rotate-90"
+                        className="p-2 sm:p-3 hover:bg-brand-surfaceMuted rounded-full text-brand-textDim hover:text-brand-text transition-all hover:rotate-90 shrink-0"
                     >
-                        <X size={32} />
+                        <X size={24} />
                     </button>
                 </div>
 
                 {/* Content */}
-                <div className="p-8 overflow-y-auto flex-1 custom-scrollbar space-y-12">
+                <div className="p-4 sm:p-8 overflow-y-auto flex-1 custom-scrollbar space-y-6 sm:space-y-12">
                     {['UTAMA', 'HIBURAN'].map(category => {
                         const categoryPrizes = prizes.filter(p => (p.category || 'HIBURAN') === category);
                         if (categoryPrizes.length === 0 || !categoryPrizes.some(p => p.winners.length > 0)) return null;
 
                         return (
-                            <div key={category} className="space-y-6">
-                                <h3 className="text-2xl font-black text-brand-primarySoft mb-6 flex items-center gap-3 uppercase tracking-widest font-mono">
-                                    <span className="w-8 h-[2px] bg-brand-primary/30" />
-                                    Kategori {category}
+                            <div key={category} className="space-y-4 sm:space-y-6">
+                                <h3 className="text-base sm:text-2xl font-black text-brand-primarySoft mb-3 sm:mb-6 flex items-center gap-2 sm:gap-3 uppercase tracking-wider sm:tracking-widest font-mono">
+                                    <span className="w-4 sm:w-8 h-[2px] bg-brand-primary/30 shrink-0" />
+                                    <span>Kategori {category}</span>
                                     <span className="flex-1 h-[2px] bg-brand-primary/30" />
                                 </h3>
                                 
-                                <div className="grid grid-cols-1 gap-8">
+                                <div className="grid grid-cols-1 gap-4 sm:gap-8">
                                     {categoryPrizes.filter(p => p.winners.length > 0).map(prize => (
-                                        <div key={prize.id} className="surface rounded-3xl p-6 shadow-xl">
-                                            <h4 className="text-xl font-bold text-brand-text mb-6 flex items-center gap-3 font-mono tracking-wider uppercase">
-                                                <PartyPopper size={24} className="text-brand-primary" />
-                                                {prize.name}
+                                        <div key={prize.id} className="surface rounded-2xl sm:rounded-3xl p-4 sm:p-6 shadow-xl">
+                                            <h4 className="text-base sm:text-xl font-bold text-brand-text mb-4 sm:mb-6 flex items-center gap-2.5 sm:gap-3 font-mono tracking-wider uppercase break-words">
+                                                <PartyPopper size={20} className="text-brand-primary shrink-0" />
+                                                <span>{prize.name}</span>
                                             </h4>
                                             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                                                 {prize.winners.map((w) => (
@@ -126,7 +126,7 @@ export default function WinnerHistoryModal({ isOpen, onClose, prizes, logoUrl }:
                 </div>
                 
                 {/* Footer */}
-                <div className="p-6 bg-brand-bg/50 border-t border-brand-border text-center">
+                <div className="p-4 sm:p-6 bg-brand-bg/50 border-t border-brand-border text-center shrink-0">
                    <p className="text-brand-textDim font-mono text-xs uppercase tracking-widest">© Event Management System • Lucky Draw History</p>
                 </div>
             </div>

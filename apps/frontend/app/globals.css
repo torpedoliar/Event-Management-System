@@ -390,6 +390,7 @@
   }
 
   /* ── Operator chrome: present, never competing with the stage ── */
+  .draw-controls-bar { display: contents; }
   .draw-operator-controls {
     position: fixed;
     top: 1rem;
@@ -682,13 +683,16 @@
     display: inline-flex;
     color: #52525b;
     cursor: help;
+    background: transparent;
+    border: 0;
+    padding: 0.15rem;
   }
   .draw-count-tip {
     position: absolute;
     bottom: 150%;
     left: 50%;
     transform: translateX(-50%);
-    width: 16rem;
+    width: min(16rem, calc(100vw - 2rem));
     padding: 0.6rem 0.7rem;
     border-radius: 0.6rem;
     background: #12121a;
@@ -920,8 +924,22 @@
   .draw-event-mark { justify-self: center; }
   .draw-prize-control { justify-self: center; align-items: center; }
   .draw-prize-control select { text-align: center; }
-  .draw-mode-selector { display: none; }
-  .draw-operator-controls { top: 0.6rem; right: 0.6rem; }
+  .draw-controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    margin-bottom: 0.75rem;
+  }
+  .draw-mode-selector {
+    position: static;
+    min-width: 0;
+  }
+  .draw-operator-controls {
+    position: static;
+    flex: none;
+  }
   .draw-sound-consent {
     position: static;
     transform: none;
@@ -1573,7 +1591,7 @@
     width: 100%;
     max-width: 46rem;
     margin: 0 auto 0.9rem;
-    padding: 0 clamp(1rem, 4vw, 2rem);
+    padding: 0;
   }
   .kiosk-select label {
     display: inline-flex;

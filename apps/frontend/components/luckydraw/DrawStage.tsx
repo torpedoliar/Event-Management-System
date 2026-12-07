@@ -122,13 +122,17 @@ export default function DrawStage({
           <div className="draw-count">
             <div className="draw-count-head">
               <label htmlFor="draw-count-input">Jumlah pemenang</label>
-              <span className="draw-count-hint">
+              <button
+                type="button"
+                className="draw-count-hint"
+                aria-label="Informasi jumlah pemenang"
+              >
                 <HelpCircle size={13} aria-hidden="true" />
                 <span className="draw-count-tip" role="tooltip">
                   Berapa pemenang yang diundi sekaligus. Pilih cepat 1, 5, 10, atau 20 — atau
                   ketik angka sendiri. Hadiah utama selalu 1 pemenang.
                 </span>
-              </span>
+              </button>
             </div>
 
             <div className="draw-count-controls">

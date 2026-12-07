@@ -141,10 +141,10 @@ export default function CarouselDrawPage() {
         const c = winners.length || (isUtama ? 1 : drawCount);
         if (c === 1) return 'grid-cols-1 max-w-4xl';
         if (c <= 2) return 'grid-cols-1 md:grid-cols-2 max-w-5xl';
-        if (c <= 4) return 'grid-cols-2 max-w-5xl';
-        if (c <= 6) return 'grid-cols-2 md:grid-cols-3 max-w-6xl';
-        if (c <= 10) return 'grid-cols-2 md:grid-cols-4 lg:grid-cols-5 max-w-7xl';
-        return 'grid-cols-3 md:grid-cols-5 max-w-7xl';
+        if (c <= 4) return 'grid-cols-1 sm:grid-cols-2 max-w-5xl';
+        if (c <= 6) return 'grid-cols-1 sm:grid-cols-2 md:grid-cols-3 max-w-6xl';
+        if (c <= 10) return 'grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 max-w-7xl';
+        return 'grid-cols-1 sm:grid-cols-3 md:grid-cols-5 max-w-7xl';
     };
 
     const selectedPrize = prizes.find(p => p.id === selectedPrizeId);
@@ -161,9 +161,9 @@ export default function CarouselDrawPage() {
         <div className={`min-h-screen flex flex-col relative overflow-hidden ${screenShake ? 'animate-screen-shake' : ''}`}>
 
             {/* Mode Selector Dropdown */}
-            <div className={`fixed ${isFullscreen ? 'top-6' : 'top-24'} left-6 z-[70]`}>
+            <div className={`px-4 pt-3 md:px-0 md:pt-0 md:fixed ${isFullscreen ? 'md:top-6' : 'md:top-24'} md:left-6 z-40 md:z-[70]`}>
                 <select onChange={(e) => { if (e.target.value === 'classic') window.location.href = '/luckydraw'; else if (e.target.value === 'slot') window.location.href = '/luckydraw/display'; }} value="carousel"
-                    className="bg-brand-bgElevated/80 border border-brand-primary/50 text-brand-primarySoft text-sm rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-primary backdrop-blur-xl shadow-lg font-mono tracking-wider cursor-pointer">
+                    className="w-full sm:w-auto bg-brand-bgElevated/80 border border-brand-primary/50 text-brand-primarySoft text-sm rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-primary backdrop-blur-xl shadow-lg font-mono tracking-wider cursor-pointer">
                     <option value="classic">🎲 Classic Mode</option>
                     <option value="slot">🎰 Slot Machine</option>
                     <option value="carousel">🎡 3D Carousel</option>
@@ -176,8 +176,8 @@ export default function CarouselDrawPage() {
             <audio ref={audioGrandWinRef} src={toApiUrl(eventCfg?.grandWinSoundUrl || "/sounds/grand-win.mp3")} preload="auto" />
 
             {!soundEnabled && !loading && (
-                <div className="fixed top-0 left-0 right-0 z-50 bg-brand-warning/20 backdrop-blur-sm border-b border-brand-warning/30 px-4 py-2 flex items-center justify-between">
-                    <span className="text-brand-warning text-sm">Enable sound for the full experience</span>
+                <div className="mx-4 mt-3 md:mx-0 md:mt-0 md:fixed md:top-0 md:left-0 md:right-0 z-40 md:z-50 rounded-xl md:rounded-none bg-brand-warning/20 backdrop-blur-sm border border-brand-warning/30 md:border-x-0 md:border-t-0 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-brand-warning text-xs sm:text-sm">Enable sound for the full experience</span>
                     <div className="flex gap-2">
                         <button onClick={toggleSound} className="px-3 py-1 text-xs rounded-lg bg-brand-primary text-brand-bg font-semibold">Enable</button>
                         <button onClick={() => setSoundEnabled(true)} className="px-3 py-1 text-xs rounded-lg border border-brand-border text-brand-textMuted hover:text-brand-text">Dismiss</button>
@@ -199,24 +199,24 @@ export default function CarouselDrawPage() {
                     </h1>
 
                     {/* Prize Info Bar */}
-                    <div className="flex flex-wrap items-center justify-center gap-4 px-6 py-3 rounded-2xl border border-brand-primary/30 bg-brand-bgElevated/60 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
-                        <Trophy size={20} className="text-brand-primary" />
+                    <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 px-4 py-2.5 sm:px-6 sm:py-3 max-w-full rounded-2xl border border-brand-primary/30 bg-brand-bgElevated/60 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.3)]">
+                        <Trophy size={18} className="text-brand-primary shrink-0" />
                         <select value={selectedPrizeId} onChange={(e) => { setSelectedPrizeId(e.target.value); setWinners([]); setDrawCount(1); }} disabled={spinning}
-                            className="bg-transparent text-lg font-bold uppercase tracking-widest font-mono focus:outline-none disabled:opacity-50 cursor-pointer text-brand-primarySoft pr-4">
+                            className="bg-transparent text-sm sm:text-lg font-bold uppercase tracking-wider sm:tracking-widest font-mono focus:outline-none disabled:opacity-50 cursor-pointer text-brand-primarySoft pr-2 max-w-full min-w-0">
                             {prizes.map(p => (
                                 <option key={p.id} value={p.id} className="bg-brand-bgElevated text-brand-text font-sans">
                                     {p.category === 'UTAMA' ? '🏆' : '🎁'} {p.name} ({p.winners.length}/{p.quantity})
                                 </option>
                             ))}
                         </select>
-                        <div className="flex gap-4 text-xs font-mono tracking-widest">
+                        <div className="flex gap-3 sm:gap-4 text-xs font-mono tracking-widest">
                             <span className="text-brand-textMuted">HADIR: <span className="text-brand-primary font-bold">{candidates.length}</span></span>
                             <span className="text-brand-textMuted">MENANG: <span className="text-brand-primary font-bold">{totalWon}</span></span>
                         </div>
                     </div>
 
                     {/* Controls Row */}
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3">
                         {!isUtama && (
                             <div className="flex items-center gap-2 px-3 py-2 rounded-xl border border-brand-primary/20 bg-brand-bgElevated/50 backdrop-blur-sm">
                                 <span className="text-xs font-mono tracking-widest text-brand-textDim mr-1">×</span>
@@ -279,7 +279,7 @@ export default function CarouselDrawPage() {
                     )}
                     <button onClick={handleSpin} disabled={spinning || isSoldOut || !selectedPrizeId}
                         className={`
-                            relative px-12 py-5 rounded-full font-bold text-xl md:text-2xl font-mono tracking-[0.2em] uppercase transition-all duration-300 transform hover:scale-105 active:scale-95
+                            relative px-7 sm:px-12 py-4 sm:py-5 rounded-full font-bold text-base sm:text-xl md:text-2xl font-mono tracking-[0.12em] sm:tracking-[0.2em] uppercase transition-all duration-300 transform hover:scale-105 active:scale-95 max-w-full
                             ${spinning
                                 ? 'bg-brand-border/50 text-brand-textMuted cursor-not-allowed border border-brand-border'
                                 : isSoldOut

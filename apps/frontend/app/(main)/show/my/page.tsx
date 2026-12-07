@@ -185,16 +185,16 @@ export default function MyShowPage() {
           </div>
 
           {/* Admin info and clock */}
-          <div className="hidden md:flex flex-col items-end gap-2">
-            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-brand-warning/20 backdrop-blur-md border border-brand-warning/30">
-              <User size={16} className="text-brand-warning" />
-              <span className="text-brand-text text-sm font-medium">{adminInfo.name}</span>
+          <div className="flex flex-wrap items-center justify-between md:flex-col md:items-end gap-2 mt-2 md:mt-0">
+            <div className="flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-brand-warning/20 backdrop-blur-md border border-brand-warning/30">
+              <User size={14} className="text-brand-warning shrink-0" />
+              <span className="text-brand-text text-xs md:text-sm font-medium truncate max-w-[140px] sm:max-w-none">{adminInfo.name}</span>
             </div>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-brand-surface/10 backdrop-blur-md border border-brand-surface/20">
-              <Radio size={16} className={`${connected ? 'text-brand-success pulse-live' : 'text-brand-danger'}`} />
-              <span className="text-brand-text/80 text-sm font-medium uppercase tracking-widest">{connected ? 'My Display' : 'Reconnecting...'}</span>
+            <div className="flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 rounded-full bg-brand-surface/10 backdrop-blur-md border border-brand-surface/20">
+              <Radio size={14} className={`${connected ? 'text-brand-success pulse-live' : 'text-brand-danger'}`} />
+              <span className="text-brand-text/80 text-xs md:text-sm font-medium uppercase tracking-widest">{connected ? 'My Display' : 'Reconnecting...'}</span>
             </div>
-            <div className="text-4xl font-bold text-brand-text font-mono text-shadow-lg">
+            <div className="text-lg md:text-4xl font-bold text-brand-text font-mono text-shadow-lg">
               {currentTime.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}
             </div>
           </div>
@@ -241,10 +241,14 @@ export default function MyShowPage() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="font-semibold text-brand-text truncate">{g.name}</div>
-                        <div className="text-sm text-brand-textDim flex items-center gap-2">
+                        <div className="text-sm text-brand-textDim flex flex-wrap items-center gap-x-2 gap-y-0.5">
                           <span className="font-mono text-brand-primarySoft/70">{g.guestId}</span>
-                          <span>•</span>
-                          <span>{g.tableLocation}</span>
+                          {g.tableLocation && (
+                            <>
+                              <span>•</span>
+                              <span className="truncate">{g.tableLocation}</span>
+                            </>
+                          )}
                         </div>
                       </div>
                       <div className="text-right shrink-0">
@@ -266,15 +270,15 @@ export default function MyShowPage() {
 
       {/* Display popup for checked-in guest */}
       {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8">
-          <div className="absolute inset-0 bg-black/70 backdrop-blur-md" onClick={() => setSelected(null)} />
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-8 overflow-y-auto">
+          <div className="absolute inset-0 bg-black/75 backdrop-blur-md" onClick={() => setSelected(null)} />
           
-          <div className="relative w-full max-w-6xl popup-success">
-            <div className="absolute -inset-1 bg-gradient-to-r from-brand-warning via-brand-primary to-brand-primarySoft rounded-3xl blur-lg opacity-50" />
+          <div className="relative w-full max-w-6xl max-h-[calc(100dvh-1.5rem)] animate-fadeIn">
+            <div className="absolute -inset-1 bg-gradient-to-r from-brand-warning via-brand-primary to-brand-primarySoft rounded-3xl blur-lg opacity-50 pointer-events-none" />
             
-            <div className="relative overflow-hidden rounded-2xl md:rounded-3xl border border-brand-warning/20 bg-brand-bg/95 text-brand-text shadow-2xl grid grid-cols-1 md:grid-cols-[380px_1fr]">
+            <div className="relative max-h-[calc(100dvh-1.5rem)] overflow-y-auto md:overflow-hidden rounded-2xl md:rounded-3xl border border-brand-warning/20 bg-brand-bg/95 text-brand-text shadow-2xl grid grid-cols-1 md:grid-cols-[380px_1fr]">
               {/* Photo Section */}
-              <div className="relative bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center min-h-[280px] md:min-h-full overflow-hidden">
+              <div className="relative bg-gradient-to-br from-white/10 to-white/5 flex items-center justify-center min-h-[200px] md:min-h-full overflow-hidden">
                 {selected.photoUrl ? (
                   <>
                     <img src={toApiUrl(selected.photoUrl)} alt={selected.name} className="w-full h-full object-cover" />
@@ -298,7 +302,7 @@ export default function MyShowPage() {
               </div>
 
               {/* Info Section */}
-              <div className="p-6 md:p-10 space-y-6 relative overflow-y-auto max-h-[60vh] md:max-h-[80vh]">
+              <div className="p-5 sm:p-6 md:p-10 space-y-5 md:space-y-6 relative md:overflow-y-auto md:max-h-[80vh]">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl bg-brand-warning/20 flex items-center justify-center border border-brand-warning/30">
                     <CheckCircle size={28} className="text-brand-warning" />
@@ -322,7 +326,7 @@ export default function MyShowPage() {
 
                   <div>
                     <div className="text-sm text-brand-text/50 uppercase tracking-wider font-medium mb-2">Nama</div>
-                    <div className="text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-brand-text leading-tight text-glow-gold">
+                    <div className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-heading font-bold text-brand-text leading-tight text-glow-gold break-words">
                       {selected.name}
                     </div>
                   </div>

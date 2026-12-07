@@ -430,17 +430,17 @@ export default function TournamentCheckinPage() {
     <div className="min-h-screen bg-brand-bg p-4 md:p-6">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-3">
-            <Trophy className="w-8 h-8 text-brand-primary" />
-            <div>
-              <h1 className="text-xl font-bold text-brand-text">Tournament Check-in</h1>
-              <p className="text-sm text-brand-textMuted">
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div className="flex items-center gap-3 min-w-0">
+            <Trophy className="w-7 h-7 sm:w-8 sm:h-8 text-brand-primary shrink-0" />
+            <div className="min-w-0">
+              <h1 className="text-lg sm:text-xl font-bold text-brand-text truncate">Tournament Check-in</h1>
+              <p className="text-xs sm:text-sm text-brand-textMuted truncate">
                 {station.counterName} — {station.adminName}
               </p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 ml-auto">
             {/* Connection Status */}
             <button
               onClick={() => {
@@ -488,11 +488,11 @@ export default function TournamentCheckinPage() {
 
         {/* Settings Modal */}
         {showSettings && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-            <div className="bg-brand-surface rounded-2xl border border-brand-border p-6 max-w-md w-full">
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+            <div className="bg-brand-surface rounded-2xl border border-brand-border p-4 sm:p-6 max-w-md w-full max-h-[calc(100dvh-1.5rem)] overflow-y-auto">
               <div className="flex items-center justify-between mb-4">
                 <h2 className="text-lg font-bold text-brand-text">Station Settings</h2>
-                <button onClick={() => setShowSettings(false)} className="text-brand-textMuted hover:text-brand-text">
+                <button onClick={() => setShowSettings(false)} aria-label="Tutup" className="text-brand-textMuted hover:text-brand-text p-1">
                   <X size={20} />
                 </button>
               </div>
@@ -500,7 +500,7 @@ export default function TournamentCheckinPage() {
               <div className="space-y-4">
                 <div>
                   <label className="block text-xs text-brand-textMuted mb-1">Station ID</label>
-                  <div className="px-3 py-2 bg-brand-bg border border-brand-border rounded-lg text-brand-textMuted text-sm font-mono">
+                  <div className="px-3 py-2 bg-brand-bg border border-brand-border rounded-lg text-brand-textMuted text-xs sm:text-sm font-mono break-all">
                     {station.stationId}
                   </div>
                 </div>
@@ -545,15 +545,15 @@ export default function TournamentCheckinPage() {
                 )}
               </div>
 
-              <div className="flex justify-between gap-2 mt-6">
-                <Button variant="danger" size="sm" onClick={clearStation}>
+              <div className="flex flex-col-reverse sm:flex-row sm:justify-between gap-2.5 mt-6">
+                <Button variant="danger" size="sm" onClick={clearStation} className="w-full sm:w-auto">
                   <LogOut size={14} className="mr-1" /> Reset Station
                 </Button>
                 <div className="flex gap-2">
-                  <Button variant="secondary" onClick={() => setShowSettings(false)}>
+                  <Button variant="secondary" onClick={() => setShowSettings(false)} className="flex-1 sm:flex-initial">
                     Cancel
                   </Button>
-                  <Button onClick={() => saveStation(station)}>
+                  <Button onClick={() => saveStation(station)} className="flex-1 sm:flex-initial">
                     Save
                   </Button>
                 </div>
@@ -707,9 +707,9 @@ export default function TournamentCheckinPage() {
                                   : "bg-brand-bg border-brand-border"
                             }`}
                           >
-                            <div className="flex items-center justify-between mb-1">
-                              <div className="flex items-center gap-2">
-                                <Clock size={12} className="text-brand-textMuted" />
+                            <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 min-w-0">
+                                <Clock size={12} className="text-brand-textMuted shrink-0" />
                                 <span className="font-medium text-brand-text">{time}</span>
                                 {match.court && (
                                   <span className="text-xs text-brand-textMuted">• {match.court}</span>
@@ -718,7 +718,7 @@ export default function TournamentCheckinPage() {
                                   <span className="text-xs text-brand-textMuted">• {match.round}</span>
                                 )}
                               </div>
-                              <span className={`px-1.5 py-0.5 rounded text-xs font-medium ${
+                              <span className={`px-1.5 py-0.5 rounded text-xs font-medium shrink-0 ${
                                 match.status === "SCHEDULED"
                                   ? "bg-brand-primary/20 text-brand-primary"
                                   : match.status === "ONGOING"
@@ -728,12 +728,12 @@ export default function TournamentCheckinPage() {
                                 {match.status}
                               </span>
                             </div>
-                            <div className="flex items-center gap-2">
-                              <span className={match.teamA?.isEliminated ? "line-through text-brand-textMuted" : "text-brand-text font-medium"}>
+                            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+                              <span className={`break-words ${match.teamA?.isEliminated ? "line-through text-brand-textMuted" : "text-brand-text font-medium"}`}>
                                 {match.teamA?.name || "TBD"}
                               </span>
                               <span className="text-brand-textMuted text-xs">vs</span>
-                              <span className={match.teamB?.isEliminated ? "line-through text-brand-textMuted" : "text-brand-text font-medium"}>
+                              <span className={`break-words ${match.teamB?.isEliminated ? "line-through text-brand-textMuted" : "text-brand-text font-medium"}`}>
                                 {match.teamB?.name || "TBD"}
                               </span>
                             </div>

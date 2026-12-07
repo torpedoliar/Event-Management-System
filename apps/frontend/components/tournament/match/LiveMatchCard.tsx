@@ -67,63 +67,63 @@ export function LiveMatchCard({ match, tournamentName, onMatchClick }: LiveMatch
           </p>
         )}
 
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex-1 text-center">
-            <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center overflow-hidden">
+        <div className="flex items-center justify-between gap-2 sm:gap-4">
+          <div className="flex-1 min-w-0 text-center">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-2 sm:mb-3 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center overflow-hidden">
               {match.teamA?.logoUrl ? (
                 <img src={match.teamA.logoUrl} alt={teamAName} className="w-full h-full object-cover" />
               ) : (
-                <span className="text-2xl font-bold text-brand-textMuted">
+                <span className="text-xl sm:text-2xl font-bold text-brand-textMuted">
                   {teamAName.charAt(0).toUpperCase()}
                 </span>
               )}
             </div>
-            <h3 className="font-bold text-brand-text text-lg leading-tight mb-1 truncate">
+            <h3 className="font-bold text-brand-text text-sm sm:text-lg leading-tight mb-1 truncate">
               {teamAName}
             </h3>
             {match.setsA != null && (
-              <p className="text-brand-textMuted text-sm font-medium">Sets: {match.setsA}</p>
+              <p className="text-brand-textMuted text-xs sm:text-sm font-medium">Sets: {match.setsA}</p>
             )}
           </div>
 
-          <div className="text-center px-4">
+          <div className="text-center px-1 sm:px-4 shrink-0">
             {hasScores ? (
               <>
-                <div className="text-5xl font-black text-brand-text mb-1 tabular-nums tracking-tighter flex items-center justify-center">
+                <div className="text-3xl sm:text-5xl font-black text-brand-text mb-1 tabular-nums tracking-tighter flex items-center justify-center">
                   <span className={match.winnerId === match.teamAId ? "text-brand-success" : ""}>
                     {match.scoreA ?? "-"}
                   </span>
-                  <span className="text-2xl text-brand-textMuted/50 mx-2 font-normal">-</span>
+                  <span className="text-lg sm:text-2xl text-brand-textMuted/50 mx-1.5 sm:mx-2 font-normal">-</span>
                   <span className={match.winnerId === match.teamBId ? "text-brand-success" : ""}>
                     {match.scoreB ?? "-"}
                   </span>
                 </div>
                 {match.setsA != null && match.setsB != null && (
-                  <div className="text-sm font-medium text-brand-textMuted">
+                  <div className="text-xs sm:text-sm font-medium text-brand-textMuted">
                     {match.setsA} - {match.setsB}
                   </div>
                 )}
               </>
             ) : (
-              <div className="text-3xl font-medium text-brand-textMuted">vs</div>
+              <div className="text-xl sm:text-3xl font-medium text-brand-textMuted">vs</div>
             )}
           </div>
 
-          <div className="flex-1 text-center">
-            <div className="w-16 h-16 mx-auto mb-3 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center overflow-hidden">
+          <div className="flex-1 min-w-0 text-center">
+            <div className="w-12 h-12 sm:w-16 sm:h-16 mx-auto mb-2 sm:mb-3 rounded-full bg-brand-surface border border-brand-border flex items-center justify-center overflow-hidden">
               {match.teamB?.logoUrl ? (
                 <img src={match.teamB.logoUrl} alt={teamBName} className="w-full h-full object-cover" />
               ) : (
-                <span className="text-2xl font-bold text-brand-textMuted">
+                <span className="text-xl sm:text-2xl font-bold text-brand-textMuted">
                   {teamBName.charAt(0).toUpperCase()}
                 </span>
               )}
             </div>
-            <h3 className="font-bold text-brand-text text-lg leading-tight mb-1 truncate">
+            <h3 className="font-bold text-brand-text text-sm sm:text-lg leading-tight mb-1 truncate">
               {teamBName}
             </h3>
             {match.setsB != null && (
-              <p className="text-brand-textMuted text-sm font-medium">Sets: {match.setsB}</p>
+              <p className="text-brand-textMuted text-xs sm:text-sm font-medium">Sets: {match.setsB}</p>
             )}
           </div>
         </div>

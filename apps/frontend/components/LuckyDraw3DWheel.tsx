@@ -210,7 +210,7 @@ export default function LuckyDraw3DWheel({
   return (
      <div className="relative w-full max-w-[1200px] mx-auto" style={{ perspective: '1000px' }}>
        {/* ═══ GOLDEN CELEBRATION WHEEL ═══ */}
-       <div className="relative flex items-center justify-center h-[500px]">
+       <div className="relative flex items-center justify-center h-[300px] sm:h-[400px] md:h-[500px]">
          
          {/* Subtle glow behind the wheel */}
          <div className="absolute inset-0 rounded-3xl opacity-30 blur-3xl pointer-events-none"
@@ -240,16 +240,16 @@ export default function LuckyDraw3DWheel({
                         boxShadow: '0 4px 15px rgba(0,0,0,0.5), 0 0 8px rgba(212,168,83,0.1)'
                      }}
                   >
-                     <div className="flex items-center w-full px-12">
-                        <div className="font-black text-5xl tracking-widest text-brand-primary w-32 text-left shrink-0"
+                     <div className="flex items-center gap-3 w-full px-4 sm:px-12">
+                        <div className="font-black text-xl sm:text-4xl md:text-5xl tracking-wider sm:tracking-widest text-brand-primary w-20 sm:w-32 text-left shrink-0 truncate"
                              style={{ textShadow: '0 0 16px rgba(212,168,83,0.6)' }}>
                           {item.guestId || item.queueNumber}
                         </div>
                         <div className="flex-1 flex flex-col items-end min-w-0">
-                          <span className="font-bold text-3xl md:text-4xl text-brand-text uppercase tracking-wide leading-tight truncate w-full text-right">
+                          <span className="font-bold text-lg sm:text-3xl md:text-4xl text-brand-text uppercase tracking-wide leading-tight truncate w-full text-right">
                             {item.name}
                           </span>
-                          <span className="text-lg font-mono text-brand-primarySoft/70 mt-1 text-right tracking-wider truncate w-full">
+                          <span className="text-xs sm:text-lg font-mono text-brand-primarySoft/70 mt-0.5 sm:mt-1 text-right tracking-wider truncate w-full">
                             {item.company || '-'}
                           </span>
                         </div>
@@ -267,10 +267,10 @@ export default function LuckyDraw3DWheel({
                 }}>
              
              {/* Chevron Indicators */}
-             <div className="absolute -left-5 top-1/2 -translate-y-1/2 text-brand-primary font-black text-sm tracking-tighter drop-shadow-[0_0_8px_rgba(212,168,83,0.8)]">
+             <div className="absolute left-1 top-1/2 -translate-y-1/2 text-brand-primary font-black text-xs sm:text-sm tracking-tighter drop-shadow-[0_0_8px_rgba(212,168,83,0.8)]">
                 &gt;&gt;
              </div>
-             <div className="absolute -right-5 top-1/2 -translate-y-1/2 text-brand-primary font-black text-sm tracking-tighter drop-shadow-[0_0_8px_rgba(212,168,83,0.8)]">
+             <div className="absolute right-1 top-1/2 -translate-y-1/2 text-brand-primary font-black text-xs sm:text-sm tracking-tighter drop-shadow-[0_0_8px_rgba(212,168,83,0.8)]">
                 &lt;&lt;
              </div>
              

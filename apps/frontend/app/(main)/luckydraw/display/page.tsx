@@ -457,21 +457,35 @@ export default function LiveDisplayPage() {
         }
     };
 
+    const [viewportWidth, setViewportWidth] = useState(1280);
+
+    useEffect(() => {
+        const updateWidth = () => setViewportWidth(window.innerWidth);
+        updateWidth();
+        window.addEventListener('resize', updateWidth);
+        return () => window.removeEventListener('resize', updateWidth);
+    }, []);
+
     const getCharSize = () => {
         const count = slotRows.length || (isUtama ? 1 : drawCount);
-        if (count === 1) return 80;
-        if (count <= 3) return 60;
-        if (count <= 5) return 50;
-        if (count <= 10) return 40;
-        if (count <= 20) return 30;
-        return 24;
+        let base = 24;
+        if (count === 1) base = 80;
+        else if (count <= 3) base = 60;
+        else if (count <= 5) base = 50;
+        else if (count <= 10) base = 40;
+        else if (count <= 20) base = 30;
+        if (viewportWidth < 640) {
+            const maxChar = Math.max(20, Math.floor((viewportWidth - 112) / 9));
+            return Math.min(base, maxChar);
+        }
+        return base;
     };
 
     const getGridClass = () => {
         const count = slotRows.length || (isUtama ? 1 : drawCount);
         if (count <= 5) return 'grid-cols-1';
-        if (count <= 20) return 'grid-cols-2';
-        return 'grid-cols-3';
+        if (count <= 20) return 'grid-cols-1 md:grid-cols-2';
+        return 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
     };
 
     const selectedPrize = prizes.find(p => p.id === selectedPrizeId);
@@ -481,9 +495,9 @@ export default function LiveDisplayPage() {
     if (loading) return <div className="min-h-[100dvh] flex items-center justify-center text-brand-text">Loading...</div>;
 
     return (
-        <div className={`min-h-[100dvh] flex flex-col p-8 relative overflow-hidden ${screenShake ? 'animate-screen-shake' : ''}`}>
+        <div className={`min-h-[100dvh] flex flex-col p-3 sm:p-6 md:p-8 relative overflow-hidden ${screenShake ? 'animate-screen-shake' : ''}`}>
             {/* Mode Selector Dropdown */}
-            <div className={`fixed ${isFullscreen ? 'top-6' : 'top-24'} left-6 z-[70]`}>
+            <div className={`mb-3 md:mb-0 md:fixed ${isFullscreen ? 'md:top-6' : 'md:top-24'} md:left-6 z-40 md:z-[70]`}>
                 <select
                     onChange={(e) => {
                         if (e.target.value === 'classic') {
@@ -493,7 +507,7 @@ export default function LiveDisplayPage() {
                         }
                     }}
                     value="slot"
-                    className="bg-brand-bgElevated/80 border border-brand-primary/50 text-brand-primarySoft text-sm rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-primary backdrop-blur-xl transition-all shadow-lg font-mono tracking-wider cursor-pointer"
+                    className="w-full sm:w-auto bg-brand-bgElevated/80 border border-brand-primary/50 text-brand-primarySoft text-sm rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-brand-primary backdrop-blur-xl transition-all shadow-lg font-mono tracking-wider cursor-pointer"
                 >
                     <option value="classic">🎲 Classic Mode</option>
                     <option value="slot">🎰 Slot Machine Mode</option>
@@ -507,8 +521,8 @@ export default function LiveDisplayPage() {
             <audio ref={audioGrandWinRef} src={toApiUrl(eventCfg?.grandWinSoundUrl || "/sounds/grand-win.mp3")} preload="auto" />
 
             {!soundEnabled && !loading && (
-                <div className="fixed top-0 left-0 right-0 z-50 bg-brand-warning/20 backdrop-blur-sm border-b border-brand-warning/30 px-4 py-2 flex items-center justify-between">
-                    <span className="text-brand-warning text-sm">Enable sound for the full experience</span>
+                <div className="mb-3 md:mb-0 md:fixed md:top-0 md:left-0 md:right-0 z-40 md:z-50 rounded-xl md:rounded-none bg-brand-warning/20 backdrop-blur-sm border border-brand-warning/30 md:border-x-0 md:border-t-0 px-4 py-2 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-brand-warning text-xs sm:text-sm">Enable sound for the full experience</span>
                     <div className="flex gap-2">
                         <button onClick={toggleSound} className="px-3 py-1 text-xs rounded-lg bg-brand-primary text-brand-bg font-semibold">Enable</button>
                         <button onClick={() => setSoundEnabled(true)} className="px-3 py-1 text-xs rounded-lg border border-brand-border text-brand-textMuted hover:text-brand-text">Dismiss</button>
@@ -519,30 +533,30 @@ export default function LiveDisplayPage() {
             {screenFlash && <div className="fixed inset-0 z-[60] bg-white pointer-events-none animate-[screen-flash_0.3s_ease-out]" />}
             {darkReveal && <div className="dark-reveal pointer-events-none" />}
 
-            <div className="relative z-10 flex justify-between items-start mb-8 mt-12 md:mt-0">
+            <div className="relative z-10 flex flex-wrap justify-between items-center gap-3 mb-4 sm:mb-8 md:mt-0">
                 <div className="flex items-center gap-4">
-                    {eventCfg?.logoUrl && <img src={toApiUrl(eventCfg.logoUrl)} className="h-16 drop-shadow-xl" alt="logo" />}
+                    {eventCfg?.logoUrl && <img src={toApiUrl(eventCfg.logoUrl)} className="h-10 sm:h-16 drop-shadow-xl" alt="logo" />}
 
                 </div>
                 
-                <div className="flex items-center gap-3">
-                    <button onClick={() => setIsFullscreen(!isFullscreen)} className="p-4 rounded-full bg-brand-surface/50 hover:bg-brand-surface backdrop-blur-md text-brand-text transition-all flex items-center gap-2 group" title={isFullscreen ? "Show Navigation" : "Hide Navigation (Fullscreen)"}>
-                        <Monitor size={24} className={isFullscreen ? 'text-brand-primary' : ''} />
+                <div className="flex items-center gap-2 sm:gap-3 ml-auto">
+                    <button onClick={() => setIsFullscreen(!isFullscreen)} className="p-2.5 sm:p-4 rounded-full bg-brand-surface/50 hover:bg-brand-surface backdrop-blur-md text-brand-text transition-all flex items-center gap-2 group" title={isFullscreen ? "Show Navigation" : "Hide Navigation (Fullscreen)"}>
+                        <Monitor size={20} className={isFullscreen ? 'text-brand-primary' : ''} />
                     </button>
-                    <button onClick={() => setShowHistory(true)} className="p-4 rounded-full bg-brand-surface/50 hover:bg-brand-surface backdrop-blur-md text-brand-primarySoft transition-all flex items-center gap-2 group">
-                        <History size={24} />
-                        <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 font-mono text-sm uppercase tracking-widest whitespace-nowrap">Riwayat</span>
+                    <button onClick={() => setShowHistory(true)} className="p-2.5 sm:p-4 rounded-full bg-brand-surface/50 hover:bg-brand-surface backdrop-blur-md text-brand-primarySoft transition-all flex items-center gap-2 group">
+                        <History size={20} />
+                        <span className="max-w-0 overflow-hidden group-hover:max-w-xs transition-all duration-500 font-mono text-sm uppercase tracking-widest whitespace-nowrap hidden sm:inline">Riwayat</span>
                     </button>
-                    <button onClick={toggleSound} className="p-4 rounded-full bg-brand-surface/50 hover:bg-brand-surface backdrop-blur-md text-brand-text transition-all">
-                        {soundEnabled ? <Volume2 size={24} /> : <VolumeX size={24} />}
+                    <button onClick={toggleSound} className="p-2.5 sm:p-4 rounded-full bg-brand-surface/50 hover:bg-brand-surface backdrop-blur-md text-brand-text transition-all">
+                        {soundEnabled ? <Volume2 size={20} /> : <VolumeX size={20} />}
                     </button>
                 </div>
             </div>
 
-            <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-[95vw] mx-auto gap-8">
+            <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-[95vw] mx-auto gap-5 sm:gap-8">
                 
-                <div className="flex flex-col md:flex-row items-center justify-center gap-6 w-full max-w-4xl mx-auto bg-gradient-to-b from-brand-bgElevated to-brand-bgSubtle border border-brand-border rounded-2xl p-6">
-                    <div className="flex-1 w-full">
+                <div className="flex flex-col md:flex-row items-center justify-center gap-4 sm:gap-6 w-full max-w-4xl mx-auto bg-gradient-to-b from-brand-bgElevated to-brand-bgSubtle border border-brand-border rounded-2xl p-4 sm:p-6">
+                    <div className="flex-1 w-full min-w-0">
                         <select
                             value={selectedPrizeId}
                             onChange={(e) => {
@@ -552,7 +566,7 @@ export default function LiveDisplayPage() {
                                 setGrandWinner(null);
                                 setDrawCount(1);
                             }}
-                            className="w-full bg-brand-bgElevated/80 border border-brand-primary/30 text-brand-primarySoft text-xl rounded-full px-6 py-3 focus:outline-none focus:ring-2 focus:ring-brand-primary/50 font-mono tracking-widest uppercase text-center"
+                            className="w-full bg-brand-bgElevated/80 border border-brand-primary/30 text-brand-primarySoft text-sm sm:text-xl rounded-full px-4 sm:px-6 py-2.5 sm:py-3 focus:outline-none focus:ring-2 focus:ring-brand-primary/50 font-mono tracking-wider sm:tracking-widest uppercase text-center"
                         >
                             {prizes.map(p => (
                                 <option key={p.id} value={p.id} className="bg-brand-bgElevated text-brand-text font-sans">
@@ -563,14 +577,14 @@ export default function LiveDisplayPage() {
                     </div>
 
                     {!isUtama && (
-                        <div className="flex items-center gap-4 bg-brand-bg/50 px-6 py-3 rounded-full border border-brand-border">
-                            <span className="text-brand-textMuted font-mono text-sm tracking-widest">DRAW COUNT:</span>
-                            <div className="flex gap-2">
+                        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 bg-brand-bg/50 px-4 py-2.5 sm:px-6 sm:py-3 rounded-2xl sm:rounded-full border border-brand-border w-full md:w-auto">
+                            <span className="text-brand-textMuted font-mono text-xs sm:text-sm tracking-widest">DRAW COUNT:</span>
+                            <div className="flex gap-1.5 sm:gap-2">
                                 {[1, 5, 10, 20].map(n => (
                                     <button
                                         key={n}
                                         onClick={() => setDrawCount(n)}
-                                        className={`w-10 h-10 rounded-full font-bold transition-all ${drawCount === n ? 'bg-brand-primary text-brand-bg' : 'bg-brand-text/10 text-brand-text hover:bg-brand-text/20'}`}
+                                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full text-sm font-bold transition-all ${drawCount === n ? 'bg-brand-primary text-brand-bg' : 'bg-brand-text/10 text-brand-text hover:bg-brand-text/20'}`}
                                     >
                                         {n}
                                     </button>
@@ -594,33 +608,35 @@ export default function LiveDisplayPage() {
                     </div>
                 </div>
 
-                <div className={`w-full max-w-[1400px] slot-frame relative transition-all duration-1000 bg-gradient-to-b from-brand-bgElevated to-brand-bgSubtle border border-brand-border rounded-xl border-t-brand-primary ${isUtama ? 'border-brand-primary/50 shadow-[0_0_100px_rgba(212,168,83,0.12)]' : ''}`}>
-                    <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black px-8 py-2 rounded-full border border-brand-primary/40 font-mono text-brand-primary tracking-[0.3em] text-sm shadow-[0_0_20px_rgba(212,168,83,0.3)]">
+                <div className={`w-full max-w-[1400px] slot-frame !p-4 sm:!p-8 relative transition-all duration-1000 bg-gradient-to-b from-brand-bgElevated to-brand-bgSubtle border border-brand-border rounded-xl border-t-brand-primary ${isUtama ? 'border-brand-primary/50 shadow-[0_0_100px_rgba(212,168,83,0.12)]' : ''}`}>
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-black px-4 sm:px-8 py-1.5 sm:py-2 rounded-full border border-brand-primary/40 font-mono text-brand-primary tracking-[0.15em] sm:tracking-[0.3em] text-xs sm:text-sm whitespace-nowrap shadow-[0_0_20px_rgba(212,168,83,0.3)]">
                         {isUtama ? 'SINGLE WINNER MODE' : `MULTI WINNER MODE (${drawCount}x)`}
                     </div>
 
-                    <div className={`grid ${getGridClass()} gap-x-12 gap-y-8 justify-items-center py-6 px-4`}>
+                    <div className={`grid ${getGridClass()} gap-x-4 md:gap-x-12 gap-y-6 sm:gap-y-8 justify-items-center py-4 sm:py-6 px-1 sm:px-4`}>
                         {(slotRows.length > 0 ? slotRows : Array(isUtama ? 1 : drawCount).fill({ winnerChars: Array(10).fill('0') })).map((row, rowIdx) => (
-                            <div key={rowIdx} className="flex flex-col items-center gap-4">
-                                <div className="flex items-center bg-black/60 rounded-xl p-2 border border-white/5 shadow-inner">
-                                    {row.winnerChars.map((char: string, colIdx: number) => (
-                                        <React.Fragment key={colIdx}>
-                                            <SlotReel
-                                                spinning={spinning}
-                                                targetChar={char}
-                                                locked={colIdx >= (10 - globalLockedCount)}
-                                                reelIndex={colIdx}
-                                                charSize={getCharSize()}
-                                            />
-                                            {colIdx < 9 && <div className="w-[1px] h-full bg-brand-primary/20 mx-1" />}
-                                        </React.Fragment>
-                                    ))}
+                            <div key={rowIdx} className="flex flex-col items-center gap-3 sm:gap-4 max-w-full">
+                                <div className="max-w-full overflow-x-auto">
+                                    <div className="flex items-center bg-black/60 rounded-xl p-1.5 sm:p-2 border border-white/5 shadow-inner w-max mx-auto">
+                                        {row.winnerChars.map((char: string, colIdx: number) => (
+                                            <React.Fragment key={colIdx}>
+                                                <SlotReel
+                                                    spinning={spinning}
+                                                    targetChar={char}
+                                                    locked={colIdx >= (10 - globalLockedCount)}
+                                                    reelIndex={colIdx}
+                                                    charSize={getCharSize()}
+                                                />
+                                                {colIdx < 9 && <div className="w-[1px] h-full bg-brand-primary/20 mx-0.5 sm:mx-1" />}
+                                            </React.Fragment>
+                                        ))}
+                                    </div>
                                 </div>
                                 
                                 {revealedWinners.find(w => (w.guestId || String(w.queueNumber)) === row.winnerId) && !isUtama && (
-                                    <div className="h-8 animate-winner-reveal text-center">
-                                        <div className="font-bold text-brand-text text-lg tracking-wider bg-brand-bg/50 px-4 py-1 rounded-full border border-brand-border shadow-gold">
-                                            {row.winner.name} <span className="text-brand-primarySoft text-sm ml-2">{row.winner.company}</span>
+                                    <div className="min-h-8 animate-winner-reveal text-center max-w-full">
+                                        <div className="font-bold text-brand-text text-sm sm:text-lg tracking-wider bg-brand-bg/50 px-3 sm:px-4 py-1 rounded-2xl sm:rounded-full border border-brand-border shadow-gold break-words">
+                                            {row.winner.name} <span className="text-brand-primarySoft text-xs sm:text-sm ml-1.5 sm:ml-2">{row.winner.company}</span>
                                         </div>
                                     </div>
                                 )}
@@ -631,15 +647,15 @@ export default function LiveDisplayPage() {
 
                 {grandWinner && isUtama && (
                     <div className="w-full max-w-4xl mx-auto mt-4 relative z-[70]">
-                        <div className="winner-card bg-brand-bg/80 backdrop-blur-md border-2 border-brand-primary rounded-[3rem] p-8 text-center shadow-gold">
-                            <h3 className="text-2xl font-mono text-brand-primary mb-2 tracking-[0.5em] uppercase">GRAND PRIZE WINNER</h3>
+                        <div className="winner-card bg-brand-bg/80 backdrop-blur-md border-2 border-brand-primary rounded-2xl sm:rounded-[3rem] p-5 sm:p-8 text-center shadow-gold">
+                            <h3 className="text-sm sm:text-2xl font-mono text-brand-primary mb-2 tracking-[0.2em] sm:tracking-[0.5em] uppercase">GRAND PRIZE WINNER</h3>
                             {grandWinner.photoUrl && (
-                                <img src={toApiUrl(grandWinner.photoUrl)} alt="" className="mx-auto mb-4 h-28 w-28 rounded-full object-cover border-2 border-brand-primary" />
+                                <img src={toApiUrl(grandWinner.photoUrl)} alt="" className="mx-auto mb-4 h-20 w-20 sm:h-28 sm:w-28 rounded-full object-cover border-2 border-brand-primary" />
                             )}
-                            <div className="text-5xl md:text-7xl font-black text-brand-text mb-4 uppercase tracking-tighter drop-shadow-2xl">
+                            <div className="text-3xl sm:text-5xl md:text-7xl font-black text-brand-text mb-3 sm:mb-4 uppercase tracking-tighter drop-shadow-2xl break-words">
                                 {grandWinner.name}
                             </div>
-                            <div className="text-2xl text-brand-primarySoft font-mono tracking-widest">
+                            <div className="text-base sm:text-2xl text-brand-primarySoft font-mono tracking-wider sm:tracking-widest break-words">
                                 {grandWinner.company || '-'}
                             </div>
                         </div>
@@ -655,9 +671,9 @@ export default function LiveDisplayPage() {
                             : ''}
                 </p>
 
-                <div className="mt-8 flex flex-col items-center gap-4 w-full">
+                <div className="mt-4 sm:mt-8 flex flex-col items-center gap-4 w-full">
                     {drawError && (
-                        <div role="alert" className="px-6 py-3 rounded-xl border border-brand-danger/40 bg-brand-danger/10 text-brand-danger text-sm text-center max-w-xl">
+                        <div role="alert" className="px-4 sm:px-6 py-3 rounded-xl border border-brand-danger/40 bg-brand-danger/10 text-brand-danger text-sm text-center max-w-xl">
                             {drawError}
                         </div>
                     )}
@@ -665,7 +681,7 @@ export default function LiveDisplayPage() {
                         onClick={handleSpin}
                         disabled={spinning || isSoldOut || !selectedPrizeId}
                         className={`
-                            relative px-16 py-6 rounded-full font-black text-2xl md:text-3xl font-mono tracking-[0.3em] uppercase transition-all duration-300 transform hover:scale-105 active:scale-95
+                            relative px-6 sm:px-16 py-4 sm:py-6 rounded-full font-black text-base sm:text-2xl md:text-3xl font-mono tracking-[0.12em] sm:tracking-[0.3em] uppercase transition-all duration-300 transform hover:scale-105 active:scale-95 max-w-full
                             ${spinning
                                 ? 'bg-brand-border/50 text-brand-textMuted cursor-not-allowed border border-brand-border'
                                 : isSoldOut
