@@ -252,19 +252,24 @@ function SystemPage() {
   }
 
   return (
-    <main className="min-h-screen py-5 sm:py-8 px-4">
+    <main className="min-h-screen py-5 sm:py-8 px-4 sm:px-6 lg:px-8">
       <div className="w-full max-w-[1680px] mx-auto space-y-5 sm:space-y-6">
         {/* Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="min-w-0">
-            <h1 className="admin-title">System Monitor</h1>
-            <p className="text-white/60 text-sm">Health, logs, dan audit trail sistem</p>
+            <h1 className="admin-title flex items-center gap-2.5">
+              <Activity className="w-6 h-6 text-brand-primary shrink-0" />
+              <span>System Monitor</span>
+            </h1>
+            <p className="text-brand-textMuted text-sm mt-1">
+              Kesehatan server, log aplikasi, dan audit trail aktivitas admin.
+            </p>
           </div>
-          <div className="flex flex-wrap gap-2.5 sm:gap-3">
+          <div className="flex flex-wrap gap-2">
             <button
               onClick={handleClearLocalCache}
               disabled={isClearingCache}
-              className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-brand-danger/20 hover:bg-brand-danger/30 text-brand-danger border border-brand-danger/30 text-sm transition-colors disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-danger/15 hover:bg-brand-danger/25 text-brand-danger border border-brand-danger/30 text-sm font-medium transition-colors disabled:opacity-50"
               title="Hapus IndexedDB & LocalStorage"
             >
               <Trash2 className="w-4 h-4 shrink-0" />
@@ -276,127 +281,131 @@ function SystemPage() {
                 else if (tab === 'logs') loadLogContent();
                 else loadAuditLogs();
               }}
-              className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm transition-colors"
+              className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-brand-surface hover:bg-white/[0.08] text-brand-text border border-brand-border text-sm font-medium transition-colors"
             >
-              <RefreshCw className="w-4 h-4 shrink-0" />
+              <RefreshCw className="w-4 h-4 shrink-0 text-brand-primary" />
               Refresh
             </button>
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-2 border-b border-white/10 pb-2 overflow-x-auto scrollbar-hide">
-          <button
-            onClick={() => setTab('health')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-              tab === 'health' ? 'bg-brand-primary text-white' : 'text-white/60 hover:bg-white/10'
-            }`}
-          >
-            <Activity className="w-4 h-4" />
-            Health
-          </button>
-          <button
-            onClick={() => setTab('logs')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-              tab === 'logs' ? 'bg-brand-primary text-white' : 'text-white/60 hover:bg-white/10'
-            }`}
-          >
-            <FileText className="w-4 h-4" />
-            Logs
-          </button>
-          <button
-            onClick={() => setTab('audit')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
-              tab === 'audit' ? 'bg-brand-primary text-white' : 'text-white/60 hover:bg-white/10'
-            }`}
-          >
-            <Clock className="w-4 h-4" />
-            Audit Trail
-          </button>
+        <div className="flex gap-2 border-b border-brand-border pb-2.5 overflow-x-auto scrollbar-hide">
+          {[
+            { id: 'health' as const, label: 'Health', icon: <Activity className="w-4 h-4" /> },
+            { id: 'logs' as const, label: 'Logs', icon: <FileText className="w-4 h-4" /> },
+            { id: 'audit' as const, label: 'Audit Trail', icon: <Clock className="w-4 h-4" /> },
+          ].map((t) => (
+            <button
+              key={t.id}
+              onClick={() => setTab(t.id)}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-colors shrink-0 border ${
+                tab === t.id
+                  ? 'bg-brand-primary/15 text-brand-primary border-brand-primary/35'
+                  : 'text-brand-textMuted border-transparent hover:text-brand-text hover:bg-white/[0.04]'
+              }`}
+            >
+              {t.icon}
+              <span>{t.label}</span>
+            </button>
+          ))}
         </div>
 
         {/* Health Tab */}
         {tab === 'health' && health && (
           <div className="space-y-6">
             {/* Status Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-              <div className="surface p-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="surface p-5 border-t-2 border-t-brand-success/70">
                 <div className="flex items-center justify-between mb-3">
                   {getStatusIcon(health.status)}
-                  <span className={`text-xs px-2 py-1 rounded-full ${
-                    health.status === 'healthy' ? 'bg-brand-success/20 text-brand-success' :
-                    health.status === 'degraded' ? 'bg-brand-warning/20 text-brand-warning' :
-                    'bg-brand-danger/20 text-brand-danger'
+                  <span className={`text-xs font-mono px-2.5 py-0.5 rounded-full border ${
+                    health.status === 'healthy' ? 'bg-brand-success/15 text-brand-success border-brand-success/30' :
+                    health.status === 'degraded' ? 'bg-brand-warning/15 text-brand-warning border-brand-warning/30' :
+                    'bg-brand-danger/15 text-brand-danger border-brand-danger/30'
                   }`}>
                     {health.status.toUpperCase()}
                   </span>
                 </div>
-                <p className="text-white/60 text-sm">System Status</p>
-                <p className="text-2xl font-bold text-white capitalize">{health.status}</p>
+                <p className="text-brand-textMuted text-xs uppercase tracking-wider">System Status</p>
+                <p className="text-2xl font-bold text-brand-text capitalize mt-1">{health.status}</p>
               </div>
 
-              <div className="surface p-5">
+              <div className="surface p-5 border-t-2 border-t-brand-primary/70">
                 <div className="flex items-center justify-between mb-3">
                   <Server className="w-5 h-5 text-brand-primary" />
+                  <span className="text-xs font-mono text-brand-textDim">v{health.version}</span>
                 </div>
-                <p className="text-white/60 text-sm">Uptime</p>
-                <p className="text-2xl font-bold text-white">{formatUptime(health.uptime)}</p>
+                <p className="text-brand-textMuted text-xs uppercase tracking-wider">Uptime</p>
+                <p className="text-2xl font-bold text-brand-text font-mono mt-1">{formatUptime(health.uptime)}</p>
               </div>
 
-              <div className="surface p-5">
+              <div className="surface p-5 border-t-2 border-t-brand-primary/70">
                 <div className="flex items-center justify-between mb-3">
                   <Database className="w-5 h-5 text-brand-primary" />
-                  <span className={`text-xs px-2 py-1 rounded-full ${
-                    health.checks.database.status === 'healthy' 
-                      ? 'bg-brand-success/20 text-brand-success' 
-                      : 'bg-brand-danger/20 text-brand-danger'
+                  <span className={`text-xs font-mono px-2.5 py-0.5 rounded-full border ${
+                    health.checks.database.status === 'healthy'
+                      ? 'bg-brand-success/15 text-brand-success border-brand-success/30'
+                      : 'bg-brand-danger/15 text-brand-danger border-brand-danger/30'
                   }`}>
                     {health.checks.database.responseTime}ms
                   </span>
                 </div>
-                <p className="text-white/60 text-sm">Database</p>
-                <p className="text-2xl font-bold text-white capitalize">{health.checks.database.status}</p>
+                <p className="text-brand-textMuted text-xs uppercase tracking-wider">Database</p>
+                <p className="text-2xl font-bold text-brand-text capitalize mt-1">{health.checks.database.status}</p>
               </div>
 
-              <div className="surface p-5">
+              <div className="surface p-5 border-t-2 border-t-brand-warning/70">
                 <div className="flex items-center justify-between mb-3">
                   <HardDrive className="w-5 h-5 text-brand-warning" />
-                  <span className={`text-xs px-2 py-1 rounded-full ${
-                    health.checks.memory.percentUsed > 90 ? 'bg-brand-danger/20 text-brand-danger' :
-                    health.checks.memory.percentUsed > 70 ? 'bg-brand-warning/20 text-brand-warning' :
-                    'bg-brand-success/20 text-brand-success'
+                  <span className={`text-xs font-mono px-2.5 py-0.5 rounded-full border ${
+                    health.checks.memory.percentUsed > 90 ? 'bg-brand-danger/15 text-brand-danger border-brand-danger/30' :
+                    health.checks.memory.percentUsed > 70 ? 'bg-brand-warning/15 text-brand-warning border-brand-warning/30' :
+                    'bg-brand-success/15 text-brand-success border-brand-success/30'
                   }`}>
                     {health.checks.memory.percentUsed}%
                   </span>
                 </div>
-                <p className="text-white/60 text-sm">Memory Usage</p>
-                <p className="text-2xl font-bold text-white">
+                <p className="text-brand-textMuted text-xs uppercase tracking-wider">Memory Usage</p>
+                <p className="text-xl font-bold text-brand-text font-mono mt-1">
                   {health.checks.memory.heapUsed} / {health.checks.memory.heapTotal} MB
                 </p>
+                <div className="mt-2.5 h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
+                  <div
+                    className={`h-full rounded-full transition-all duration-500 ${
+                      health.checks.memory.percentUsed > 90 ? 'bg-brand-danger' :
+                      health.checks.memory.percentUsed > 70 ? 'bg-brand-warning' :
+                      'bg-brand-success'
+                    }`}
+                    style={{ width: `${Math.min(100, health.checks.memory.percentUsed)}%` }}
+                  />
+                </div>
               </div>
             </div>
 
             {/* System Info */}
             <div className="surface p-6">
-              <h3 className="text-lg font-semibold text-white mb-4">System Information</h3>
+              <h3 className="text-base font-semibold text-brand-text mb-4 pb-3 border-b border-brand-border/70">
+                System Information
+              </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div>
-                  <p className="text-white/40 text-sm">Version</p>
-                  <p className="text-white font-medium">{health.version}</p>
+                <div className="rounded-xl bg-brand-bgSubtle border border-brand-border p-3.5">
+                  <p className="text-brand-textMuted text-xs uppercase tracking-wider">Version</p>
+                  <p className="text-brand-text font-mono font-medium mt-1">{health.version}</p>
                 </div>
-                <div>
-                  <p className="text-white/40 text-sm">Last Check</p>
-                  <p className="text-white font-medium">
+                <div className="rounded-xl bg-brand-bgSubtle border border-brand-border p-3.5">
+                  <p className="text-brand-textMuted text-xs uppercase tracking-wider">Last Check</p>
+                  <p className="text-brand-text font-mono text-sm mt-1">
                     {new Date(health.timestamp).toLocaleString('id-ID')}
                   </p>
                 </div>
-                <div>
-                  <p className="text-white/40 text-sm">RSS Memory</p>
-                  <p className="text-white font-medium">{health.checks.memory.rss} MB</p>
+                <div className="rounded-xl bg-brand-bgSubtle border border-brand-border p-3.5">
+                  <p className="text-brand-textMuted text-xs uppercase tracking-wider">RSS Memory</p>
+                  <p className="text-brand-text font-mono font-medium mt-1">{health.checks.memory.rss} MB</p>
                 </div>
-                <div>
-                  <p className="text-white/40 text-sm">DB Response</p>
-                  <p className="text-white font-medium">{health.checks.database.responseTime} ms</p>
+                <div className="rounded-xl bg-brand-bgSubtle border border-brand-border p-3.5">
+                  <p className="text-brand-textMuted text-xs uppercase tracking-wider">DB Response</p>
+                  <p className="text-brand-text font-mono font-medium mt-1">{health.checks.database.responseTime} ms</p>
                 </div>
               </div>
             </div>
@@ -408,29 +417,29 @@ function SystemPage() {
           <div className="space-y-4">
             {/* Log Stats */}
             {logStats && (
-              <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                <div className="surface p-4">
-                  <p className="text-white/60 text-sm">Total (7 days)</p>
-                  <p className="text-2xl font-bold text-white">{logStats.total.toLocaleString()}</p>
+              <div className="grid grid-cols-2 md:grid-cols-5 gap-3 sm:gap-4">
+                <div className="surface p-4 border-t-2 border-t-brand-primary/60">
+                  <p className="text-brand-textMuted text-xs uppercase tracking-wider">Total (7 days)</p>
+                  <p className="text-2xl font-bold text-brand-text font-mono mt-1">{logStats.total.toLocaleString()}</p>
                 </div>
                 {Object.entries(logStats.byLevel).slice(0, 4).map(([level, count]) => (
                   <div key={level} className="surface p-4">
-                    <p className={`text-sm capitalize ${getLevelColor(level).split(' ')[0]}`}>{level}</p>
-                    <p className="text-2xl font-bold text-white">{count.toLocaleString()}</p>
+                    <p className={`text-xs uppercase tracking-wider font-medium ${getLevelColor(level).split(' ')[0]}`}>{level}</p>
+                    <p className="text-2xl font-bold text-brand-text font-mono mt-1">{count.toLocaleString()}</p>
                   </div>
                 ))}
               </div>
             )}
 
             {/* Filters */}
-            <div className="flex flex-wrap gap-3">
+            <div className="surface p-3.5 flex flex-wrap gap-3">
               <select
                 value={selectedLogFile}
                 onChange={(e) => setSelectedLogFile(e.target.value)}
-                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-lg bg-white/10 text-white border border-white/20 text-sm"
+                className="control w-full sm:w-auto max-w-full px-3 py-2 rounded-lg bg-brand-surface text-brand-text border border-brand-border text-sm"
               >
                 {logFiles.map((f) => (
-                  <option key={f.name} value={f.name} className="bg-gray-800">
+                  <option key={f.name} value={f.name} className="bg-brand-bgElevated">
                     {f.name} ({formatBytes(f.size)})
                   </option>
                 ))}
@@ -439,51 +448,49 @@ function SystemPage() {
               <select
                 value={logLevel}
                 onChange={(e) => setLogLevel(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-white/10 text-white border border-white/20"
+                className="control px-3 py-2 rounded-lg bg-brand-surface text-brand-text border border-brand-border text-sm"
               >
-                <option value="" className="bg-gray-800">All Levels</option>
-                <option value="error" className="bg-gray-800">Error</option>
-                <option value="warn" className="bg-gray-800">Warning</option>
-                <option value="info" className="bg-gray-800">Info</option>
-                <option value="debug" className="bg-gray-800">Debug</option>
+                <option value="" className="bg-brand-bgElevated">All Levels</option>
+                <option value="error" className="bg-brand-bgElevated">Error</option>
+                <option value="warn" className="bg-brand-bgElevated">Warning</option>
+                <option value="info" className="bg-brand-bgElevated">Info</option>
+                <option value="debug" className="bg-brand-bgElevated">Debug</option>
               </select>
 
               <div className="relative flex-1 min-w-[200px]">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/40" />
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-brand-textDim" />
                 <input
                   type="text"
                   placeholder="Cari di logs..."
                   value={logSearch}
                   onChange={(e) => setLogSearch(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 rounded-lg bg-white/10 text-white border border-white/20 placeholder:text-white/40"
+                  className="control w-full pl-10 pr-4 py-2 rounded-lg bg-brand-surface text-brand-text border border-brand-border placeholder:text-brand-textDim text-sm"
                 />
               </div>
             </div>
 
             {/* Log Entries */}
-            <div className="surface overflow-hidden">
-              <div className="max-h-[500px] overflow-auto font-mono bg-brand-bgSubtle rounded-lg">
+            <div className="admin-panel">
+              <div className="max-h-[540px] overflow-auto font-mono bg-brand-bgSubtle">
                 {logEntries.length === 0 ? (
-                  <div className="p-8 text-center text-white/40">
+                  <div className="p-8 text-center text-brand-textDim text-sm">
                     Tidak ada log entries
                   </div>
                 ) : (
                   <table className="admin-table">
                     <thead>
                       <tr>
-                        <th className="">Timestamp</th>
-                        <th className="">Level</th>
-                        <th className="">Context</th>
-                        <th className="">Message</th>
+                        <th>Timestamp</th>
+                        <th>Level</th>
+                        <th>Context</th>
+                        <th>Message</th>
                       </tr>
                     </thead>
                     <tbody>
                       {logEntries.map((entry, i) => (
-                        <tr key={i} className="">
-                          <td className="mono dim">
-                            {entry.timestamp}
-                          </td>
-                          <td>
+                        <tr key={i}>
+                          <td className="mono dim whitespace-nowrap">{entry.timestamp}</td>
+                          <td className="whitespace-nowrap">
                             <span className={`px-2 py-0.5 rounded text-xs ${getLevelColor(entry.level)}`}>
                               {entry.level}
                             </span>
@@ -505,48 +512,48 @@ function SystemPage() {
           <div className="space-y-4">
             {/* Audit Stats */}
             {auditStats && (
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div className="surface p-4">
-                  <p className="text-white/60 text-sm">Total (7 days)</p>
-                  <p className="text-2xl font-bold text-white">{auditStats.total.toLocaleString()}</p>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
+                <div className="surface p-4 border-t-2 border-t-brand-primary/60">
+                  <p className="text-brand-textMuted text-xs uppercase tracking-wider">Total (7 days)</p>
+                  <p className="text-2xl font-bold text-brand-text font-mono mt-1">{auditStats.total.toLocaleString()}</p>
                 </div>
                 {Object.entries(auditStats.byAction)
                   .sort((a, b) => b[1] - a[1])
                   .slice(0, 3)
                   .map(([action, count]) => (
                     <div key={action} className="surface p-4">
-                      <p className="text-white/60 text-sm truncate">{action.replace(/_/g, ' ')}</p>
-                      <p className="text-2xl font-bold text-white">{count}</p>
+                      <p className="text-brand-textMuted text-xs uppercase tracking-wider truncate">{action.replace(/_/g, ' ')}</p>
+                      <p className="text-2xl font-bold text-brand-primary font-mono mt-1">{count}</p>
                     </div>
                   ))}
               </div>
             )}
 
             {/* Audit Entries */}
-            <div className="surface overflow-hidden">
-              <div className="max-h-[500px] overflow-auto">
+            <div className="admin-panel">
+              <div className="max-h-[540px] overflow-auto">
                 {auditLogs.length === 0 ? (
-                  <div className="p-8 text-center text-white/40">
+                  <div className="p-8 text-center text-brand-textDim text-sm">
                     Tidak ada audit logs
                   </div>
                 ) : (
                   <table className="admin-table">
                     <thead>
                       <tr>
-                        <th className="">Waktu</th>
-                        <th className="">Action</th>
-                        <th className="">User</th>
-                        <th className="">Details</th>
+                        <th>Waktu</th>
+                        <th>Action</th>
+                        <th>User</th>
+                        <th>Details</th>
                       </tr>
                     </thead>
                     <tbody>
                       {auditLogs.map((log) => (
-                        <tr key={log.id} className="">
-                          <td className="dim">
+                        <tr key={log.id}>
+                          <td className="dim mono whitespace-nowrap">
                             {new Date(log.createdAt).toLocaleString('id-ID')}
                           </td>
-                          <td>
-                            <span className="px-2 py-0.5 rounded text-xs bg-brand-primary/20 text-brand-primary">
+                          <td className="whitespace-nowrap">
+                            <span className="px-2 py-0.5 rounded text-xs bg-brand-primary/15 text-brand-primary border border-brand-primary/25 font-mono">
                               {log.action}
                             </span>
                           </td>
@@ -554,10 +561,12 @@ function SystemPage() {
                             {log.metadata?.adminUsername || log.adminUserId || 'System'}
                           </td>
                           <td className="strong">
-                            {log.metadata?.targetName && (
-                              <span className="text-white/60">
-                                Target: {log.metadata.targetName}
+                            {log.metadata?.targetName ? (
+                              <span className="text-brand-textMuted">
+                                Target: <span className="text-brand-text">{log.metadata.targetName}</span>
                               </span>
+                            ) : (
+                              <span className="text-brand-textDim">—</span>
                             )}
                           </td>
                         </tr>
@@ -566,25 +575,25 @@ function SystemPage() {
                   </table>
                 )}
               </div>
-              
+
               {/* Pagination */}
               {auditTotal > 50 && (
-                <div className="flex flex-wrap items-center justify-between gap-2 p-4 border-t border-white/10">
-                  <p className="text-white/60 text-sm">
-                    Showing {(auditPage - 1) * 50 + 1} - {Math.min(auditPage * 50, auditTotal)} of {auditTotal}
+                <div className="flex flex-wrap items-center justify-between gap-2 p-4 border-t border-brand-border">
+                  <p className="text-brand-textMuted text-xs font-mono">
+                    Showing {(auditPage - 1) * 50 + 1} – {Math.min(auditPage * 50, auditTotal)} of {auditTotal}
                   </p>
                   <div className="flex gap-2">
                     <button
                       onClick={() => setAuditPage(p => Math.max(1, p - 1))}
                       disabled={auditPage === 1}
-                      className="px-3 py-1 rounded bg-white/10 text-white disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-lg bg-brand-surface border border-brand-border text-brand-text text-xs hover:bg-white/[0.06] disabled:opacity-40"
                     >
                       Prev
                     </button>
                     <button
                       onClick={() => setAuditPage(p => p + 1)}
                       disabled={auditPage * 50 >= auditTotal}
-                      className="px-3 py-1 rounded bg-white/10 text-white disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-lg bg-brand-surface border border-brand-border text-brand-text text-xs hover:bg-white/[0.06] disabled:opacity-40"
                     >
                       Next
                     </button>

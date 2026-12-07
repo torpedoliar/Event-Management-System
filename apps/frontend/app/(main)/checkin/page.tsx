@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState, useRef } from "react";
+import { useCallback, useEffect, useMemo, useState, useRef } from "react";
 import { apiBase, toApiUrl, parseErrorMessage } from "@/lib/api";
 import { Search, QrCode, Loader2, CheckCircle, Users, X, XCircle, Settings, Camera, Monitor } from 'lucide-react';
 import Label from '@/components/ui/Label';
@@ -658,6 +658,14 @@ export default function CheckinPage() {
     }
   };
 
+  const syncGuestInResults = useCallback((updated: Partial<Guest> & { id: string }) => {
+    setResults((prev) =>
+      prev.some((item) => item.id === updated.id)
+        ? prev.map((item) => (item.id === updated.id ? { ...item, ...updated } : item))
+        : prev,
+    );
+  }, []);
+
   const doCheckin = async (g: Guest, useInternalId = false) => {
     setError(null);
     // Public check-in - use internal ID when there might be duplicates
@@ -695,6 +703,7 @@ export default function CheckinPage() {
         const existing = await res.json();
         setCheckedGuest(existing);
         setSelected(existing);
+        syncGuestInResults(existing);
         setIsDuplicateCheckIn(true);
         // refresh history
         refreshHistory();
@@ -709,6 +718,7 @@ export default function CheckinPage() {
       const updated = await res.json();
       setCheckedGuest(updated);
       setSelected(updated);
+      syncGuestInResults(updated);
       setIsDuplicateCheckIn(false);
       // refresh history
       refreshHistory();
@@ -752,8 +762,15 @@ export default function CheckinPage() {
             });
           } catch {}
 
-          setCheckedGuest(g);
-          setSelected(g);
+          const offlineUpdated: Guest = {
+            ...g,
+            checkedIn: true,
+            checkinCount: (g.checkinCount || 0) + 1,
+            checkedInAt: new Date().toISOString(),
+          };
+          setCheckedGuest(offlineUpdated);
+          setSelected(offlineUpdated);
+          syncGuestInResults(offlineUpdated);
           setIsDuplicateCheckIn(false);
           refreshHistory();
           startPopupTimeout();
@@ -833,6 +850,7 @@ export default function CheckinPage() {
       const updated = await res.json();
       setCheckedGuest(null);
       setSelected(updated);
+      syncGuestInResults(updated);
       refreshHistory();
       closeUncheckModal();
     } catch (e: any) {
@@ -1142,7 +1160,13 @@ export default function CheckinPage() {
     const onPreview = (e: MessageEvent) => {
       try { const data = JSON.parse((e as any).data); setPreview(data || null); } catch { }
     };
-    const onChange = () => { refreshHistory(); };
+    const onChange = (e: MessageEvent) => {
+      try {
+        const data = JSON.parse((e as any).data);
+        if (data?.id) syncGuestInResults(data);
+      } catch { }
+      refreshHistory();
+    };
     const onEventChange = () => {
       // Reload config and clear results when event changes
       fetch(`${apiBase()}/config/event`).then(async (r) => {

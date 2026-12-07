@@ -107,7 +107,10 @@ const formatShortTime = (iso?: string | null) => {
 
 export default function AdminCheckinHistoryPage() {
   const [q, setQ] = useState('');
-  const [tableFilter, setTableFilter] = useState('');
+  const [tableFilter, setTableFilter] = useState(() => {
+    if (typeof window === 'undefined') return '';
+    return new URLSearchParams(window.location.search).get('table') || '';
+  });
   const [sortOption, setSortOption] = useState<'checkedInAt:desc' | 'checkedInAt:asc' | 'queueNumber:asc'>('checkedInAt:desc');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);

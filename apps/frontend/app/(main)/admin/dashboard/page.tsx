@@ -1,7 +1,9 @@
 "use client";
 import RequireAuth from '@/components/RequireAuth';
-import { useEffect, useState, useMemo, useCallback, lazy, Suspense } from 'react';
-import { apiFetch, apiBase, parseErrorMessage } from '@/lib/api';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useEffect, useState, useMemo, useCallback } from 'react';
+import { apiFetch, apiBase, parseErrorMessage, toApiUrl } from '@/lib/api';
 import { useGuestStats, useActiveEvent, useInvalidateQueries } from '@/lib/hooks/use-guests';
 import Card from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
@@ -10,16 +12,59 @@ import Label from '@/components/ui/Label';
 import Modal from '@/components/ui/Modal';
 import Alert from '@/components/ui/Alert';
 import StatusBadge from '@/components/ui/StatusBadge';
-import { SkeletonCard } from '@/components/ui/Skeleton';
-import { TrendingUp, Radio, BarChart3, Users, Dices, ExternalLink, UserPlus, Save, CheckCircle, XCircle, Activity, Trophy } from 'lucide-react';
+import CheckinAnalyticsPanel, {
+  type CheckinAnalyticsData,
+} from '@/components/checkin/CheckinAnalyticsPanel';
+import {
+  TrendingUp,
+  BarChart3,
+  Users,
+  Dices,
+  ExternalLink,
+  UserPlus,
+  Save,
+  CheckCircle,
+  XCircle,
+  Activity,
+  Trophy,
+  UserCheck,
+  Clock,
+  MapPin,
+  Package,
+  CalendarDays,
+  ArrowUpRight,
+} from 'lucide-react';
 import { useSSE } from '@/lib/sse-context';
 
-const GuestStatsChart = lazy(() => import('@/components/GuestStatsChart'));
+interface RecentCheckinItem {
+  id: string;
+  queueNumber: number;
+  guestId: string;
+  name: string;
+  photoUrl?: string | null;
+  tableLocation?: string | null;
+  company?: string | null;
+  checkedInAt?: string | null;
+}
+
+const formatShortTime = (iso?: string | null) => {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+};
 
 export default function DashboardPage() {
+  const router = useRouter();
   const { data: stats, error: statsError, isLoading: statsLoading } = useGuestStats();
   const { data: event } = useActiveEvent();
   const { invalidateStats, invalidateAll } = useInvalidateQueries();
+
+  const [analytics, setAnalytics] = useState<CheckinAnalyticsData | null>(null);
+  const [recentCheckins, setRecentCheckins] = useState<RecentCheckinItem[]>([]);
 
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -29,7 +74,6 @@ export default function DashboardPage() {
   const [tableLocation, setTableLocation] = useState('');
   const [company, setCompany] = useState('');
   const [photo, setPhoto] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   const [adminGuestId, setAdminGuestId] = useState('');
@@ -44,13 +88,38 @@ export default function DashboardPage() {
 
   const { addEventListener, removeEventListener, connected } = useSSE();
 
+  const loadLiveExtras = useCallback(async () => {
+    try {
+      const [analyticsResp, historyResp] = await Promise.all([
+        apiFetch<CheckinAnalyticsData>('/guests/stats/checkins').catch(() => null),
+        fetch(`${apiBase()}/public/guests/history?limit=6`)
+          .then((r) => (r.ok ? r.json() : []))
+          .catch(() => []),
+      ]);
+      if (analyticsResp) setAnalytics(analyticsResp);
+      if (Array.isArray(historyResp)) setRecentCheckins(historyResp);
+    } catch {
+      // ignore transient errors for supplemental widgets
+    }
+  }, []);
+
+  useEffect(() => {
+    loadLiveExtras();
+  }, [loadLiveExtras]);
+
   useEffect(() => {
     if (statsError) setError((statsError as Error).message);
   }, [statsError]);
 
   useEffect(() => {
-    const onChange = () => { invalidateStats(); };
-    const onEventChange = () => { invalidateAll(); };
+    const onChange = () => {
+      invalidateStats();
+      loadLiveExtras();
+    };
+    const onEventChange = () => {
+      invalidateAll();
+      loadLiveExtras();
+    };
     addEventListener('checkin', onChange);
     addEventListener('uncheckin', onChange);
     addEventListener('guest-update', onChange);
@@ -65,18 +134,11 @@ export default function DashboardPage() {
       removeEventListener('config', onEventChange);
       removeEventListener('sync_complete', onChange);
     };
-  }, [addEventListener, removeEventListener, invalidateStats, invalidateAll]);
+  }, [addEventListener, removeEventListener, invalidateStats, invalidateAll, loadLiveExtras]);
 
-  useEffect(() => {
-    if (!photo) { setPreview(null); return; }
-    const url = URL.createObjectURL(photo);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
-  }, [photo]);
-
-  const checkinPercent = useMemo(() =>
-    stats ? (stats.total > 0 ? Math.round((stats.checkedIn / stats.total) * 100) : 0) : 0,
-    [stats]
+  const checkinPercent = useMemo(
+    () => (stats ? (stats.total > 0 ? Math.round((stats.checkedIn / stats.total) * 100) : 0) : 0),
+    [stats],
   );
 
   const addGuest = async (e: React.FormEvent) => {
@@ -108,6 +170,7 @@ export default function DashboardPage() {
       setPhoto(null);
       setMessage('Tamu berhasil ditambahkan.');
       invalidateStats();
+      loadLiveExtras();
     } catch (e: any) {
       setError(e.message || 'Gagal menambahkan tamu');
     } finally {
@@ -129,6 +192,8 @@ export default function DashboardPage() {
       await apiFetch(`/guests/${g.id}/checkin`, { method: 'POST' });
       setMessage(`Check-in berhasil untuk ${g.name}`);
       setAdminGuestId('');
+      invalidateStats();
+      loadLiveExtras();
     } catch (e: any) { setError(e.message || 'Gagal check-in'); }
     finally { setBusyAdminCheck(false); }
   };
@@ -164,6 +229,8 @@ export default function DashboardPage() {
       setUncheckReason('');
       setUncheckGuestInfo(null);
       setAdminGuestId('');
+      invalidateStats();
+      loadLiveExtras();
     } catch (e: any) {
       setUncheckError(e?.message || 'Gagal membatalkan check-in');
     } finally { setBusyAdminUncheck(false); }
@@ -171,17 +238,41 @@ export default function DashboardPage() {
 
   return (
     <RequireAuth>
-      <main className="min-h-[100dvh] py-6 md:py-8 lg:py-10">
-        <div className="container-padded space-y-8">
+      <main className="min-h-[100dvh] py-6 md:py-8">
+        <div className="container-padded space-y-6">
           {/* Header */}
-          <header className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div>
-              <h1 className="admin-title">Dashboard</h1>
-              <p className="text-body-sm text-brand-textMuted">Pantau kehadiran dan kelola tamu</p>
+          <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h1 className="admin-title">Dashboard Operasional</h1>
+                {event?.name && (
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-primary/30 bg-brand-primary/10 px-3 py-1 text-xs font-medium text-brand-primary">
+                    <CalendarDays size={13} />
+                    <span className="truncate max-w-[240px]">{event.name}</span>
+                  </span>
+                )}
+              </div>
+              <p className="text-body-sm text-brand-textMuted mt-1">
+                Pantau kehadiran realtime, arus kedatangan tamu, dan tindakan cepat operasional.
+              </p>
             </div>
-            <StatusBadge status={connected ? 'success' : 'danger'} pulse={connected}>
-              {connected ? 'Sinkronisasi aktif' : 'Terputus dari server'}
-            </StatusBadge>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <StatusBadge status={connected ? 'success' : 'danger'} pulse={connected}>
+                {connected ? 'Live SSE aktif' : 'Terputus dari server'}
+              </StatusBadge>
+              <Link href="/admin/checkins">
+                <Button variant="outline" size="sm">
+                  <UserCheck size={15} />
+                  Riwayat Check-in
+                </Button>
+              </Link>
+              <Link href="/checkin">
+                <Button size="sm">
+                  <ExternalLink size={15} />
+                  Buka Kiosk
+                </Button>
+              </Link>
+            </div>
           </header>
 
           {/* Alerts */}
@@ -192,51 +283,91 @@ export default function DashboardPage() {
             </div>
           )}
 
-          {/* Stats grid */}
-          <section className="grid grid-cols-1 md:grid-cols-12 gap-5">
-            <Card className="md:col-span-8 flex flex-col justify-center p-6 md:p-8 border-t-2 border-t-brand-primary">
-              <div className="flex items-center gap-3 mb-6">
-                <div className="p-2.5 rounded-xl bg-brand-primary/10 text-brand-primary">
-                  <TrendingUp size={22} />
-                </div>
-                <span className="text-label text-brand-textMuted uppercase">Total Kehadiran</span>
+          {/* KPI Strip */}
+          <section className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+            <Card className="p-4 sm:p-5 border-t-2 border-t-brand-success/70">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-wider text-brand-textMuted">Sudah Hadir</span>
+                <UserCheck size={16} className="text-brand-success shrink-0" />
               </div>
-              <div className="flex items-baseline gap-4 flex-wrap">
-                <span className="text-6xl md:text-7xl lg:text-8xl font-bold text-brand-text tracking-tight font-sans">
-                  {statsLoading ? '-' : stats?.checkedIn || 0}
+              <div className="mt-2 flex items-baseline gap-2 flex-wrap">
+                <span className="text-3xl sm:text-4xl font-bold text-brand-success font-mono tabular-nums">
+                  {statsLoading ? '—' : stats?.checkedIn ?? 0}
                 </span>
-                <span className="text-xl md:text-2xl text-brand-textMuted pb-2 tabular-nums">
-                  / {statsLoading ? '-' : stats?.total || 0} register
+                <span className="text-xs sm:text-sm text-brand-textMuted font-mono tabular-nums">
+                  / {statsLoading ? '—' : stats?.total ?? 0} tamu
                 </span>
+              </div>
+              <div className="mt-1 text-xs text-brand-textDim">Tercatat check-in aktif</div>
+            </Card>
+
+            <Card className="p-4 sm:p-5 border-t-2 border-t-brand-warning/60">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-wider text-brand-textMuted">Belum Hadir</span>
+                <Users size={16} className="text-brand-warning shrink-0" />
+              </div>
+              <div className="mt-2 text-3xl sm:text-4xl font-bold text-brand-text font-mono tabular-nums">
+                {statsLoading ? '—' : stats?.notCheckedIn ?? 0}
+              </div>
+              <div className="mt-1 text-xs text-brand-textDim">Menunggu kedatangan</div>
+            </Card>
+
+            <Card className="p-4 sm:p-5 border-t-2 border-t-brand-primary/80">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-wider text-brand-textMuted">Tingkat Kehadiran</span>
+                <TrendingUp size={16} className="text-brand-primary shrink-0" />
+              </div>
+              <div className="mt-2 text-3xl sm:text-4xl font-bold text-brand-primary font-mono tabular-nums">
+                {statsLoading ? '—' : `${checkinPercent}%`}
+              </div>
+              <div className="mt-2.5 h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-brand-primary to-brand-success transition-all duration-700"
+                  style={{ width: `${checkinPercent}%` }}
+                />
               </div>
             </Card>
 
-            <div className="md:col-span-4 grid grid-cols-1 gap-5">
-              <Card className="border-t-2 border-t-brand-textDim/60">
-                <div className="text-label text-brand-textMuted uppercase mb-2">Menunggu</div>
-                <div className="text-3xl md:text-4xl font-semibold text-brand-text tabular-nums">
-                  {statsLoading ? '-' : stats?.notCheckedIn || 0}
-                </div>
-              </Card>
-              <Card className="border-t-2 border-t-brand-primary">
-                <div className="text-label text-brand-textMuted uppercase mb-2">Progress</div>
-                <div className="text-3xl md:text-4xl font-semibold text-brand-text tabular-nums">{checkinPercent}%</div>
-                <div className="w-full h-2 bg-white/10 rounded-full mt-4 overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-brand-primary to-brand-primaryHover rounded-full transition-all duration-1000 ease-out" style={{ width: `${checkinPercent}%` }} />
-                </div>
-              </Card>
-            </div>
+            <Card className="p-4 sm:p-5 border-t-2 border-t-white/20">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs uppercase tracking-wider text-brand-textMuted">Check-in Terakhir</span>
+                <Clock size={16} className="text-brand-primarySoft shrink-0" />
+              </div>
+              <div className="mt-2 text-2xl sm:text-3xl font-bold text-brand-text font-mono tabular-nums">
+                {formatShortTime(analytics?.latestCheckinAt)}
+              </div>
+              <div className="mt-1 text-xs text-brand-textDim font-mono">
+                {analytics?.firstCheckinAt
+                  ? `Pertama: ${formatShortTime(analytics.firstCheckinAt)}`
+                  : 'Belum ada aktivitas'}
+              </div>
+            </Card>
           </section>
 
+          {/* Realtime Analytics Charts */}
+          <CheckinAnalyticsPanel
+            analytics={analytics}
+            stats={stats ?? null}
+            activeTableFilter=""
+            onSelectTable={(tbl) => {
+              if (tbl) router.push(`/admin/checkins?table=${encodeURIComponent(tbl)}`);
+            }}
+          />
+
           {/* Main content */}
-          <section className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
-            {/* Left column */}
+          <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Left column: Quick Links + Recent Check-ins Live Feed */}
             <div className="lg:col-span-2 space-y-6">
               <Card variant="elevated">
-                <h2 className="text-heading-2 text-brand-text mb-5">Akses Cepat</h2>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                  <QuickLink href="/admin/statistics" icon={<BarChart3 size={18} />}>Statistik</QuickLink>
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="text-heading-2 text-brand-text">Akses Cepat</h2>
+                  <span className="text-xs text-brand-textDim">Navigasi operasional</span>
+                </div>
+                <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-3">
+                  <QuickLink href="/admin/checkins" icon={<UserCheck size={18} />}>Riwayat</QuickLink>
                   <QuickLink href="/admin/guests" icon={<Users size={18} />}>Tamu</QuickLink>
+                  <QuickLink href="/admin/statistics" icon={<BarChart3 size={18} />}>Statistik</QuickLink>
+                  <QuickLink href="/souvenir" icon={<Package size={18} />}>Souvenir</QuickLink>
                   <QuickLink href="/luckydraw" icon={<Dices size={18} />}>Lucky Draw</QuickLink>
                   <QuickLink href="/checkin" external icon={<ExternalLink size={18} />}>Kiosk</QuickLink>
                   {event?.enableTournament && (
@@ -245,11 +376,71 @@ export default function DashboardPage() {
                 </div>
               </Card>
 
-              {stats && (
-                <Suspense fallback={<SkeletonCard className="h-80" />}>
-                  <GuestStatsChart stats={stats} />
-                </Suspense>
-              )}
+              {/* Recent Check-ins Feed */}
+              <Card>
+                <div className="flex items-center justify-between gap-2 mb-4 pb-3 border-b border-brand-border/70">
+                  <div className="flex items-center gap-2">
+                    <Clock size={18} className="text-brand-primary shrink-0" />
+                    <div>
+                      <h2 className="text-base font-semibold text-brand-text">Check-in Terbaru</h2>
+                      <p className="text-xs text-brand-textMuted">Diperbarui otomatis saat tamu masuk</p>
+                    </div>
+                  </div>
+                  <Link
+                    href="/admin/checkins"
+                    className="inline-flex items-center gap-1 rounded-lg border border-brand-primary/30 bg-brand-primary/10 px-2.5 py-1 text-xs font-medium text-brand-primary hover:bg-brand-primary/20 transition-colors shrink-0"
+                  >
+                    <span>Lihat Semua</span>
+                    <ArrowUpRight size={13} />
+                  </Link>
+                </div>
+
+                {recentCheckins.length === 0 ? (
+                  <div className="py-8 text-center text-sm text-brand-textMuted">
+                    Belum ada tamu yang check-in pada event ini.
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    {recentCheckins.map((item) => (
+                      <Link
+                        key={item.id}
+                        href={`/admin/guests/${item.id}`}
+                        className="flex items-center gap-3 rounded-xl border border-brand-border/80 bg-white/[0.02] hover:bg-white/[0.05] p-3 transition-colors min-w-0"
+                      >
+                        <div className="h-10 w-10 rounded-full bg-brand-surface border border-brand-border overflow-hidden flex items-center justify-center shrink-0">
+                          {item.photoUrl ? (
+                            <img src={toApiUrl(item.photoUrl)} alt={item.name} className="h-full w-full object-cover" />
+                          ) : (
+                            <Users size={16} className="text-brand-textDim" />
+                          )}
+                        </div>
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="text-sm font-medium text-brand-text truncate">{item.name}</div>
+                          <div className="flex flex-wrap items-center gap-1.5 text-xs text-brand-textMuted">
+                            <span className="font-mono text-brand-primary/80">{item.guestId}</span>
+                            <span className="inline-flex items-center gap-1 rounded bg-white/[0.06] px-1.5 py-0.5 text-[11px] text-brand-text">
+                              <MapPin size={10} className="text-brand-primary shrink-0" />
+                              <span>{item.tableLocation || '—'}</span>
+                            </span>
+                          </div>
+                        </div>
+                        <div className="text-right shrink-0">
+                          <div className="text-xs font-mono font-semibold text-brand-success">#{item.queueNumber}</div>
+                          <div className="text-[11px] font-mono text-brand-textDim">
+                            {item.checkedInAt
+                              ? new Date(item.checkedInAt).toLocaleTimeString('id-ID', {
+                                  hour: '2-digit',
+                                  minute: '2-digit',
+                                  hour12: false,
+                                })
+                              : '—'}
+                          </div>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </Card>
             </div>
 
             {/* Right column */}
@@ -352,15 +543,15 @@ export default function DashboardPage() {
 }
 
 function QuickLink({ href, children, icon, external }: { href: string; children: React.ReactNode; icon: React.ReactNode; external?: boolean }) {
-  const base = 'flex flex-col gap-3 p-4 surface-interactive rounded-xl text-brand-text transition-all duration-fast';
+  const base = 'flex flex-col gap-2.5 p-3.5 surface-interactive rounded-xl text-brand-text transition-all duration-fast';
   const content = (
     <>
       <div className="text-brand-primary">{icon}</div>
-      <span className="text-sm font-medium">{children}</span>
+      <span className="text-xs sm:text-sm font-medium">{children}</span>
     </>
   );
   if (external) {
     return <a href={href} target="_blank" rel="noreferrer" className={base}>{content}</a>;
   }
-  return <a href={href} className={base}>{content}</a>;
+  return <Link href={href} className={base}>{content}</Link>;
 }
