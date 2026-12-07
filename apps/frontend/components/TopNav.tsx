@@ -315,7 +315,7 @@ export default function TopNav() {
                     <Users size={18} className="text-brand-primary" />
                   </div>
                 </div>
-                <span className="font-semibold text-brand-text hidden sm:block truncate max-w-[160px] lg:max-w-[200px]">
+                <span className="font-semibold text-brand-text text-sm sm:text-base truncate max-w-[130px] sm:max-w-[160px] lg:max-w-[200px]">
                   {eventCfg?.name || "Event Management"}
                 </span>
               </Link>
@@ -426,9 +426,12 @@ export default function TopNav() {
                 <StatusBadge
                   status={connected ? "success" : "warning"}
                   pulse={connected}
-                  className="hidden sm:inline-flex"
+                  className="inline-flex"
+                  aria-label={connected ? "Realtime aktif" : "Realtime terputus"}
                 >
-                  {connected ? "Realtime aktif" : "Realtime terputus"}
+                  <span className="hidden sm:inline">
+                    {connected ? "Realtime aktif" : "Realtime terputus"}
+                  </span>
                 </StatusBadge>
               )}
               <div className="hidden lg:flex items-center gap-2">
@@ -516,6 +519,12 @@ export default function TopNav() {
 
           {isAuth && (
             <>
+              <div className="px-2 pb-3 mb-2 border-b border-brand-border sm:hidden">
+                <div className="px-1 pb-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-textDim">
+                  Event Aktif
+                </div>
+                <EventSelector />
+              </div>
               <div className="pt-2 mt-2 border-t border-brand-border">
                 <div className="px-3 py-2 text-xs font-medium text-brand-textDim uppercase tracking-wider">
                   Administrasi

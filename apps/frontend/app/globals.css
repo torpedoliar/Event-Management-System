@@ -102,7 +102,7 @@
   }
 
   .popup-success {
-    @apply fixed inset-0 flex items-center justify-center z-50 bg-black/70;
+    @apply fixed inset-0 flex items-center justify-center z-50 bg-black/70 p-3 sm:p-4 overflow-y-auto;
     animation: fadeIn 0.3s ease-out;
   }
 
@@ -1241,6 +1241,7 @@
     letter-spacing: -0.02em;
     color: #fafaf9;
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
   .kiosk-stamp-meta {
     margin-top: 0.35rem;
@@ -1834,17 +1835,20 @@
   .reg-event {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.5rem;
     font-family: var(--font-heading), serif;
     font-size: 0.72rem;
     letter-spacing: 0.16em;
     text-transform: uppercase;
     color: #d4a853;
+    max-width: 100%;
   }
   .reg-event::before,
   .reg-event::after {
     content: '';
-    width: 1.5rem;
+    width: clamp(0.75rem, 3vw, 1.5rem);
     height: 1px;
     background: rgba(212, 168, 83, 0.45);
   }
@@ -1913,7 +1917,7 @@
 
   .reg-error {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.45rem;
     padding: 0.6rem 0.8rem;
     border-radius: 0.6rem;
@@ -1922,6 +1926,7 @@
     color: #f87171;
     font-size: 0.82rem;
   }
+  .reg-error svg { flex: none; margin-top: 0.1rem; }
 
   /* Success: a ticket, not a generic "thank you" card. */
   .reg-ticket {
@@ -1971,6 +1976,7 @@
     font-weight: 600;
     letter-spacing: 0.04em;
     color: #d4a853;
+    overflow-wrap: anywhere;
   }
   .reg-ticket-queue {
     margin-top: 0.6rem;
@@ -2029,6 +2035,7 @@
     letter-spacing: -0.03em;
     color: #fafaf9;
     text-wrap: balance;
+    overflow-wrap: break-word;
   }
   .land-hero-sub {
     font-size: clamp(0.95rem, 1.2vw, 1.05rem);

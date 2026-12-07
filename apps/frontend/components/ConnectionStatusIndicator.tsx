@@ -115,7 +115,7 @@ export default function ConnectionStatusIndicator({ className = '', onShowQueue,
 
       {/* Expanded Panel */}
       {isExpanded && (
-        <div className="fixed inset-x-3 top-28 sm:inset-x-auto sm:absolute sm:top-full sm:mt-2 sm:right-0 sm:w-80 max-h-[75dvh] overflow-y-auto surface-elevated shadow-panel z-50">
+        <div className="fixed inset-x-3 bottom-3 sm:bottom-auto sm:inset-x-auto sm:absolute sm:top-full sm:mt-2 sm:right-0 sm:w-80 max-h-[75dvh] overflow-y-auto surface-elevated shadow-2xl sm:shadow-panel z-50">
           <div className="p-4 space-y-3">
             {/* Status Header */}
             <div className="flex items-center gap-3 pb-3 border-b border-brand-border">

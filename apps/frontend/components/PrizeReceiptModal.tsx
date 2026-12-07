@@ -58,12 +58,12 @@ export default function PrizeReceiptModal({ isOpen, onClose, winner, winners, pr
             <div className="relative bg-white text-black border border-gray-300 rounded-xl w-full max-w-[500px] max-h-[90vh] overflow-y-auto shadow-2xl flex flex-col print:static print:border-none print:shadow-none print:max-w-none print:max-h-none print:rounded-none print:overflow-visible print:block print:m-0 print:bg-transparent">
                 
                 {/* Print Control Header (Hidden on print) */}
-                <div className="p-3 border-b border-gray-200 flex justify-between items-center bg-gray-50 rounded-t-xl print:hidden sticky top-0 z-10 shadow-sm">
-                    <h2 className="text-base font-bold text-gray-800 font-mono">Form Print Preview ({allWinners.length} Pemenang)</h2>
-                    <div className="flex gap-3">
+                <div className="p-3 border-b border-gray-200 flex flex-wrap justify-between items-center gap-2 bg-gray-50 rounded-t-xl print:hidden sticky top-0 z-10 shadow-sm">
+                    <h2 className="text-sm sm:text-base font-bold text-gray-800 font-mono min-w-0">Form Print Preview ({allWinners.length} Pemenang)</h2>
+                    <div className="flex items-center gap-2 ml-auto">
                         <button
                             onClick={handlePrint}
-                            className="flex items-center gap-2 bg-brand-primary text-white px-4 py-1.5 rounded-lg font-bold hover:bg-brand-primary/90 transition-all shadow-md text-sm"
+                            className="flex items-center gap-2 bg-brand-primary text-brand-bg px-3.5 py-1.5 rounded-lg font-bold hover:bg-brand-primary/90 transition-all shadow-md text-xs sm:text-sm"
                         >
                             <Printer size={16} />
                             Print Form
@@ -81,7 +81,7 @@ export default function PrizeReceiptModal({ isOpen, onClose, winner, winners, pr
                 {/* Printable Content Area */}
                 <div id="prize-receipt-print-area" className="flex-1 bg-white print:bg-transparent">
                     {allWinners.map((w, idx) => (
-                        <div key={w.id} className="receipt-page px-6 py-5 print:px-0 print:py-0 border-b-8 border-gray-100 print:border-none">
+                        <div key={w.id} className="receipt-page px-4 py-4 sm:px-6 sm:py-5 print:px-0 print:py-0 border-b-8 border-gray-100 print:border-none">
                             {/* Header: Logo and Title */}
                             <div className="flex flex-col items-center border-b-2 border-black pb-3 mb-4">
                                 {logoUrl && (
@@ -140,16 +140,16 @@ export default function PrizeReceiptModal({ isOpen, onClose, winner, winners, pr
                             </div>
 
                             {/* Signature Area */}
-                            <div className="mt-8 flex justify-between px-4 pb-2">
-                                <div className="text-center w-44">
-                                    <p className="mb-14 font-bold text-xs">Diserahkan Oleh,</p>
+                            <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row print:flex-row justify-between gap-6 sm:gap-4 px-2 sm:px-4 pb-2">
+                                <div className="text-center w-full sm:w-44 print:w-44">
+                                    <p className="mb-12 sm:mb-14 font-bold text-xs">Diserahkan Oleh,</p>
                                     <div className="border-b border-black w-full mb-1"></div>
                                     <p className="text-2xs text-gray-600">Panitia Penyelenggara</p>
                                 </div>
-                                <div className="text-center w-44">
-                                    <p className="mb-14 font-bold text-xs">Diterima Oleh,</p>
+                                <div className="text-center w-full sm:w-44 print:w-44">
+                                    <p className="mb-12 sm:mb-14 font-bold text-xs">Diterima Oleh,</p>
                                     <div className="border-b border-black w-full mb-1"></div>
-                                    <p className="text-2xs font-bold uppercase">{w.name}</p>
+                                    <p className="text-2xs font-bold uppercase break-words">{w.name}</p>
                                 </div>
                             </div>
                         </div>

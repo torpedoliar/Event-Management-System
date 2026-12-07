@@ -40,8 +40,8 @@ function GuestStatsChart({ stats }: GuestStatsChartProps) {
                 </div>
             </div>
 
-            <div className="w-full flex items-center justify-center relative h-[200px]">
-                <PieChart width={200} height={200}>
+            <div className="w-full flex flex-col items-center gap-3">
+                <PieChart width={190} height={190}>
                     <Pie
                         data={data}
                         cx="50%"
@@ -79,14 +79,13 @@ function GuestStatsChart({ stats }: GuestStatsChartProps) {
                     />
                 </PieChart>
 
-                {/* Custom Legend Overlay */}
-                <div className="absolute bottom-0 left-0 right-0 flex justify-center gap-6 text-sm">
+                <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs sm:text-sm">
                     <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-brand-success" />
+                        <div className="w-3 h-3 rounded-full bg-brand-success shrink-0" />
                         <span className="text-white/80">Sudah Check-in</span>
                     </div>
                     <div className="flex items-center gap-2">
-                        <div className="w-3 h-3 rounded-full bg-brand-danger/80" />
+                        <div className="w-3 h-3 rounded-full bg-brand-danger/80 shrink-0" />
                         <span className="text-white/80">Belum Check-in</span>
                     </div>
                 </div>
