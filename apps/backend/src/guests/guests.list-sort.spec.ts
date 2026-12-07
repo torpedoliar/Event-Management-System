@@ -48,4 +48,42 @@ describe('GuestsService.list — sorting', () => {
       }),
     );
   });
+
+  it('aggregates checkinAnalytics timeline, categories, tables, and operators', async () => {
+    const { service, findMany } = createService();
+    findMany.mockResolvedValue([
+      {
+        checkedInAt: new Date('2026-12-07T02:05:00.000Z'),
+        category: 'VIP',
+        tableLocation: 'Meja 1',
+        checkedInByName: 'Admin A',
+      },
+      {
+        checkedInAt: new Date('2026-12-07T02:10:00.000Z'),
+        category: 'VIP',
+        tableLocation: 'Meja 1',
+        checkedInByName: 'Admin A',
+      },
+      {
+        checkedInAt: new Date('2026-12-07T02:20:00.000Z'),
+        category: 'REGULAR',
+        tableLocation: 'Meja 2',
+        checkedInByName: 'Admin B',
+      },
+    ]);
+
+    const res = await service.checkinAnalytics('evt-1');
+
+    expect(res.bucketMinutes).toBe(15);
+    expect(res.timeline).toEqual([
+      { time: '2026-12-07T02:00:00.000Z', count: 2 },
+      { time: '2026-12-07T02:15:00.000Z', count: 1 },
+    ]);
+    expect(res.byCategory).toEqual([
+      { category: 'VIP', count: 2 },
+      { category: 'REGULAR', count: 1 },
+    ]);
+    expect(res.byTable[0]).toEqual({ table: 'Meja 1', count: 2 });
+    expect(res.byOperator[0]).toEqual({ name: 'Admin A', count: 2 });
+  });
 });

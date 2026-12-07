@@ -9,7 +9,11 @@ import Card from '@/components/ui/Card';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import Alert from '@/components/ui/Alert';
+import CheckinAnalyticsPanel, {
+  type CheckinAnalyticsData,
+} from '@/components/checkin/CheckinAnalyticsPanel';
 import {
+  BarChart3,
   Building2,
   CheckCircle2,
   Clock,
@@ -19,11 +23,14 @@ import {
   Mail,
   MapPin,
   Phone,
+  Radio,
   RefreshCw,
   Search,
+  TrendingUp,
   Trophy,
   UserCheck,
   Users,
+  X,
 } from 'lucide-react';
 
 type GuestCategory = 'REGULAR' | 'VIP' | 'VVIP' | 'MEDIA' | 'SPONSOR' | 'SPEAKER' | 'ORGANIZER';
@@ -88,6 +95,16 @@ const formatDateTime = (iso?: string | null) => {
   });
 };
 
+const formatShortTime = (iso?: string | null) => {
+  if (!iso) return '—';
+  return new Date(iso).toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  });
+};
+
 export default function AdminCheckinHistoryPage() {
   const [q, setQ] = useState('');
   const [tableFilter, setTableFilter] = useState('');
@@ -97,9 +114,12 @@ export default function AdminCheckinHistoryPage() {
   const [guests, setGuests] = useState<CheckedInGuest[]>([]);
   const [total, setTotal] = useState(0);
   const [stats, setStats] = useState<StatsResponse | null>(null);
+  const [analytics, setAnalytics] = useState<CheckinAnalyticsData | null>(null);
+  const [showCharts, setShowCharts] = useState(true);
+  const [lastUpdated, setLastUpdated] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const { addEventListener, removeEventListener } = useSSE();
+  const { addEventListener, removeEventListener, connected } = useSSE();
 
   const load = useCallback(async (silent = false) => {
     if (!silent) setLoading(true);
@@ -116,13 +136,16 @@ export default function AdminCheckinHistoryPage() {
       if (q.trim()) params.set('q', q.trim());
       if (tableFilter.trim()) params.set('table', tableFilter.trim());
 
-      const [guestResp, statsResp] = await Promise.all([
+      const [guestResp, statsResp, analyticsResp] = await Promise.all([
         apiFetch<{ data: CheckedInGuest[]; total: number }>(`/guests?${params.toString()}`),
         apiFetch<StatsResponse>('/guests/stats').catch(() => null),
+        apiFetch<CheckinAnalyticsData>('/guests/stats/checkins').catch(() => null),
       ]);
       setGuests(guestResp.data || []);
       setTotal(guestResp.total || 0);
       if (statsResp) setStats(statsResp);
+      if (analyticsResp) setAnalytics(analyticsResp);
+      setLastUpdated(new Date().toISOString());
     } catch (e: any) {
       setError(e?.message || 'Gagal memuat riwayat check-in');
     } finally {
@@ -161,22 +184,48 @@ export default function AdminCheckinHistoryPage() {
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const attendancePct = stats && stats.total > 0 ? Math.round((stats.checkedIn / stats.total) * 100) : 0;
+  const hasActiveFilter = Boolean(q.trim() || tableFilter.trim());
 
   return (
     <RequireAuth>
       <div className="min-h-screen w-full p-4 sm:p-6 lg:px-8 mx-auto max-w-[1800px] space-y-5 sm:space-y-6">
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="min-w-0">
-            <h1 className="admin-title flex items-center gap-2.5">
-              <UserCheck className="text-brand-primary shrink-0" size={24} />
-              <span>Riwayat Check-in Lengkap</span>
-            </h1>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h1 className="admin-title flex items-center gap-2.5">
+                <UserCheck className="text-brand-primary shrink-0" size={24} />
+                <span>Riwayat Check-in Lengkap</span>
+              </h1>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium border ${
+                  connected
+                    ? 'border-brand-success/30 bg-brand-success/10 text-brand-success'
+                    : 'border-brand-warning/30 bg-brand-warning/10 text-brand-warning'
+                }`}
+              >
+                <Radio size={11} className={connected ? 'animate-pulse' : ''} />
+                <span>{connected ? 'Live SSE' : 'Menyambung...'}</span>
+              </span>
+              {lastUpdated && (
+                <span className="text-xs font-mono text-brand-textDim">
+                  Update {formatShortTime(lastUpdated)}
+                </span>
+              )}
+            </div>
             <p className="text-sm text-brand-textMuted mt-1">
-              Daftar lengkap seluruh tamu yang sudah check-in beserta lokasi meja, waktu, dan petugas.
+              Pantau arus kedatangan realtime, distribusi meja, dan data lengkap tamu yang sudah check-in.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowCharts((prev) => !prev)}
+            >
+              <BarChart3 size={15} />
+              {showCharts ? 'Sembunyikan Grafik' : 'Tampilkan Grafik'}
+            </Button>
             <Button variant="secondary" size="sm" onClick={() => load()} disabled={loading}>
               <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
               Refresh
@@ -194,29 +243,99 @@ export default function AdminCheckinHistoryPage() {
 
         {/* Summary Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          <Card className="p-4">
-            <div className="text-xs uppercase tracking-wider text-brand-textMuted">Sudah Check-in</div>
-            <div className="mt-1 text-2xl font-bold text-brand-success font-mono">
-              {stats?.checkedIn ?? total}
+          <Card className="p-4 border-t-2 border-t-brand-success/60">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs uppercase tracking-wider text-brand-textMuted">Sudah Check-in</span>
+              <UserCheck size={16} className="text-brand-success shrink-0" />
+            </div>
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className="text-2xl sm:text-3xl font-bold text-brand-success font-mono">
+                {stats?.checkedIn ?? total}
+              </span>
+              {stats && (
+                <span className="text-xs text-brand-textMuted font-mono">/ {stats.total} tamu</span>
+              )}
+            </div>
+            <div className="mt-1 text-xs text-brand-textDim">
+              {stats ? `${stats.notCheckedIn} tamu belum hadir` : 'Memuat statistik...'}
             </div>
           </Card>
-          <Card className="p-4">
-            <div className="text-xs uppercase tracking-wider text-brand-textMuted">Total Tamu Event</div>
-            <div className="mt-1 text-2xl font-bold text-brand-text font-mono">
-              {stats?.total ?? '—'}
+
+          <Card className="p-4 border-t-2 border-t-brand-primary/70">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs uppercase tracking-wider text-brand-textMuted">Tingkat Kehadiran</span>
+              <TrendingUp size={16} className="text-brand-primary shrink-0" />
             </div>
-          </Card>
-          <Card className="p-4">
-            <div className="text-xs uppercase tracking-wider text-brand-textMuted">Persentase Hadir</div>
-            <div className="mt-1 text-2xl font-bold text-brand-primary font-mono">
+            <div className="mt-2 text-2xl sm:text-3xl font-bold text-brand-primary font-mono">
               {stats ? `${attendancePct}%` : '—'}
             </div>
+            <div className="mt-2 h-1.5 w-full rounded-full bg-white/[0.08] overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-brand-primary to-brand-success transition-all duration-500"
+                style={{ width: `${attendancePct}%` }}
+              />
+            </div>
           </Card>
-          <Card className="p-4">
-            <div className="text-xs uppercase tracking-wider text-brand-textMuted">Hasil Filter</div>
-            <div className="mt-1 text-2xl font-bold text-brand-text font-mono">{total}</div>
+
+          <Card className="p-4 border-t-2 border-t-white/20">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs uppercase tracking-wider text-brand-textMuted">Check-in Terakhir</span>
+              <Clock size={16} className="text-brand-primarySoft shrink-0" />
+            </div>
+            <div className="mt-2 text-2xl sm:text-3xl font-bold text-brand-text font-mono">
+              {formatShortTime(analytics?.latestCheckinAt)}
+            </div>
+            <div className="mt-1 text-xs text-brand-textDim font-mono">
+              {analytics?.firstCheckinAt
+                ? `Pertama: ${formatShortTime(analytics.firstCheckinAt)}`
+                : 'Belum ada check-in'}
+            </div>
+          </Card>
+
+          <Card className="p-4 border-t-2 border-t-white/20">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs uppercase tracking-wider text-brand-textMuted">Hasil Filter</span>
+              <Users size={16} className="text-brand-textMuted shrink-0" />
+            </div>
+            <div className="mt-2 text-2xl sm:text-3xl font-bold text-brand-text font-mono">{total}</div>
+            <div className="mt-1 flex items-center justify-between gap-2 text-xs text-brand-textDim">
+              <span className="truncate">
+                {tableFilter.trim()
+                  ? `Meja: ${tableFilter.trim()}`
+                  : q.trim()
+                    ? `Cari: "${q.trim()}"`
+                    : 'Semua tamu hadir'}
+              </span>
+              {hasActiveFilter && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQ('');
+                    setTableFilter('');
+                    setPage(1);
+                  }}
+                  className="inline-flex items-center gap-0.5 text-brand-primary hover:underline shrink-0"
+                >
+                  <X size={11} />
+                  Reset
+                </button>
+              )}
+            </div>
           </Card>
         </div>
+
+        {/* Analytics Charts */}
+        {showCharts && (
+          <CheckinAnalyticsPanel
+            analytics={analytics}
+            stats={stats}
+            activeTableFilter={tableFilter}
+            onSelectTable={(tbl) => {
+              setTableFilter(tbl);
+              setPage(1);
+            }}
+          />
+        )}
 
         {/* Search & Filters */}
         <Card className="p-4">

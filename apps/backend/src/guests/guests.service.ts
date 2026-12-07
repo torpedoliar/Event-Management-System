@@ -27,6 +27,7 @@ export class GuestsService {
     if (!eventId) return;
     await this.cacheManager.del(`guest_stats:${eventId}`);
     await this.cacheManager.del(`company_stats:${eventId}`);
+    await this.cacheManager.del(`checkin_analytics:${eventId}`);
   }
 
   /** Uses cached EventsService — no DB hit within 5s TTL */
@@ -1093,6 +1094,94 @@ export class GuestsService {
     
     await this.cacheManager.set(cacheKey, data, 5000);
     return data;
+  }
+
+  async checkinAnalytics(eventId?: string) {
+    let eId = eventId;
+    if (!eId) {
+      const activeId = await this.getActiveEventId();
+      if (!activeId) {
+        return {
+          timeline: [],
+          byCategory: [],
+          byTable: [],
+          byOperator: [],
+          firstCheckinAt: null,
+          latestCheckinAt: null,
+          bucketMinutes: 15,
+        };
+      }
+      eId = activeId;
+    }
+
+    const cacheKey = `checkin_analytics:${eId}`;
+    const cached = await this.cacheManager.get<any>(cacheKey);
+    if (cached) return cached;
+
+    const checkedGuests = await this.prisma.guest.findMany({
+      where: { eventId: eId, checkedIn: true },
+      select: {
+        checkedInAt: true,
+        category: true,
+        tableLocation: true,
+        checkedInByName: true,
+      },
+      orderBy: { checkedInAt: 'asc' },
+    });
+
+    const timestamps = checkedGuests
+      .map((g) => (g.checkedInAt ? new Date(g.checkedInAt).getTime() : null))
+      .filter((t): t is number => t !== null && !Number.isNaN(t));
+
+    const firstMs = timestamps.length > 0 ? timestamps[0] : null;
+    const latestMs = timestamps.length > 0 ? timestamps[timestamps.length - 1] : null;
+    const spanMs = firstMs !== null && latestMs !== null ? latestMs - firstMs : 0;
+    const bucketMinutes = spanMs > 6 * 60 * 60 * 1000 ? 60 : 15;
+    const bucketMs = bucketMinutes * 60 * 1000;
+
+    const timelineMap = new Map<number, number>();
+    for (const ms of timestamps) {
+      const key = Math.floor(ms / bucketMs) * bucketMs;
+      timelineMap.set(key, (timelineMap.get(key) || 0) + 1);
+    }
+
+    const categoryMap = new Map<string, number>();
+    const tableMap = new Map<string, number>();
+    const operatorMap = new Map<string, number>();
+
+    for (const g of checkedGuests) {
+      const cat = g.category || 'REGULAR';
+      categoryMap.set(cat, (categoryMap.get(cat) || 0) + 1);
+
+      const tbl = (g.tableLocation || '').trim() || 'Tanpa Meja';
+      tableMap.set(tbl, (tableMap.get(tbl) || 0) + 1);
+
+      const op = (g.checkedInByName || '').trim() || 'Admin / Kiosk';
+      operatorMap.set(op, (operatorMap.get(op) || 0) + 1);
+    }
+
+    const result = {
+      timeline: Array.from(timelineMap.entries())
+        .sort((a, b) => a[0] - b[0])
+        .map(([ms, count]) => ({ time: new Date(ms).toISOString(), count })),
+      byCategory: Array.from(categoryMap.entries())
+        .map(([category, count]) => ({ category, count }))
+        .sort((a, b) => b.count - a.count),
+      byTable: Array.from(tableMap.entries())
+        .map(([table, count]) => ({ table, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 8),
+      byOperator: Array.from(operatorMap.entries())
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 6),
+      firstCheckinAt: firstMs !== null ? new Date(firstMs).toISOString() : null,
+      latestCheckinAt: latestMs !== null ? new Date(latestMs).toISOString() : null,
+      bucketMinutes,
+    };
+
+    await this.cacheManager.set(cacheKey, result, 10000);
+    return result;
   }
   async companyStats(eventId?: string) {
     let eId = eventId;

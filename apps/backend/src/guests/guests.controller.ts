@@ -69,6 +69,12 @@ export class GuestsController {
   }
 
   @UseGuards(JwtAuthGuard)
+  @Get('guests/stats/checkins')
+  checkinAnalytics(@Query('eventId') eventId?: string) {
+    return this.guests.checkinAnalytics(eventId);
+  }
+
+  @UseGuards(JwtAuthGuard)
   @Get('guests/template')
   async downloadTemplate(@Res() res: Response) {
     try {
