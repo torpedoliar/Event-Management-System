@@ -504,11 +504,11 @@ export default function EventsPage() {
 
   return (
     <RequireAuth>
-      <div className="min-h-screen p-6 md:p-8">
+      <div className="min-h-screen p-4 sm:p-6 md:p-8">
         <div className="mx-auto max-w-5xl space-y-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4">
             <h1 className="admin-title">Event Management</h1>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {/* View Toggle */}
               <div className="flex items-center bg-white/10 rounded-lg p-1">
                 <button
@@ -535,12 +535,12 @@ export default function EventsPage() {
                 </button>
               </div>
               <Link href={"/admin/events/calendar" as any}>
-                <Button variant="secondary" className="flex items-center gap-2">
+                <Button variant="secondary" aria-label="Kalender Event" className="flex items-center gap-2">
                   <CalendarDays size={16} />
                   <span className="hidden sm:inline">Calendar</span>
                 </Button>
               </Link>
-              <Button onClick={() => setShowCreate(true)} className="flex items-center gap-2">
+              <Button onClick={() => setShowCreate(true)} aria-label="Buat Event" className="flex items-center gap-2">
                 <Plus size={18} />
                 <span className="hidden sm:inline">Buat Event</span>
               </Button>
@@ -744,7 +744,7 @@ export default function EventsPage() {
                           </div>
                         )}
                       </div>
-                      <div className="flex items-center gap-2 flex-shrink-0">
+                      <div className="flex flex-wrap items-center gap-2 flex-shrink-0">
                         {!event.isActive && (
                           <Button
                             size="sm"

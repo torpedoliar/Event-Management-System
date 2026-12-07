@@ -90,7 +90,7 @@ export function LiveMatchDisplay({ match, showTimer = true }: LiveMatchDisplayPr
             </div>
           </div>
         ) : (
-          <div className="bg-brand-surface/80 border-b border-white/5 px-3 md:px-6 py-3 flex items-center justify-between gap-2">
+          <div className="bg-brand-surface/80 border-b border-white/5 px-3 md:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-3">
               <span className="text-brand-textMuted text-xs uppercase tracking-[0.2em] font-semibold">
                 {isCompleted ? "Final Score" : isScheduled ? "Upcoming" : "Match"}
@@ -119,19 +119,19 @@ export function LiveMatchDisplay({ match, showTimer = true }: LiveMatchDisplayPr
       <div className="relative z-10">
         {isScheduled ? (
           /* Scheduled State — VS Countdown */
-          <div className="py-12 md:py-24 flex flex-col items-center justify-center gap-6 md:gap-8 px-4">
-            <div className="flex items-center gap-4 md:gap-8 lg:gap-16">
+          <div className="py-10 md:py-24 flex flex-col items-center justify-center gap-6 md:gap-8 px-4">
+            <div className="flex flex-col sm:flex-row items-center gap-5 sm:gap-6 md:gap-8 lg:gap-16">
               <div className="flex flex-col items-center gap-3 md:gap-4 min-w-0">
                 <div className="w-20 h-20 md:w-32 md:h-32 rounded-full bg-white/5 border border-white/10 flex items-center justify-center p-2 md:p-3 shadow-inner">
                   <TeamLogo src={match.teamA?.logoUrl} name={match.teamA?.name || "TBD"} size="xl" className="w-full h-full object-contain" />
                 </div>
-                <span className="font-bold text-base md:text-2xl text-white truncate max-w-[100px] md:max-w-[160px]">{match.teamA?.name || "TBD"}</span>
+                <span className="font-bold text-lg md:text-2xl text-white truncate max-w-[220px] sm:max-w-[140px] md:max-w-[160px] text-center">{match.teamA?.name || "TBD"}</span>
               </div>
 
               <div className="flex flex-col items-center shrink-0">
-                <span className="text-5xl md:text-7xl lg:text-9xl font-black text-white/10 font-mono tracking-tighter">VS</span>
+                <span className="text-4xl sm:text-5xl md:text-7xl lg:text-9xl font-black text-white/10 font-mono tracking-tighter">VS</span>
                 {match.scheduledAt && (
-                  <span className="mt-2 text-brand-textMuted text-sm font-mono">
+                  <span className="mt-1 sm:mt-2 text-brand-textMuted text-xs sm:text-sm font-mono">
                     {new Date(match.scheduledAt).toLocaleString('id-ID', {
                       day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'
                     })}
@@ -143,7 +143,7 @@ export function LiveMatchDisplay({ match, showTimer = true }: LiveMatchDisplayPr
                 <div className="w-20 h-20 md:w-32 md:h-32 rounded-full bg-white/5 border border-white/10 flex items-center justify-center p-2 md:p-3 shadow-inner">
                   <TeamLogo src={match.teamB?.logoUrl} name={match.teamB?.name || "TBD"} size="xl" className="w-full h-full object-contain" />
                 </div>
-                <span className="font-bold text-base md:text-2xl text-white truncate max-w-[100px] md:max-w-[160px]">{match.teamB?.name || "TBD"}</span>
+                <span className="font-bold text-lg md:text-2xl text-white truncate max-w-[220px] sm:max-w-[140px] md:max-w-[160px] text-center">{match.teamB?.name || "TBD"}</span>
               </div>
             </div>
           </div>

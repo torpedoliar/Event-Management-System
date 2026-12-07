@@ -328,16 +328,16 @@ export function MatchScoringModal({
         {canWalkover && (
           <div className="p-4 rounded-xl border border-white/5 bg-white/[0.02]">
             <span className="text-xs font-mono uppercase text-brand-textMuted block mb-3">Award Walkover To:</span>
-            <div className="flex gap-3">
+            <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
               {teamOptions.map((team) => (
                 <Button
                   key={team.value}
                   variant="secondary"
                   onClick={() => handleWalkover(team.value)}
                   loading={isSubmitting}
-                  className="flex-1 bg-white/5 hover:bg-brand-success/20 hover:text-brand-success hover:border-brand-success/50 transition-colors"
+                  className="flex-1 bg-white/5 hover:bg-brand-success/20 hover:text-brand-success hover:border-brand-success/50 transition-colors min-w-0"
                 >
-                  <Flag size={16} className="mr-2" /> {team.label}
+                  <Flag size={16} className="mr-2 shrink-0" /> <span className="truncate">{team.label}</span>
                 </Button>
               ))}
             </div>
@@ -358,7 +358,7 @@ export function MatchScoringModal({
         )}
 
         {canReset && (
-          <div className="p-4 rounded-xl border border-white/5 bg-white/[0.02] flex items-center justify-between">
+          <div className="p-4 rounded-xl border border-white/5 bg-white/[0.02] flex flex-wrap items-center justify-between gap-3">
             <span className="text-sm text-brand-textMuted">Match is finalized.</span>
             <Button variant="secondary" onClick={handleReset} loading={resetting} className="bg-white/5 hover:bg-white/10">
               <RotateCcw size={16} className="mr-2" /> Reset Match

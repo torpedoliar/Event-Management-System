@@ -224,8 +224,8 @@ export function TournamentForm({ initialData, onSubmit, onCancel, isLoading }: T
 
       <FormSection title="Match Check-in">
         <div className="space-y-4">
-          <div className="flex items-center justify-between">
-            <div>
+          <div className="flex items-center justify-between gap-3">
+            <div className="min-w-0">
               <p className="text-sm font-medium text-brand-text">Enable Match Check-in</p>
               <p className="text-xs text-brand-textMuted">Allow team members to check-in per match via tournament kiosk</p>
             </div>
@@ -234,7 +234,7 @@ export function TournamentForm({ initialData, onSubmit, onCancel, isLoading }: T
               aria-pressed={formData.enableMatchCheckin}
               aria-label="Enable Match Check-in"
               onClick={() => updateField("enableMatchCheckin", !formData.enableMatchCheckin)}
-              className="text-brand-primary p-2 -m-2"
+              className="text-brand-primary p-2 -m-2 shrink-0"
             >
               {formData.enableMatchCheckin ? <ToggleRight size={32} /> : <ToggleLeft size={32} />}
             </button>
@@ -277,13 +277,13 @@ export function TournamentForm({ initialData, onSubmit, onCancel, isLoading }: T
         </div>
       )}
 
-      <div className="flex justify-end gap-3 pt-2">
+      <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 sm:gap-3 pt-2">
         {onCancel && (
-          <Button type="button" variant="secondary" onClick={onCancel} disabled={isLoading}>
+          <Button type="button" variant="secondary" onClick={onCancel} disabled={isLoading} className="w-full sm:w-auto">
             <X size={16} /> Cancel
           </Button>
         )}
-        <Button type="submit" loading={isLoading}>
+        <Button type="submit" loading={isLoading} className="w-full sm:w-auto">
           <Save size={16} /> Save Tournament
         </Button>
       </div>

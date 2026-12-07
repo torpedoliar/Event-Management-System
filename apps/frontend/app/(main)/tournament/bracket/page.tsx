@@ -75,8 +75,8 @@ export default function TournamentBracketsPage() {
 
   if (!eventCfg.enableTournament) {
     return (
-      <div className="min-h-screen bg-brand-bg flex items-center justify-center">
-        <div className="text-center p-8 bg-brand-surface rounded-2xl border border-brand-border">
+      <div className="min-h-screen bg-brand-bg flex items-center justify-center px-4">
+        <div className="text-center p-6 sm:p-8 bg-brand-surface rounded-2xl border border-brand-border max-w-md w-full">
           <Trophy className="w-16 h-16 text-brand-textDim mx-auto mb-4" />
           <h2 className="text-2xl text-brand-text font-bold mb-2">Tournaments Not Enabled</h2>
           <p className="text-brand-textMuted">Tournament feature is currently disabled for this event.</p>

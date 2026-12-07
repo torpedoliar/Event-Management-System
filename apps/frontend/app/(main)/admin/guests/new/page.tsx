@@ -81,8 +81,8 @@ export default function NewGuestPage() {
 
   return (
     <RequireAuth>
-      <div className="min-h-screen p-6 md:p-8">
-        <div className="mx-auto max-w-2xl space-y-6">
+      <div className="min-h-screen p-4 sm:p-6 md:p-8">
+        <div className="mx-auto max-w-2xl space-y-5 sm:space-y-6">
           <div className="flex items-center gap-4">
             <Button variant="secondary" size="sm" onClick={() => router.back()} className="rounded-full p-2 h-10 w-10 flex items-center justify-center">
               <ArrowLeft size={20} />
@@ -96,7 +96,7 @@ export default function NewGuestPage() {
           {error && <div className="text-sm text-brand-danger bg-brand-danger/10 p-3 rounded-lg border border-brand-danger/20">{error}</div>}
           {message && <div className="text-sm text-brand-primary bg-brand-primary/10 p-3 rounded-lg border border-brand-primary/20">{message}</div>}
 
-          <Card variant="glass" className="p-6 md:p-8 surface-elevated">
+          <Card variant="glass" className="p-4 sm:p-6 md:p-8 surface-elevated">
             <form onSubmit={submit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="md:col-span-2">
@@ -198,24 +198,24 @@ export default function NewGuestPage() {
                 <Label className="mb-1 block">Foto (opsional)</Label>
                 <div className="flex flex-col md:flex-row gap-4 items-start">
                   <div className="flex-1 w-full">
-                    <div className="flex items-center gap-3 mb-3 p-4 border-2 border-dashed border-brand-primary/40 rounded-xl hover:border-brand-primary/60 transition-colors">
+                    <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-3 p-3.5 sm:p-4 border-2 border-dashed border-brand-primary/40 rounded-xl hover:border-brand-primary/60 transition-colors">
                       <input
                         type="file"
                         accept="image/*"
                         capture="environment"
-                        className="text-sm text-brand-text/70 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-brand-surface file:text-brand-text hover:file:bg-brand-surfaceMuted cursor-pointer"
+                        className="w-full sm:w-auto max-w-full min-w-0 text-xs sm:text-sm text-brand-text/70 file:mr-3 sm:file:mr-4 file:py-2 file:px-3 sm:file:px-4 file:rounded-full file:border-0 file:text-xs sm:file:text-sm file:font-semibold file:bg-brand-surface file:text-brand-text hover:file:bg-brand-surfaceMuted cursor-pointer"
                         onChange={(e) => {
                           const f = e.target.files?.[0] || null; setPhoto(f);
                           if (f) { const url = URL.createObjectURL(f); setPreview(url); } else { setPreview(null); }
                         }}
                       />
-                      <span className="text-brand-text/40 text-sm">atau</span>
+                      <span className="text-brand-text/40 text-xs sm:text-sm shrink-0">atau</span>
                       <Button
                         type="button"
                         onClick={() => setWebcamOpen(true)}
                         variant="secondary"
                         size="sm"
-                        className="flex items-center gap-2"
+                        className="flex items-center gap-2 shrink-0 self-start sm:self-auto"
                       >
                         <Camera size={16} />
                         Webcam

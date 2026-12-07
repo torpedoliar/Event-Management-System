@@ -247,9 +247,7 @@ export default function DashboardPage() {
 
               {stats && (
                 <Suspense fallback={<SkeletonCard className="h-80" />}>
-                  <div className="surface-elevated p-5 rounded-2xl border border-brand-border">
-                    <GuestStatsChart stats={stats} />
-                  </div>
+                  <GuestStatsChart stats={stats} />
                 </Suspense>
               )}
             </div>

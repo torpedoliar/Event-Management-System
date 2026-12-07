@@ -353,7 +353,7 @@ export default function EventSettingsPage() {
 
   return (
     <RequireAuth>
-      <div className="min-h-screen p-6 md:p-8">
+      <div className="min-h-screen p-4 sm:p-6 md:p-8">
         <div className="mx-auto max-w-3xl space-y-6">
           <h1 className="admin-title">Event Settings</h1>
 
@@ -443,7 +443,7 @@ export default function EventSettingsPage() {
           {error && <div className="text-sm text-brand-danger bg-brand-danger/10 p-3 rounded-lg border border-brand-danger/20">{error}</div>}
           {message && <div className="text-sm text-brand-primary bg-brand-primary/10 p-3 rounded-lg border border-brand-primary/20">{message}</div>}
 
-          <Card variant="glass" className="space-y-8 p-6 md:p-8 surface-elevated">
+          <Card variant="glass" className="space-y-6 sm:space-y-8 p-4 sm:p-6 md:p-8 surface-elevated">
             <div className="grid gap-6">
               <div>
                 <Label className="mb-2 flex items-center gap-2" htmlFor="event-name">
@@ -496,7 +496,7 @@ export default function EventSettingsPage() {
               </div>
             </div>
 
-            <div className="space-y-4 rounded-xl bg-brand-bgSubtle p-6 border border-brand-border">
+            <div className="space-y-4 rounded-xl bg-brand-bgSubtle p-4 sm:p-6 border border-brand-border">
               <h3 className="text-lg font-semibold text-white flex items-center gap-2">
                 <Settings2 size={20} />
                 Display Configuration
@@ -538,15 +538,15 @@ export default function EventSettingsPage() {
               </div>
 
               <div className="pt-4 border-t border-white/10 space-y-3">
-                <label className="flex items-center justify-between p-3 rounded-lg border border-white/10 bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <Camera size={20} className="text-brand-success" />
-                    <div>
+                <label className="flex items-center justify-between gap-3 p-3 rounded-lg border border-white/10 bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                    <Camera size={20} className="text-brand-success shrink-0 mt-0.5" />
+                    <div className="min-w-0">
                       <div className="font-medium text-white">Photo Capture saat Check-in</div>
-                      <div className="text-sm text-white/60">Aktifkan opsi mengambil foto tamu via webcam setelah check-in</div>
+                      <div className="text-xs sm:text-sm text-white/60">Aktifkan opsi mengambil foto tamu via webcam setelah check-in</div>
                     </div>
                   </div>
-                  <div className={`w-12 h-7 rounded-full transition-colors relative ${cfg.enablePhotoCapture ? 'bg-brand-success' : 'bg-white/20'}`}>
+                  <div className={`w-12 h-7 shrink-0 rounded-full transition-colors relative ${cfg.enablePhotoCapture ? 'bg-brand-success' : 'bg-white/20'}`}>
                     <div className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white transition-transform ${cfg.enablePhotoCapture ? 'translate-x-5' : 'translate-x-0'}`} />
                     <input
                       type="checkbox"
@@ -557,15 +557,15 @@ export default function EventSettingsPage() {
                   </div>
                 </label>
 
-                <label className="flex items-center justify-between p-3 rounded-lg border border-white/10 bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <Users size={20} className="text-brand-warning" />
-                    <div>
+                <label className="flex items-center justify-between gap-3 p-3 rounded-lg border border-white/10 bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                    <Users size={20} className="text-brand-warning shrink-0 mt-0.5" />
+                    <div className="min-w-0">
                       <div className="font-medium text-white">Izinkan Duplikat Guest ID</div>
-                      <div className="text-sm text-white/60">Tamu dengan ID sama bisa didaftarkan lebih dari satu (misal: beda perusahaan)</div>
+                      <div className="text-xs sm:text-sm text-white/60">Tamu dengan ID sama bisa didaftarkan lebih dari satu (misal: beda perusahaan)</div>
                     </div>
                   </div>
-                  <div className={`w-12 h-7 rounded-full transition-colors relative ${cfg.allowDuplicateGuestId ? 'bg-brand-warning' : 'bg-white/20'}`}>
+                  <div className={`w-12 h-7 shrink-0 rounded-full transition-colors relative ${cfg.allowDuplicateGuestId ? 'bg-brand-warning' : 'bg-white/20'}`}>
                     <div className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white transition-transform ${cfg.allowDuplicateGuestId ? 'translate-x-5' : 'translate-x-0'}`} />
                     <input
                       type="checkbox"
@@ -576,15 +576,15 @@ export default function EventSettingsPage() {
                   </div>
                 </label>
 
-                <label className="flex items-center justify-between p-3 rounded-lg border border-white/10 bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <UserCheck size={20} className="text-brand-primary" />
-                    <div>
+                <label className="flex items-center justify-between gap-3 p-3 rounded-lg border border-white/10 bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                    <UserCheck size={20} className="text-brand-primary shrink-0 mt-0.5" />
+                    <div className="min-w-0">
                       <div className="font-medium text-white">Multiple Check-in Per Counter</div>
-                      <div className="text-sm text-white/60">Tamu dapat check-in di berbagai admin/counter (maksimal 1x per counter)</div>
+                      <div className="text-xs sm:text-sm text-white/60">Tamu dapat check-in di berbagai admin/counter (maksimal 1x per counter)</div>
                     </div>
                   </div>
-                  <div className={`w-12 h-7 rounded-full transition-colors relative ${cfg.allowMultipleCheckinPerCounter ? 'bg-brand-primary' : 'bg-white/20'}`}>
+                  <div className={`w-12 h-7 shrink-0 rounded-full transition-colors relative ${cfg.allowMultipleCheckinPerCounter ? 'bg-brand-primary' : 'bg-white/20'}`}>
                     <div className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white transition-transform ${cfg.allowMultipleCheckinPerCounter ? 'translate-x-5' : 'translate-x-0'}`} />
                     <input
                       type="checkbox"
@@ -595,15 +595,15 @@ export default function EventSettingsPage() {
                   </div>
                 </label>
 
-                <label className="flex items-center justify-between p-3 rounded-lg border border-white/10 bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <Trophy size={20} className="text-brand-warning" />
-                    <div>
+                <label className="flex items-center justify-between gap-3 p-3 rounded-lg border border-white/10 bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                    <Trophy size={20} className="text-brand-warning shrink-0 mt-0.5" />
+                    <div className="min-w-0">
                       <div className="font-medium text-white">Enable Tournament</div>
-                      <div className="text-sm text-white/60">Aktifkan fitur manajemen turnamen pada event ini</div>
+                      <div className="text-xs sm:text-sm text-white/60">Aktifkan fitur manajemen turnamen pada event ini</div>
                     </div>
                   </div>
-                  <div className={`w-12 h-7 rounded-full transition-colors relative ${cfg.enableTournament ? 'bg-brand-warning' : 'bg-white/20'}`}>
+                  <div className={`w-12 h-7 shrink-0 rounded-full transition-colors relative ${cfg.enableTournament ? 'bg-brand-warning' : 'bg-white/20'}`}>
                     <div className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white transition-transform ${cfg.enableTournament ? 'translate-x-5' : 'translate-x-0'}`} />
                     <input
                       type="checkbox"
@@ -614,15 +614,15 @@ export default function EventSettingsPage() {
                   </div>
                 </label>
 
-                <label className="flex items-center justify-between p-3 rounded-lg border border-white/10 bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
-                  <div className="flex items-center gap-3">
-                    <UserPlus size={20} className="text-emerald-400" />
-                    <div>
+                <label className="flex items-center justify-between gap-3 p-3 rounded-lg border border-white/10 bg-white/5 cursor-pointer hover:bg-white/10 transition-colors">
+                  <div className="flex items-start gap-3 min-w-0 flex-1">
+                    <UserPlus size={20} className="text-emerald-400 shrink-0 mt-0.5" />
+                    <div className="min-w-0">
                       <div className="font-medium text-white">Enable Public Registration</div>
-                      <div className="text-sm text-white/60">Aktifkan halaman registrasi publik /register</div>
+                      <div className="text-xs sm:text-sm text-white/60">Aktifkan halaman registrasi publik /register</div>
                     </div>
                   </div>
-                  <div className={`w-12 h-7 rounded-full transition-colors relative ${cfg.enablePublicRegistration ? 'bg-brand-success' : 'bg-white/20'}`}>
+                  <div className={`w-12 h-7 shrink-0 rounded-full transition-colors relative ${cfg.enablePublicRegistration ? 'bg-brand-success' : 'bg-white/20'}`}>
                     <div className={`absolute top-1 left-1 w-5 h-5 rounded-full bg-white transition-transform ${cfg.enablePublicRegistration ? 'translate-x-5' : 'translate-x-0'}`} />
                     <input
                       type="checkbox"
@@ -636,7 +636,7 @@ export default function EventSettingsPage() {
             </div>
 
             {/* Category Management */}
-            <div className="space-y-4 rounded-xl bg-brand-bgSubtle p-6 border border-brand-border">
+            <div className="space-y-4 rounded-xl bg-brand-bgSubtle p-4 sm:p-6 border border-brand-border">
               <h3 className="text-lg font-semibold text-white flex items-center gap-2">
                 <Tag size={20} />
                 Kategori Tamu
@@ -829,7 +829,7 @@ export default function EventSettingsPage() {
             </div>
 
             {/* Lucky Draw Sounds Management */}
-            <div className="space-y-4 rounded-xl bg-brand-bgSubtle p-6 border border-brand-border">
+            <div className="space-y-4 rounded-xl bg-brand-bgSubtle p-4 sm:p-6 border border-brand-border">
               <h3 className="text-lg font-semibold text-white flex items-center gap-2">
                 <Music size={20} />
                 Lucky Draw Sounds

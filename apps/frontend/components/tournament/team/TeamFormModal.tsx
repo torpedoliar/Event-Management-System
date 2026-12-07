@@ -155,9 +155,9 @@ export function TeamFormModal({ tournamentId, team, open, onClose, onSuccess }: 
           </div>
         </div>
 
-        <div className="flex justify-end gap-3 pt-2">
+        <div className="flex flex-wrap justify-end gap-2.5 sm:gap-3 pt-2">
           {team && (
-            <Button type="button" variant="danger" onClick={handleDelete} loading={isSubmitting}>
+            <Button type="button" variant="danger" onClick={handleDelete} loading={isSubmitting} className="mr-auto">
               <Trash2 size={16} /> Delete
             </Button>
           )}

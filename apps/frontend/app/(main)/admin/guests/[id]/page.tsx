@@ -236,11 +236,12 @@ export default function EditGuestPage() {
               </div>
               <div>
                 <Label className="mb-1">Foto (opsional)</Label>
-                <div className="p-4 border-2 border-dashed border-brand-primary/40 rounded-xl hover:border-brand-primary/60 transition-colors">
+                <div className="p-3.5 sm:p-4 border-2 border-dashed border-brand-primary/40 rounded-xl hover:border-brand-primary/60 transition-colors flex flex-col sm:flex-row sm:items-center gap-3">
                   <input
                     type="file"
                     accept="image/*"
                     capture="environment"
+                    className="w-full sm:w-auto max-w-full min-w-0 text-xs sm:text-sm"
                     onChange={(e) => { const f = e.target.files?.[0] || null; setPhoto(f); if (f) { const url = URL.createObjectURL(f); setPreview(url); } else { setPreview(null); } }}
                   />
                   <Button
@@ -248,7 +249,7 @@ export default function EditGuestPage() {
                     onClick={() => setWebcamOpen(true)}
                     variant="secondary"
                     size="sm"
-                    className="ml-2"
+                    className="self-start sm:self-auto shrink-0"
                   >
                     Ambil via Webcam
                   </Button>

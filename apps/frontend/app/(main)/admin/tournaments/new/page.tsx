@@ -29,8 +29,8 @@ export default function NewTournamentPage() {
   };
 
   return (
-    <div className="p-6 max-w-4xl mx-auto">
-      <div className="flex items-center gap-4 mb-8">
+    <div className="p-4 sm:p-6 max-w-4xl mx-auto">
+      <div className="flex items-center gap-3 sm:gap-4 mb-6 sm:mb-8">
         <Link
           href="/admin/tournaments"
           className="p-2 hover:bg-white/[0.04] text-brand-textMuted hover:text-brand-text transition-colors rounded-lg"
@@ -54,7 +54,7 @@ export default function NewTournamentPage() {
         </div>
       )}
 
-      <div className="bg-brand-surface rounded-2xl border border-brand-border p-8 shadow-sm">
+      <div className="bg-brand-surface rounded-2xl border border-brand-border p-4 sm:p-6 md:p-8 shadow-sm">
         <TournamentForm
           onSubmit={handleSubmit}
           onCancel={() => router.push("/admin/tournaments")}

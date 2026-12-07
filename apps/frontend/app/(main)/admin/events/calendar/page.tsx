@@ -327,8 +327,8 @@ export default function EventCalendarPage() {
 
           {/* Create Modal */}
           {showCreate && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
-              <Card variant="glass" className="w-full max-w-md p-6">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+              <Card variant="glass" className="w-full max-w-md p-4 sm:p-6 max-h-[calc(100dvh-1.5rem)] overflow-y-auto">
                 <div className="flex items-center justify-between mb-4">
                   <h2 className="text-lg font-semibold text-white">Event Baru</h2>
                   <button onClick={() => setShowCreate(false)} className="text-white/50 hover:text-white">
@@ -374,29 +374,31 @@ export default function EventCalendarPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Calendar */}
-            <Card variant="glass" className="lg:col-span-2 p-4 md:p-6">
+            <Card variant="glass" className="lg:col-span-2 p-3 sm:p-4 md:p-6">
               {/* Calendar Header */}
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex items-center justify-between gap-2 mb-4 sm:mb-6">
                 <button
                   onClick={prevMonth}
-                  className="p-2 rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+                  aria-label="Bulan sebelumnya"
+                  className="p-2 rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition-colors shrink-0"
                 >
                   <ChevronLeft size={20} />
                 </button>
-                <div className="flex items-center gap-3">
-                  <h2 className="text-xl font-semibold text-white capitalize">
+                <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 min-w-0">
+                  <h2 className="text-base sm:text-xl font-semibold text-white capitalize text-center">
                     {getMonthName(currentDate)}
                   </h2>
                   <button
                     onClick={goToToday}
-                    className="px-2 py-1 text-xs rounded bg-white/10 hover:bg-white/20 text-white/70 hover:text-white transition-colors"
+                    className="px-2 py-1 text-xs rounded bg-white/10 hover:bg-white/20 text-white/70 hover:text-white transition-colors shrink-0"
                   >
                     Hari Ini
                   </button>
                 </div>
                 <button
                   onClick={nextMonth}
-                  className="p-2 rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition-colors"
+                  aria-label="Bulan berikutnya"
+                  className="p-2 rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition-colors shrink-0"
                 >
                   <ChevronRight size={20} />
                 </button>
@@ -431,7 +433,7 @@ export default function EventCalendarPage() {
                         onClick={() => setSelectedDate(day.date)}
                         onKeyDown={(e) => e.key === 'Enter' && setSelectedDate(day.date)}
                         className={`
-                          relative min-h-[80px] md:min-h-[100px] p-1 md:p-2 rounded-lg border transition-all text-left cursor-pointer group
+                          relative min-h-[64px] sm:min-h-[80px] md:min-h-[100px] p-1 md:p-2 rounded-lg border transition-all text-left cursor-pointer group min-w-0
                           ${day.isCurrentMonth ? 'bg-white/5' : 'bg-transparent'}
                           ${day.isToday ? 'border-brand-primary ring-2 ring-brand-primary/40' : 'border-white/10'}
                           ${isSelected ? 'border-brand-primary/50 ring-2 ring-brand-primary/30 bg-brand-primary/10' : ''}
@@ -469,12 +471,10 @@ export default function EventCalendarPage() {
                             <Link
                               key={t.id}
                               href={`/admin/tournaments/${t.id}` as any}
-                              className="block text-2xs md:text-xs px-1 py-0.5 rounded bg-brand-warning/10 text-brand-warning truncate hover:bg-brand-warning/20 transition-colors"
+                              className="flex items-center gap-1 text-2xs md:text-xs px-1 py-0.5 rounded bg-brand-warning/10 text-brand-warning hover:bg-brand-warning/20 transition-colors min-w-0"
                             >
-                              <span className="inline-flex items-center gap-1">
-                                <Trophy size={10} />
-                                {t.name}
-                              </span>
+                              <Trophy size={10} className="shrink-0" />
+                              <span className="truncate">{t.name}</span>
                             </Link>
                           ))}
                           {day.events.length > 3 && (
@@ -491,7 +491,8 @@ export default function EventCalendarPage() {
                               e.stopPropagation();
                               openCreateForDate(day.date);
                             }}
-                            className="absolute bottom-1 right-1 p-1 rounded opacity-0 group-hover:opacity-50 hover:!opacity-100 bg-white/10 hover:bg-white/20 text-white/50 hover:text-white transition-all"
+                            aria-label={`Buat event tanggal ${day.date.getDate()}`}
+                            className="absolute bottom-1 right-1 p-1.5 rounded opacity-60 md:opacity-0 md:group-hover:opacity-50 hover:!opacity-100 bg-white/10 hover:bg-white/20 text-white/60 hover:text-white transition-all"
                           >
                             <Plus size={12} />
                           </button>

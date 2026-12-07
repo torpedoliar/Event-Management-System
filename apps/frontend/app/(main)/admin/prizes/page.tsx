@@ -387,7 +387,7 @@ export default function PrizesPage() {
                                                 </button>
                                             </span>
                                             {editingPrizeId === p.id && (
-                                                <div className="flex items-center gap-2 bg-brand-surface p-1 rounded-md ml-2">
+                                                <div className="flex flex-wrap items-center gap-2 bg-brand-surface p-1.5 rounded-md">
                                                     <input
                                                         type="number"
                                                         min={p.winners.length}
@@ -411,9 +411,9 @@ export default function PrizesPage() {
                                         {/* Winners List */}
                                         {p.winners.length > 0 && (
                                             <div className="mt-3 pt-3 border-t border-brand-border">
-                                                <div className="flex items-center justify-between mb-2">
+                                                <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                                                     <div className="text-xs font-medium text-brand-textMuted uppercase tracking-wider">Pemenang Terpilih ({p.winners.length})</div>
-                                                    <div className="flex items-center gap-2">
+                                                    <div className="flex flex-wrap items-center gap-2">
                                                         <button 
                                                             onClick={() => exportPdfForPrize(p)}
                                                             className="text-xs flex items-center gap-1 bg-brand-danger/20 hover:bg-brand-danger/40 text-brand-danger px-2 py-1 rounded transition-colors"
@@ -458,8 +458,9 @@ export default function PrizesPage() {
                                                                     e.stopPropagation();
                                                                     removeWinner(p.id, w.id);
                                                                 }}
-                                                                className="absolute right-1.5 opacity-0 group-hover/winner:opacity-100 p-0.5 rounded-full text-brand-danger hover:bg-brand-danger/20 transition-all"
+                                                                className="absolute right-1.5 opacity-100 md:opacity-0 md:group-hover/winner:opacity-100 p-1 rounded-full text-brand-danger hover:bg-brand-danger/20 transition-all"
                                                                 title="Anulir Pemenang"
+                                                                aria-label={`Anulir pemenang ${w.name}`}
                                                             >
                                                                 <X size={12} />
                                                             </button>
@@ -470,7 +471,7 @@ export default function PrizesPage() {
                                         )}
                                     </div>
 
-                                    <div className="flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <div className="flex flex-col gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity shrink-0">
                                         <button
                                             onClick={() => deletePrize(p.id)}
                                             className="p-2 rounded-lg text-brand-danger hover:bg-brand-danger/10 transition-colors"

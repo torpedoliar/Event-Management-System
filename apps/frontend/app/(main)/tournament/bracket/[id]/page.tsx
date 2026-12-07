@@ -141,11 +141,11 @@ export default function PublicBracketViewerPage() {
         } backdrop-blur-sm`}
       >
         <div className="max-w-7xl mx-auto px-3 md:px-4 py-3 md:py-4">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 md:gap-4 min-w-0">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex items-center gap-2 md:gap-4 min-w-0 flex-1">
               <Link
                 href="/"
-                className={`p-2.5 rounded-lg transition-colors shrink-0 ${
+                className={`p-2 sm:p-2.5 rounded-lg transition-colors shrink-0 ${
                   isDarkMode
                     ? "hover:bg-white/[0.04] text-brand-textMuted hover:text-brand-text"
                     : "hover:bg-gray-100 text-gray-500 hover:text-gray-700"
@@ -154,15 +154,15 @@ export default function PublicBracketViewerPage() {
                 <ChevronLeft className="w-5 h-5" />
               </Link>
 
-              <div className="min-w-0">
-                <div className="flex items-center gap-2 md:gap-3">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2 md:gap-3">
                   <Trophy className="w-5 h-5 md:w-6 md:h-6 text-brand-warning shrink-0" />
-                  <h1 className={`text-base md:text-xl font-bold truncate ${isDarkMode ? "text-brand-text" : "text-gray-900"}`}>
+                  <h1 className={`text-base md:text-xl font-bold truncate max-w-full ${isDarkMode ? "text-brand-text" : "text-gray-900"}`}>
                     {tournament.name}
                   </h1>
                   <StatusPill status={tournament.status} size="sm" />
                 </div>
-                <div className={`hidden sm:flex items-center gap-4 mt-1 text-sm font-medium ${
+                <div className={`flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs sm:text-sm font-medium ${
                   isDarkMode ? "text-brand-textMuted" : "text-gray-500"
                 }`}>
                   {tournament.sportType && (
@@ -214,7 +214,7 @@ export default function PublicBracketViewerPage() {
         </div>
       </header>
 
-      <main className="p-4">
+      <main className="p-3 sm:p-4 pb-16 sm:pb-4">
         {bracket ? (
           <BracketView
             bracket={bracket}

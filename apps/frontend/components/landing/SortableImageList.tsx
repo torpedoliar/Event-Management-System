@@ -66,21 +66,21 @@ function SortableItem({
       style={style}
       className="relative group surface p-3 rounded-xl"
     >
-      <div className="flex items-start gap-3">
+      <div className="flex items-start gap-2.5 sm:gap-3">
         <button
           {...attributes}
           {...listeners}
           aria-label="Seret untuk mengurutkan"
-          className="p-2 cursor-grab active:cursor-grabbing text-brand-textMuted hover:text-brand-text"
+          className="p-2 cursor-grab active:cursor-grabbing text-brand-textMuted hover:text-brand-text shrink-0"
         >
           <GripVertical className="w-4 h-4" />
         </button>
 
-        <div className="w-24 h-24 rounded-lg overflow-hidden bg-brand-surfaceBright shrink-0">
+        <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-lg overflow-hidden bg-brand-surfaceBright shrink-0">
           <img src={image.url} alt={image.alt || ''} className="w-full h-full object-cover" />
         </div>
 
-        <div className="flex-1 space-y-2">
+        <div className="flex-1 min-w-0 space-y-2">
           {showInterval && (
             <div>
               <Label className="text-xs">Interval (ms)</Label>
@@ -88,7 +88,7 @@ function SortableItem({
                 type="number"
                 min={3000}
                 value={image.intervalMs ?? 5000}
-                className="w-24 text-sm"
+                className="w-full max-w-[8rem] text-sm"
               />
             </div>
           )}
@@ -107,7 +107,7 @@ function SortableItem({
         <button
           onClick={onDelete}
           aria-label="Hapus gambar"
-          className="p-2 text-brand-textMuted hover:text-brand-danger transition-colors"
+          className="p-2 text-brand-textMuted hover:text-brand-danger transition-colors shrink-0"
         >
           <Trash2 className="w-4 h-4" />
         </button>

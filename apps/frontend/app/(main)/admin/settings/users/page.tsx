@@ -324,24 +324,24 @@ export default function UsersManagementPage() {
                     </div>
                   ) : (
                     // View mode
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-4">
-                        <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${user.isActive ? 'bg-brand-success/20' : 'bg-brand-danger/20'}`}>
-                          <Shield size={24} className={user.isActive ? 'text-brand-success' : 'text-brand-danger'} />
+                    <div className="flex items-center justify-between gap-3">
+                      <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
+                        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 ${user.isActive ? 'bg-brand-success/20' : 'bg-brand-danger/20'}`}>
+                          <Shield size={22} className={user.isActive ? 'text-brand-success' : 'text-brand-danger'} />
                         </div>
-                        <div>
-                          <div className="font-semibold text-white flex items-center gap-2">
-                            {user.displayName || user.username}
+                        <div className="min-w-0 flex-1">
+                          <div className="font-semibold text-white flex flex-wrap items-center gap-2">
+                            <span className="truncate">{user.displayName || user.username}</span>
                             {!user.isActive && (
-                              <span className="text-xs px-2 py-0.5 rounded-full bg-brand-danger/20 text-brand-danger border border-brand-danger/30">
+                              <span className="text-xs px-2 py-0.5 rounded-full bg-brand-danger/20 text-brand-danger border border-brand-danger/30 shrink-0">
                                 Nonaktif
                               </span>
                             )}
                           </div>
-                          <div className="text-sm text-white/50">@{user.username}</div>
+                          <div className="text-sm text-white/50 truncate">@{user.username}</div>
                         </div>
                       </div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 shrink-0">
                         <button
                           onClick={() => startEdit(user)}
                           className="p-2 rounded-lg bg-brand-surfaceMuted hover:bg-brand-surfaceBright text-brand-textMuted hover:text-brand-text transition-colors"

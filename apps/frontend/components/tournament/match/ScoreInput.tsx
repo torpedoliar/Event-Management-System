@@ -60,7 +60,7 @@ export function ScoreInput({
 
   return (
     <div className="bg-[#111827] rounded-xl border border-white/10 shadow-2xl p-4 md:p-6">
-      <div className="flex items-center justify-between mb-8 pb-4 border-b border-white/5">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-6 sm:mb-8 pb-4 border-b border-white/5">
         <h3 className="font-mono text-xs uppercase tracking-widest text-white/50">Score Panel // Match #{match.matchNumber}</h3>
         {scoringMode === ScoringModeEnum.SETS && (
           <span className="font-mono text-xs uppercase tracking-widest text-brand-primary">Best of {maxSets}</span>
@@ -68,10 +68,10 @@ export function ScoreInput({
       </div>
 
       <form onSubmit={handleSubmit}>
-        <div className="flex items-stretch justify-center gap-4 md:gap-8 mb-8">
+        <div className="flex flex-col md:flex-row items-stretch justify-center gap-4 md:gap-8 mb-6 sm:mb-8">
           
           {/* Team A Panel */}
-          <div className="flex-1 bg-black/40 rounded-xl border border-white/5 p-4 flex flex-col items-center">
+          <div className="flex-1 min-w-0 bg-black/40 rounded-xl border border-white/5 p-3.5 sm:p-4 flex flex-col items-center">
             <TeamLogo
               src={match.teamA?.logoUrl}
               name={match.teamA?.name || "Team A"}
@@ -135,12 +135,12 @@ export function ScoreInput({
           </div>
 
           {/* VS Divider */}
-          <div className="flex flex-col items-center justify-center">
-            <span className="font-mono text-white/20 text-xl font-bold uppercase">vs</span>
+          <div className="flex flex-col items-center justify-center py-1 md:py-0">
+            <span className="font-mono text-white/20 text-lg sm:text-xl font-bold uppercase">vs</span>
           </div>
 
           {/* Team B Panel */}
-          <div className="flex-1 bg-black/40 rounded-xl border border-white/5 p-4 flex flex-col items-center">
+          <div className="flex-1 min-w-0 bg-black/40 rounded-xl border border-white/5 p-3.5 sm:p-4 flex flex-col items-center">
             <TeamLogo
               src={match.teamB?.logoUrl}
               name={match.teamB?.name || "Team B"}
@@ -212,14 +212,14 @@ export function ScoreInput({
         )}
 
         {/* Action Buttons */}
-        <div className="flex gap-4 pt-4 border-t border-white/5">
+        <div className="flex flex-col-reverse sm:flex-row gap-3 sm:gap-4 pt-4 border-t border-white/5">
           {onCancel && (
-            <Button type="button" variant="secondary" onClick={onCancel} className="flex-1 py-6 bg-white/5 hover:bg-white/10 border-white/10 text-white" disabled={isSubmitting}>
+            <Button type="button" variant="secondary" onClick={onCancel} className="sm:flex-1 py-4 sm:py-6 bg-white/5 hover:bg-white/10 border-white/10 text-white" disabled={isSubmitting}>
               <X className="w-5 h-5 mr-2" />
               Cancel
             </Button>
           )}
-          <Button type="submit" className="flex-[2] py-6 text-lg font-bold shadow-lg shadow-brand-primary/20" loading={isSubmitting}>
+          <Button type="submit" className="sm:flex-[2] py-4 sm:py-6 text-base sm:text-lg font-bold shadow-lg shadow-brand-primary/20" loading={isSubmitting}>
             <Save className="w-5 h-5 mr-2" />
             Update Score
           </Button>

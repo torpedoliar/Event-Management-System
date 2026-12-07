@@ -18,7 +18,7 @@ export function BracketConnector({
   const isTopMatch = matchIndex % 2 === 0;
   const halfGapHeight = containerHeight / (2 * matchesInRound);
 
-  const svgWidth = 32;
+  const svgWidth = 20;
   const svgHeight = Math.max(halfGapHeight + 4, 20);
   const gradId = `conn-grad-${roundIndex}-${matchIndex}`;
 

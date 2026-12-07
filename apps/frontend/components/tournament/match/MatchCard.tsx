@@ -40,8 +40,8 @@ export function MatchCard({ match, onClick, compact = false, isLive: isLiveProp 
       onClick={onClick}
       onKeyDown={onClick ? (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onClick(); } } : undefined}
     >
-      <div className="flex items-center justify-between mb-3">
-        <span className="text-xs font-medium text-brand-textMuted flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <span className="text-xs font-medium text-brand-textMuted flex flex-wrap items-center gap-2.5 sm:gap-3 min-w-0">
           <span>Match #{match.matchNumber}</span>
           <a
             href={`/tournament/live/${match.id}`}
@@ -60,34 +60,34 @@ export function MatchCard({ match, onClick, compact = false, isLive: isLiveProp 
         </span>
       </div>
 
-      <div className={cn("flex items-center gap-4", compact && "text-sm")}>
-        <div className="flex-1 flex items-center gap-2 min-w-0">
+      <div className={cn("flex items-center gap-2 sm:gap-4", compact && "text-sm")}>
+        <div className="flex-1 flex items-center gap-1.5 sm:gap-2 min-w-0">
           <TeamLogo src={match.teamA?.logoUrl} name={match.teamA?.name || "TBD"} size={compact ? "sm" : "md"} />
-          <span className="font-semibold truncate text-brand-text">
+          <span className="font-semibold truncate text-brand-text text-sm sm:text-base">
             {match.teamA?.name || "TBD"}
           </span>
-          {match.winnerId === match.teamAId && <span className="text-brand-success text-sm">✓</span>}
+          {match.winnerId === match.teamAId && <span className="text-brand-success text-sm shrink-0">✓</span>}
         </div>
 
-        <div className="font-bold text-xl text-brand-text">
+        <div className="font-bold text-base sm:text-xl text-brand-text shrink-0">
           {hasScores ? (
             <>
               <span className={match.winnerId === match.teamAId ? "text-brand-success" : ""}>
                 {match.scoreA ?? "-"}
               </span>
-              <span className="mx-1.5 text-brand-textMuted">-</span>
+              <span className="mx-1 sm:mx-1.5 text-brand-textMuted">-</span>
               <span className={match.winnerId === match.teamBId ? "text-brand-success" : ""}>
                 {match.scoreB ?? "-"}
               </span>
             </>
           ) : (
-            <span className="text-brand-textMuted text-sm font-medium">vs</span>
+            <span className="text-brand-textMuted text-xs sm:text-sm font-medium">vs</span>
           )}
         </div>
 
-        <div className="flex-1 flex items-center gap-2 min-w-0 justify-end">
-          {match.winnerId === match.teamBId && <span className="text-brand-success text-sm">✓</span>}
-          <span className="font-semibold truncate text-brand-text">
+        <div className="flex-1 flex items-center gap-1.5 sm:gap-2 min-w-0 justify-end">
+          {match.winnerId === match.teamBId && <span className="text-brand-success text-sm shrink-0">✓</span>}
+          <span className="font-semibold truncate text-brand-text text-sm sm:text-base">
             {match.teamB?.name || "TBD"}
           </span>
           <TeamLogo src={match.teamB?.logoUrl} name={match.teamB?.name || "TBD"} size={compact ? "sm" : "md"} />

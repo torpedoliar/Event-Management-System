@@ -503,10 +503,10 @@ export default function GuestsListPage() {
 
   return (
     <RequireAuth>
-      <div className="min-h-screen p-6 md:p-8 mx-auto max-w-7xl space-y-6">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="min-h-screen p-4 sm:p-6 md:p-8 mx-auto max-w-7xl space-y-5 sm:space-y-6">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <Input
-            className="w-full max-w-sm text-brand-text placeholder:text-brand-textMuted"
+            className="w-full sm:max-w-sm text-brand-text placeholder:text-brand-textMuted"
             value={q}
             onChange={(e) => setQ(e.target.value)}
             onKeyDown={(e) => {
@@ -526,7 +526,7 @@ export default function GuestsListPage() {
           </Button>
           <Link
             href="/admin/guests/new"
-            className="ml-auto inline-flex items-center rounded-full bg-brand-surface px-3 py-1 text-sm font-medium text-brand-text shadow-soft hover:bg-brand-primarySoft"
+            className="sm:ml-auto inline-flex items-center rounded-full bg-brand-surface px-3 py-1.5 text-sm font-medium text-brand-text shadow-soft hover:bg-brand-primarySoft"
           >
             + Tambah
           </Link>
@@ -544,11 +544,12 @@ export default function GuestsListPage() {
           </Button>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-sm">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-sm">
           <input
             type="file"
             accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
             onChange={(e) => setImportFile(e.target.files?.[0] || null)}
+            className="w-full sm:w-auto max-w-full text-xs sm:text-sm"
           />
           <Button
             size="sm"
@@ -607,7 +608,7 @@ export default function GuestsListPage() {
           <Button
             size="sm"
             variant="secondary"
-            className="ml-auto"
+            className="sm:ml-auto"
             onClick={doExport}
             disabled={exporting}
             title="Export data tamu untuk import ulang"
@@ -617,7 +618,6 @@ export default function GuestsListPage() {
           <Button
             size="sm"
             variant="secondary"
-            className="ml-2"
             onClick={doExportFull}
             disabled={exportingFull}
             title="Export laporan lengkap event (termasuk check-in, souvenir, hadiah)"
@@ -627,7 +627,6 @@ export default function GuestsListPage() {
           <Button
             size="sm"
             variant="secondary"
-            className="ml-2"
             onClick={doExportPdf}
             disabled={exportingPdf}
           >

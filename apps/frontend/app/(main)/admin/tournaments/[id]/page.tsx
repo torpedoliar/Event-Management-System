@@ -213,7 +213,7 @@ export default function TournamentDetailPage() {
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2 md:gap-3 mb-1">
-                <h1 className="text-2xl md:text-3xl font-bold text-brand-text truncate">
+                <h1 className="text-xl sm:text-2xl md:text-3xl font-bold text-brand-text truncate max-w-full">
                   {tournament.name}
                 </h1>
                 <StatusPill status={tournament.status} />
@@ -386,7 +386,7 @@ export default function TournamentDetailPage() {
         </TabPanel>
 
         <TabPanel id="teams" activeTab={activeTab}>
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <h2 className="text-xl font-bold text-brand-text">
               Registered Teams ({teams.length})
             </h2>
@@ -452,7 +452,7 @@ export default function TournamentDetailPage() {
         </TabPanel>
 
         <TabPanel id="matches" activeTab={activeTab}>
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <h2 className="text-xl font-bold text-brand-text">
               Matches
             </h2>
@@ -534,7 +534,7 @@ export default function TournamentDetailPage() {
         </TabPanel>
 
         <TabPanel id="brackets" activeTab={activeTab}>
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6">
             <h2 className="text-xl font-bold text-brand-text">
               Tournament Bracket
             </h2>
@@ -558,7 +558,7 @@ export default function TournamentDetailPage() {
               </Button>
             )}
           </div>
-          <div className="bg-brand-surface rounded-2xl border border-brand-border p-6 shadow-sm overflow-x-auto min-h-[400px]">
+          <div className="bg-brand-surface rounded-2xl border border-brand-border p-3 sm:p-6 shadow-sm min-h-[400px]">
             {bracketLoading ? (
               <div className="flex items-center justify-center py-20">
                 <div className="animate-spin rounded-full h-8 w-8 border-4 border-brand-primary border-t-transparent" />

@@ -379,10 +379,10 @@ export default function LandingPageSettingsPage() {
 
   return (
     <RequireAuth>
-      <div className="min-h-screen p-6 md:p-8">
-        <div className="mx-auto max-w-4xl space-y-6">
-          <div className="flex items-center justify-between">
-            <div>
+      <div className="min-h-screen p-4 sm:p-6 md:p-8">
+        <div className="mx-auto max-w-4xl space-y-5 sm:space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="min-w-0">
               <h1 className="admin-title">Landing Page Settings</h1>
               <p className="text-sm text-brand-textMuted mt-1">Kustomisasi halaman landing event</p>
             </div>
@@ -409,7 +409,7 @@ export default function LandingPageSettingsPage() {
           )}
 
           {/* Section Visibility Toggles */}
-          <Card variant="glass" className="p-6">
+          <Card variant="glass" className="p-4 sm:p-6">
             <button
               onClick={() => toggleSection('visibility')}
               className="w-full flex items-center justify-between text-lg font-semibold text-white mb-4"
@@ -452,7 +452,7 @@ export default function LandingPageSettingsPage() {
           </Card>
 
           {/* Hero Section */}
-          <Card variant="glass" className="p-6">
+          <Card variant="glass" className="p-4 sm:p-6">
             <button
               onClick={() => toggleSection('hero')}
               className="w-full flex items-center justify-between text-lg font-semibold text-white mb-4"
@@ -522,7 +522,7 @@ export default function LandingPageSettingsPage() {
           </Card>
 
           {/* Features Section */}
-          <Card variant="glass" className="p-6">
+          <Card variant="glass" className="p-4 sm:p-6">
             <button
               onClick={() => toggleSection('features')}
               className="w-full flex items-center justify-between text-lg font-semibold text-white mb-4"
@@ -556,7 +556,7 @@ export default function LandingPageSettingsPage() {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <Label>Feature Cards</Label>
                     <Button size="sm" variant="secondary" onClick={handleAddFeature} className="flex items-center gap-1">
                       <Plus size={16} />

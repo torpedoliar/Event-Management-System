@@ -250,7 +250,7 @@ export default function EmailSettingsPage() {
   }
 
   return (
-    <div className="min-h-screen p-6">
+    <div className="min-h-screen p-4 sm:p-6">
       <div className="max-w-4xl mx-auto space-y-6">
         {/* Header */}
         <div className="flex items-center gap-4">
@@ -399,32 +399,32 @@ export default function EmailSettingsPage() {
           <div className="space-y-4">
             <div className="flex items-start gap-3 p-4 rounded-lg bg-brand-warning/10 border border-brand-warning/20">
               <Info size={20} className="text-brand-warning flex-shrink-0 mt-0.5" />
-              <div className="text-sm text-white/70">
+              <div className="text-xs sm:text-sm text-white/70 min-w-0 flex-1">
                 <p className="font-medium text-white mb-1">Placeholder yang tersedia:</p>
-                <div className="grid grid-cols-2 gap-x-4 gap-y-1 mt-2">
-                  <code className="text-brand-warning">{"{{guest_name}}"}</code>
-                  <span>Nama tamu</span>
-                  <code className="text-brand-warning">{"{{guest_id}}"}</code>
-                  <span>ID tamu</span>
-                  <code className="text-brand-warning">{"{{event_name}}"}</code>
-                  <span>Nama event</span>
-                  <code className="text-brand-warning">{"{{event_date}}"}</code>
-                  <span>Tanggal event</span>
-                  <code className="text-brand-warning">{"{{event_time}}"}</code>
-                  <span>Jam event</span>
-                  <code className="text-brand-warning">{"{{event_location}}"}</code>
-                  <span>Lokasi</span>
-                  <code className="text-brand-warning">{"{{table_location}}"}</code>
-                  <span>Meja/Area</span>
-                  <code className="text-brand-warning">{"{{qr_code}}"}</code>
-                  <span>QR Code image</span>
-                  <code className="text-brand-warning">{"{{custom_message}}"}</code>
-                  <span>Pesan kustom</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 mt-2">
+                  <code className="text-brand-warning break-all">{"{{guest_name}}"}</code>
+                  <span className="text-white/60 sm:text-white/70 mb-1 sm:mb-0">Nama tamu</span>
+                  <code className="text-brand-warning break-all">{"{{guest_id}}"}</code>
+                  <span className="text-white/60 sm:text-white/70 mb-1 sm:mb-0">ID tamu</span>
+                  <code className="text-brand-warning break-all">{"{{event_name}}"}</code>
+                  <span className="text-white/60 sm:text-white/70 mb-1 sm:mb-0">Nama event</span>
+                  <code className="text-brand-warning break-all">{"{{event_date}}"}</code>
+                  <span className="text-white/60 sm:text-white/70 mb-1 sm:mb-0">Tanggal event</span>
+                  <code className="text-brand-warning break-all">{"{{event_time}}"}</code>
+                  <span className="text-white/60 sm:text-white/70 mb-1 sm:mb-0">Jam event</span>
+                  <code className="text-brand-warning break-all">{"{{event_location}}"}</code>
+                  <span className="text-white/60 sm:text-white/70 mb-1 sm:mb-0">Lokasi</span>
+                  <code className="text-brand-warning break-all">{"{{table_location}}"}</code>
+                  <span className="text-white/60 sm:text-white/70 mb-1 sm:mb-0">Meja/Area</span>
+                  <code className="text-brand-warning break-all">{"{{qr_code}}"}</code>
+                  <span className="text-white/60 sm:text-white/70 mb-1 sm:mb-0">QR Code image</span>
+                  <code className="text-brand-warning break-all">{"{{custom_message}}"}</code>
+                  <span className="text-white/60 sm:text-white/70">Pesan kustom</span>
                 </div>
               </div>
             </div>
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <Label>HTML Template</Label>
                 <Button 
                   variant="ghost" 
@@ -449,7 +449,7 @@ export default function EmailSettingsPage() {
         {/* Test & Save */}
         <Card variant="glass" className="surface-elevated">
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
               <Button 
                 variant="secondary" 
                 onClick={handleTestConnection}

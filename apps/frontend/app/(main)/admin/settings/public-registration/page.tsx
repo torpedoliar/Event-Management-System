@@ -207,7 +207,7 @@ export default function PublicRegistrationSettingsPage() {
 
           {/* Field Builder */}
           <Card variant="elevated" className="space-y-4">
-            <div className="flex items-center justify-between mb-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div className="flex items-center gap-3">
                 <ListPlus size={20} className="text-brand-primary" />
                 <h3 className="font-semibold text-brand-text">Field Pendaftaran</h3>

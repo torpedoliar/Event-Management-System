@@ -219,11 +219,11 @@ export default function AdminTournamentsPage() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="create-tournament-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto"
         >
-          <div className="bg-brand-surface rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-brand-border animate-scaleIn">
-            <div className="flex items-center justify-between p-6 border-b border-brand-border sticky top-0 bg-brand-surface/90 backdrop-blur z-10">
-              <h2 id="create-tournament-title" className="text-2xl font-bold text-brand-text">Create Tournament</h2>
+          <div className="bg-brand-surface rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90dvh] flex flex-col border border-brand-border animate-scaleIn overflow-hidden">
+            <div className="flex items-center justify-between p-4 sm:p-6 border-b border-brand-border bg-brand-surface/95 backdrop-blur shrink-0">
+              <h2 id="create-tournament-title" className="text-lg sm:text-2xl font-bold text-brand-text">Create Tournament</h2>
               <button
                 onClick={() => setShowCreateModal(false)}
                 aria-label="Close modal"
@@ -232,7 +232,7 @@ export default function AdminTournamentsPage() {
                 ×
               </button>
             </div>
-            <div className="p-6">
+            <div className="p-4 sm:p-6 overflow-y-auto min-h-0 flex-1">
               <TournamentForm
                 initialData={{
                   startDate: eventCfg?.date ? new Date(eventCfg.date).toISOString() : undefined,

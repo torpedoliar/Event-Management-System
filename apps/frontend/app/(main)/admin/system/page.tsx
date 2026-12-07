@@ -252,22 +252,22 @@ function SystemPage() {
   }
 
   return (
-    <main className="min-h-screen pt-20 pb-10 px-4">
-      <div className="max-w-7xl mx-auto space-y-6">
+    <main className="min-h-screen py-5 sm:py-8 px-4">
+      <div className="max-w-7xl mx-auto space-y-5 sm:space-y-6">
         {/* Header */}
-        <div className="flex items-center justify-between">
-          <div>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="min-w-0">
             <h1 className="admin-title">System Monitor</h1>
-            <p className="text-white/60">Health, logs, dan audit trail sistem</p>
+            <p className="text-white/60 text-sm">Health, logs, dan audit trail sistem</p>
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-2.5 sm:gap-3">
             <button
               onClick={handleClearLocalCache}
               disabled={isClearingCache}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-brand-danger/20 hover:bg-brand-danger/30 text-brand-danger border border-brand-danger/30 transition-colors disabled:opacity-50"
+              className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-brand-danger/20 hover:bg-brand-danger/30 text-brand-danger border border-brand-danger/30 text-sm transition-colors disabled:opacity-50"
               title="Hapus IndexedDB & LocalStorage"
             >
-              <Trash2 className="w-4 h-4" />
+              <Trash2 className="w-4 h-4 shrink-0" />
               {isClearingCache ? 'Clearing...' : 'Clear Local Cache'}
             </button>
             <button
@@ -276,16 +276,16 @@ function SystemPage() {
                 else if (tab === 'logs') loadLogContent();
                 else loadAuditLogs();
               }}
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+              className="flex items-center gap-2 px-3 sm:px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white text-sm transition-colors"
             >
-              <RefreshCw className="w-4 h-4" />
+              <RefreshCw className="w-4 h-4 shrink-0" />
               Refresh
             </button>
           </div>
         </div>
 
         {/* Tabs */}
-        <div className="flex gap-2 border-b border-white/10 pb-2">
+        <div className="flex gap-2 border-b border-white/10 pb-2 overflow-x-auto scrollbar-hide">
           <button
             onClick={() => setTab('health')}
             className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-colors ${
@@ -427,7 +427,7 @@ function SystemPage() {
               <select
                 value={selectedLogFile}
                 onChange={(e) => setSelectedLogFile(e.target.value)}
-                className="px-3 py-2 rounded-lg bg-white/10 text-white border border-white/20"
+                className="w-full sm:w-auto max-w-full px-3 py-2 rounded-lg bg-white/10 text-white border border-white/20 text-sm"
               >
                 {logFiles.map((f) => (
                   <option key={f.name} value={f.name} className="bg-gray-800">
@@ -569,7 +569,7 @@ function SystemPage() {
               
               {/* Pagination */}
               {auditTotal > 50 && (
-                <div className="flex items-center justify-between p-4 border-t border-white/10">
+                <div className="flex flex-wrap items-center justify-between gap-2 p-4 border-t border-white/10">
                   <p className="text-white/60 text-sm">
                     Showing {(auditPage - 1) * 50 + 1} - {Math.min(auditPage * 50, auditTotal)} of {auditTotal}
                   </p>

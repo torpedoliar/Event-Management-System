@@ -243,12 +243,12 @@ export default function StatisticsPage() {
                             {/* Charts Grid */}
                             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                                 {/* Overall Stats Chart */}
-                                <div className="lg:col-span-1 surface-elevated p-4">
+                                <div className="lg:col-span-1">
                                     {stats && <GuestStatsChart stats={stats} />}
                                 </div>
 
                                 {/* Company Stats Chart */}
-                                <div className="lg:col-span-2 surface-elevated p-4">
+                                <div className="lg:col-span-2">
                                     {companyStats.length > 0 ? (
                                         <CompanyStatsChart stats={companyStats} />
                                     ) : (
@@ -370,9 +370,9 @@ export default function StatisticsPage() {
                                         <div className="space-y-4">
                                             {prizeStats.prizes.map((p) => (
                                                 <div key={p.id}>
-                                                    <div className="flex items-center justify-between mb-1">
-                                                        <span className="text-white text-sm">{p.name} <span className="text-white/40 text-xs">({p.category})</span></span>
-                                                        <div className="flex items-center gap-3 text-sm">
+                                                    <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+                                                        <span className="text-white text-sm min-w-0 break-words">{p.name} <span className="text-white/40 text-xs">({p.category})</span></span>
+                                                        <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-xs sm:text-sm">
                                                             <span className="text-brand-success">{p.collected} diambil</span>
                                                             <span className="text-brand-warning">{p.uncollected} pending</span>
                                                             <span className="text-white/60">{p.won}/{p.quantity}</span>
