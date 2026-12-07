@@ -1490,9 +1490,7 @@
   .kiosk-shell {
     display: flex;
     flex-direction: column;
-    background:
-      radial-gradient(70% 40% at 50% -10%, rgba(212, 168, 83, 0.06), transparent 70%),
-      #09090b;
+    background: radial-gradient(70% 40% at 50% -10%, rgba(212, 168, 83, 0.06), transparent 70%);
   }
 }
 
