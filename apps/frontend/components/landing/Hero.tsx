@@ -30,7 +30,7 @@ export default function Hero({
   const reduce = useReducedMotion();
 
   return (
-    <section className={`land-hero ${compact ? 'pt-24 pb-10' : 'pt-28 pb-16 min-h-[100dvh]'}`}>
+    <section className={`land-hero ${compact ? 'pt-10 sm:pt-16 pb-10' : 'pt-12 sm:pt-20 pb-14 sm:pb-16 min-h-[calc(100dvh-4rem)]'}`}>
       <div className="land-hero-inner">
         <div className="land-hero-grid">
           <motion.div

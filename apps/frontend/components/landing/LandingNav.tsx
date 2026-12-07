@@ -26,11 +26,11 @@ function BrandMark({ logoUrl, eventName }: { logoUrl?: string; eventName?: strin
   }
 
   return (
-    <div className="flex items-center gap-2">
-      <div className="w-8 h-8 rounded-lg bg-brand-surface border border-brand-border flex items-center justify-center">
+    <div className="flex items-center gap-2 min-w-0">
+      <div className="w-8 h-8 rounded-lg bg-brand-surface border border-brand-border flex items-center justify-center shrink-0">
         <Users className="w-4 h-4 text-brand-primary" />
       </div>
-      <span className="text-body font-heading text-brand-text hidden sm:inline">
+      <span className="text-sm sm:text-body font-heading text-brand-text truncate max-w-[160px] sm:max-w-[240px]">
         {eventName || 'Event Management'}
       </span>
     </div>

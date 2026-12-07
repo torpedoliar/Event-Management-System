@@ -113,7 +113,7 @@ export default function AboutPage() {
                   <Zap size={14} />
                   Powered by Modern Technology
                 </div>
-                <h1 className="text-display text-brand-text mb-6 text-balance">
+                <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-brand-text mb-6 text-balance leading-[1.08]">
                   Guest Registration &<br />
                   <span className="gradient-text">Check-in System</span>
                 </h1>
@@ -176,7 +176,7 @@ export default function AboutPage() {
           {/* Architecture */}
           <section className="section-sm">
             <div className="container-padded">
-              <Card variant="elevated" className="p-8 md:p-10">
+              <Card variant="elevated" className="p-5 sm:p-8 md:p-10">
                 <div className="flex items-center gap-3 mb-8">
                   <div className="w-11 h-11 rounded-xl bg-brand-primary/10 border border-brand-primary/20 flex items-center justify-center">
                     <Layers className="text-brand-primary" size={22} />
@@ -201,7 +201,7 @@ export default function AboutPage() {
           {/* Security */}
           <section className="section-sm">
             <div className="container-padded">
-              <Card variant="elevated" className="p-8 md:p-10">
+              <Card variant="elevated" className="p-5 sm:p-8 md:p-10">
                 <div className="flex items-center gap-3 mb-8">
                   <div className="w-11 h-11 rounded-xl bg-brand-success/10 border border-brand-success/20 flex items-center justify-center">
                     <Shield className="text-brand-success" size={22} />

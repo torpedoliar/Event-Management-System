@@ -69,16 +69,20 @@ export default function ImageCarousel({
       </AnimatePresence>
 
       {images.length > 1 && (
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1">
           {images.map((_, i) => (
             <button
               key={i}
               onClick={() => setIndex(i)}
-              className={`w-2 h-2 rounded-full transition-all ${
-                i === index ? 'bg-white w-6' : 'bg-white/50'
-              }`}
+              className="p-1.5 flex items-center justify-center"
               aria-label={`Gambar ${i + 1} dari ${images.length}`}
-            />
+            >
+              <span
+                className={`h-2 rounded-full transition-all block ${
+                  i === index ? 'bg-white w-6' : 'bg-white/50 w-2'
+                }`}
+              />
+            </button>
           ))}
         </div>
       )}
