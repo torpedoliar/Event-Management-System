@@ -1,9 +1,10 @@
 'use client';
 
-import type { RefObject } from 'react';
-import { Camera, CheckCircle, Loader2, Users, X, XCircle } from 'lucide-react';
+import type { CSSProperties, RefObject } from 'react';
+import { Camera, CheckCircle, Loader2, MapPin, Users, X, XCircle } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { toApiUrl } from '@/lib/api';
+import { getTableAccent } from '@/lib/checkin/table-badge';
 import type { Guest } from '@/lib/checkin/types';
 
 /**
@@ -43,6 +44,12 @@ export default function CheckinResultPopup({
 
   const checkinCount = guest.checkinCount ?? 0;
   const hasHistory = Boolean(guest.checkins && guest.checkins.length > 0);
+  const tableAccent = getTableAccent(guest.tableLocation, guest.category);
+  const tableStyle = {
+    '--table-accent': tableAccent.color,
+    '--table-bg': tableAccent.bg,
+    '--table-border': tableAccent.border,
+  } as CSSProperties;
 
   return (
     <div className="kiosk-overlay" onClick={onClose}>
@@ -101,8 +108,18 @@ export default function CheckinResultPopup({
             )}
           </div>
 
-          <div className="kiosk-stamp-table">
-            <span>Meja</span>
+          <div
+            className="kiosk-stamp-table is-accented"
+            data-table-tone={tableAccent.key}
+            style={tableStyle}
+          >
+            <span className="kiosk-stamp-table-label">
+              <MapPin size={15} aria-hidden="true" />
+              <span>Meja</span>
+              {tableAccent.badge && (
+                <em className="kiosk-stamp-table-badge">{tableAccent.badge}</em>
+              )}
+            </span>
             <strong>{guest.tableLocation || '—'}</strong>
           </div>
         </div>

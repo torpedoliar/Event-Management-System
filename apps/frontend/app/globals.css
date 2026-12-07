@@ -1281,24 +1281,44 @@
   .kiosk-stamp-table {
     text-align: right;
     flex: none;
-    padding-left: 1.1rem;
-    border-left: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0.7rem 1.05rem;
+    border-radius: 0.9rem;
+    background: var(--table-bg, rgba(255, 255, 255, 0.04));
+    border: 1.5px solid var(--table-border, rgba(255, 255, 255, 0.1));
+    min-width: 8.5rem;
   }
-  .kiosk-stamp-table span {
-    display: block;
-    font-size: 0.7rem;
-    letter-spacing: 0.08em;
+  .kiosk-stamp-table > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
-    color: #71717a;
+    color: var(--table-accent, #a1a1aa);
+    margin-bottom: 0.25rem;
+  }
+  .kiosk-stamp-table-badge {
+    font-style: normal;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--table-accent, #d4a853) 22%, transparent);
+    border: 1px solid color-mix(in oklab, var(--table-accent, #d4a853) 50%, transparent);
+    color: var(--table-accent, #fde047);
   }
   .kiosk-stamp-table strong {
     display: block;
-    font-size: clamp(3rem, 7vw, 4.75rem);
-    line-height: 0.85;
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    color: #fafaf9;
+    font-size: clamp(3.2rem, 7.5vw, 5rem);
+    line-height: 0.9;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: #ffffff;
     font-variant-numeric: tabular-nums;
+    text-shadow: 0 0 24px color-mix(in oklab, var(--table-accent, #22d3ee) 40%, transparent);
   }
   .kiosk-stamp-actions { display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap; }
   .kiosk-stamp-timer {
@@ -1383,15 +1403,19 @@
     justify-content: space-between;
     gap: 0.75rem;
     text-align: left;
-    padding: 0.75rem 0.95rem;
-    border-left: 0;
-    border-radius: 0.75rem;
-    background: color-mix(in oklab, var(--tone) 9%, rgba(255, 255, 255, 0.04));
-    border: 1px solid color-mix(in oklab, var(--tone) 24%, rgba(255, 255, 255, 0.08));
+    padding: 0.85rem 1.05rem;
+    border-radius: 0.85rem;
+    background: var(--table-bg, color-mix(in oklab, var(--tone) 9%, rgba(255, 255, 255, 0.04)));
+    border: 1.5px solid var(--table-border, color-mix(in oklab, var(--tone) 24%, rgba(255, 255, 255, 0.08)));
   }
-  .kiosk-stamp-table span { font-size: 0.68rem; flex: none; }
+  .kiosk-stamp-table > span {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+    flex: none;
+    justify-content: flex-start;
+  }
   .kiosk-stamp-table strong {
-    font-size: clamp(2rem, 8.5vw, 2.65rem);
+    font-size: clamp(2.4rem, 9.5vw, 3.1rem);
     line-height: 1;
     text-align: right;
     overflow-wrap: anywhere;

@@ -145,4 +145,32 @@ describe('CheckinResultPopup', () => {
     );
     expect(screen.getByText('Menyiapkan kamera')).toBeInTheDocument();
   });
+
+  it('memberi aksen warna dan badge meja otomatis sesuai nama meja atau kategori', () => {
+    const { container, rerender } = render(
+      <CheckinResultPopup {...baseProps()} guest={guest({ tableLocation: 'Panitia' })} />,
+    );
+    expect(container.querySelector('[data-table-tone="panitia"]')).toBeInTheDocument();
+    expect(screen.getByText('PANITIA')).toBeInTheDocument();
+
+    rerender(
+      <CheckinResultPopup
+        {...baseProps()}
+        guest={guest({ tableLocation: 'Meja 1', category: 'VVIP' })}
+      />,
+    );
+    expect(container.querySelector('[data-table-tone="vvip"]')).toBeInTheDocument();
+    expect(screen.getByText('VVIP')).toBeInTheDocument();
+
+    rerender(
+      <CheckinResultPopup {...baseProps()} guest={guest({ tableLocation: 'VIP1', category: 'REGULAR' })} />,
+    );
+    expect(container.querySelector('[data-table-tone="vip"]')).toBeInTheDocument();
+    expect(screen.getByText('VIP')).toBeInTheDocument();
+
+    rerender(
+      <CheckinResultPopup {...baseProps()} guest={guest({ tableLocation: '23', category: 'REGULAR' })} />,
+    );
+    expect(container.querySelector('[data-table-tone="regular"]')).toBeInTheDocument();
+  });
 });

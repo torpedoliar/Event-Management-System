@@ -38,6 +38,7 @@ export type Guest = {
   name: string;
   photoUrl?: string | null;
   tableLocation: string;
+  category?: string | null;
   company?: string | null;
   department?: string | null;
   division?: string | null;
