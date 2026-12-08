@@ -479,7 +479,7 @@ export class GuestsService {
     const fastConflict = this.buildCheckinConflict(snapshot, adminId, adminName);
     if (fastConflict) throw fastConflict;
 
-    return this.prisma.$transaction(
+    const result = await this.prisma.$transaction(
       async (tx) => {
         // Advisory lock berbasis hash id tamu; otomatis dilepas saat COMMIT/ROLLBACK.
         await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext(${id})::bigint)`;
@@ -525,6 +525,9 @@ export class GuestsService {
       },
       { timeout: 15000, maxWait: 10000 },
     );
+
+    await this.invalidateGuestCache(result.eventId);
+    return result;
   }
 
   async uncheckIn(id: string, adminId?: string, adminName?: string, reason?: string) {
@@ -578,6 +581,7 @@ export class GuestsService {
       },
     });
 
+    await this.invalidateGuestCache(guest.eventId);
     return this.prisma.guest.findUnique({ where: { id } });
   }
 
@@ -1081,19 +1085,13 @@ export class GuestsService {
   async publicHistory(limit = 20) {
     const eventId = await this.getActiveEventId();
     if (!eventId) return [];
-    
-    const cacheKey = `public_history:${eventId}:${limit}`;
-    const cached = await this.cacheManager.get<any>(cacheKey);
-    if (cached) return cached;
 
-    const data = await this.prisma.guest.findMany({
+    // Tidak di-cache agar tamu yang baru check-in langsung muncul di Riwayat Check-in.
+    return this.prisma.guest.findMany({
       where: { eventId, checkedIn: true },
       orderBy: [{ checkedInAt: 'desc' }],
       take: limit,
     });
-    
-    await this.cacheManager.set(cacheKey, data, 5000);
-    return data;
   }
 
   async checkinAnalytics(eventId?: string) {
@@ -1273,6 +1271,7 @@ export class GuestsService {
       }
     });
 
+    await this.invalidateGuestCache(eventId);
     // Return fresh data from database to ensure all fields are properly populated
     return this.prisma.guest.findUnique({ where: { id: created.id } });
   }

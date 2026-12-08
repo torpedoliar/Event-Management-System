@@ -10,7 +10,7 @@ describe('GuestsService.list — sorting', () => {
     } as any;
     const eventsMock = {
       getActiveId: jest.fn().mockResolvedValue('evt-1'),
-      getActive: jest.fn(),
+      getActive: jest.fn().mockResolvedValue({ id: 'evt-1' }),
     } as any;
     const auditMock = { log: jest.fn() } as any;
     const cacheMock = { get: jest.fn(), set: jest.fn(), del: jest.fn() } as any;
@@ -85,5 +85,17 @@ describe('GuestsService.list — sorting', () => {
     ]);
     expect(res.byTable[0]).toEqual({ table: 'Meja 1', count: 2 });
     expect(res.byOperator[0]).toEqual({ name: 'Admin A', count: 2 });
+  });
+
+  it('reads publicHistory directly from DB without stale cache', async () => {
+    const { service, findMany } = createService();
+    findMany.mockResolvedValue([{ id: 'g1', name: 'Maria', checkedIn: true }]);
+
+    const first = await service.publicHistory(10);
+    const second = await service.publicHistory(10);
+
+    expect(first).toHaveLength(1);
+    expect(second).toHaveLength(1);
+    expect(findMany).toHaveBeenCalledTimes(2);
   });
 });

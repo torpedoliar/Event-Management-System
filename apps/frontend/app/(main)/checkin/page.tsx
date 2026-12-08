@@ -59,6 +59,7 @@ export default function CheckinPage() {
         appendLog(activeQuery, 'DUPLICATE', 'Sudah Check-In sebelumnya.');
         setCheckedGuest(existing);
         setSelected(existing);
+        syncGuestInResults(existing);
         setIsDuplicateCheckIn(true);
         refreshHistory();
         startPopupTimeout();
@@ -69,6 +70,7 @@ export default function CheckinPage() {
       appendLog(activeQuery, 'SUCCESS', 'Check-In Server Berhasil');
       setCheckedGuest(updated);
       setSelected(updated);
+      syncGuestInResults(updated);
       setIsDuplicateCheckIn(false);
       refreshHistory();
       startPopupTimeout();
@@ -862,7 +864,7 @@ export default function CheckinPage() {
 
   const refreshHistory = async () => {
     try {
-      const r = await fetch(`${apiBase()}/public/guests/history?limit=10`);
+      const r = await fetch(`${apiBase()}/public/guests/history?limit=10`, { cache: 'no-store' });
       if (r.ok) setHistory(await r.json());
     } catch { }
   };
