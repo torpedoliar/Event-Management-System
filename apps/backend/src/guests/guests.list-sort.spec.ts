@@ -98,4 +98,28 @@ describe('GuestsService.list — sorting', () => {
     expect(second).toHaveLength(1);
     expect(findMany).toHaveBeenCalledTimes(2);
   });
+
+  it('filters guests by checkedIn, category, registrationSource, and souvenirTaken', async () => {
+    const { service, findMany } = createService();
+
+    await service.list({
+      checkedIn: 'false',
+      category: 'vip',
+      registrationSource: 'import',
+      souvenirTaken: 'false',
+      page: 1,
+      pageSize: 10,
+    });
+
+    expect(findMany).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({
+          checkedIn: false,
+          category: 'VIP',
+          registrationSource: 'IMPORT',
+          souvenirTaken: false,
+        }),
+      }),
+    );
+  });
 });

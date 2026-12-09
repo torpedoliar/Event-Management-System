@@ -71,6 +71,22 @@ export class GuestsService {
       if (query.checkedIn === 'true') where.checkedIn = true;
       if (query.checkedIn === 'false') where.checkedIn = false;
     }
+    if (query.category) {
+      const upperCat = query.category.trim().toUpperCase();
+      if (Object.values(GuestCategory).includes(upperCat as GuestCategory)) {
+        where.category = upperCat as GuestCategory;
+      }
+    }
+    if (query.registrationSource) {
+      const upperSrc = query.registrationSource.trim().toUpperCase();
+      if (['MANUAL', 'IMPORT', 'WALKIN', 'PUBLIC'].includes(upperSrc)) {
+        where.registrationSource = upperSrc as any;
+      }
+    }
+    if (typeof query.souvenirTaken !== 'undefined') {
+      if (query.souvenirTaken === 'true') where.souvenirTaken = true;
+      if (query.souvenirTaken === 'false') where.souvenirTaken = false;
+    }
     return where;
   }
 

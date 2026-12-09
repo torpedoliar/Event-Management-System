@@ -154,7 +154,7 @@ export class GuestsController {
         return;
       }
 
-      const buffer = buildSimpleGuestsXlsx(allGuests);
+      const buffer = await buildSimpleGuestsXlsx(allGuests);
 
       const filename = `data_tamu_${eventName}_${new Date().toISOString().slice(0, 10)}.xlsx`;
       res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
@@ -234,7 +234,7 @@ export class GuestsController {
         return;
       }
 
-      const buffer = buildFullEventReportXlsx(allGuests, eventInfo);
+      const buffer = await buildFullEventReportXlsx(allGuests, eventInfo);
 
       const filename = `laporan_event_${eventName.replace(/[^a-zA-Z0-9]/g, '_') || 'export'}_${new Date().toISOString().slice(0, 10)}.xlsx`;
       res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');

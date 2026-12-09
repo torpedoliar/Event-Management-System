@@ -27,6 +27,18 @@ export class QueryGuestsDto {
   checkedIn?: string;
 
   @IsOptional()
+  @IsString()
+  category?: string;
+
+  @IsOptional()
+  @IsString()
+  registrationSource?: string;
+
+  @IsOptional()
+  @IsBooleanString()
+  souvenirTaken?: string;
+
+  @IsOptional()
   @Type(() => Number)
   @IsInt()
   @Min(1)

@@ -90,6 +90,10 @@ interface ImportResult {
 
 export default function GuestsListPage() {
   const [q, setQ] = useState('');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'true' | 'false'>('all');
+  const [categoryFilter, setCategoryFilter] = useState<string>('');
+  const [sourceFilter, setSourceFilter] = useState<string>('');
+  const [souvenirFilter, setSouvenirFilter] = useState<'all' | 'true' | 'false'>('all');
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
   const [resp, setResp] = useState<GuestsResponse | null>(null);
@@ -124,8 +128,16 @@ export default function GuestsListPage() {
   // Use refs to avoid stale closures in SSE callbacks
   const pageRef = useRef(page);
   const qRef = useRef(q);
+  const statusRef = useRef(statusFilter);
+  const categoryRef = useRef(categoryFilter);
+  const sourceRef = useRef(sourceFilter);
+  const souvenirRef = useRef(souvenirFilter);
   pageRef.current = page;
   qRef.current = q;
+  statusRef.current = statusFilter;
+  categoryRef.current = categoryFilter;
+  sourceRef.current = sourceFilter;
+  souvenirRef.current = souvenirFilter;
 
   useEffect(() => {
     fetch(`${apiBase()}/config/event`).then(r => r.json()).then(setEventCfg).catch(() => { });
@@ -140,6 +152,10 @@ export default function GuestsListPage() {
         setResp({ data, total: data.length });
       } else {
         const params = new URLSearchParams({ q: qRef.current, page: String(pageRef.current), pageSize: String(pageSize) });
+        if (statusRef.current !== 'all') params.set('checkedIn', statusRef.current);
+        if (categoryRef.current) params.set('category', categoryRef.current);
+        if (sourceRef.current) params.set('registrationSource', sourceRef.current);
+        if (souvenirRef.current !== 'all') params.set('souvenirTaken', souvenirRef.current);
         const data = await apiFetch<GuestsResponse>(`/guests?${params.toString()}`);
         setResp(data);
       }
@@ -264,7 +280,9 @@ export default function GuestsListPage() {
     }
   };
 
-  useEffect(() => { load(showDuplicatesOnly); }, [page, showDuplicatesOnly]);
+  useEffect(() => {
+    load(showDuplicatesOnly);
+  }, [page, showDuplicatesOnly, statusFilter, categoryFilter, sourceFilter, souvenirFilter]);
 
   // Realtime: auto-refresh on checkin/uncheckin events or event changes
   useEffect(() => {
@@ -543,6 +561,94 @@ export default function GuestsListPage() {
             {showDuplicatesOnly ? "Kembali ke Semua Data" : "Cek Data Ganda"}
           </Button>
         </div>
+
+        {/* Filter Bar */}
+        {!showDuplicatesOnly && (
+          <div className="flex flex-wrap items-center gap-2.5 text-sm">
+            <select
+              aria-label="Filter status check-in"
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value as 'all' | 'true' | 'false');
+                setPage(1);
+              }}
+              className="control h-9 rounded-lg px-3 text-xs sm:text-sm bg-brand-surface border border-brand-border text-brand-text"
+            >
+              <option value="all">Semua Status Check-in</option>
+              <option value="true">Sudah Check-in</option>
+              <option value="false">Belum Check-in</option>
+            </select>
+
+            <select
+              aria-label="Filter kategori tamu"
+              value={categoryFilter}
+              onChange={(e) => {
+                setCategoryFilter(e.target.value);
+                setPage(1);
+              }}
+              className="control h-9 rounded-lg px-3 text-xs sm:text-sm bg-brand-surface border border-brand-border text-brand-text"
+            >
+              <option value="">Semua Kategori</option>
+              {(Object.keys(CATEGORY_CONFIG) as GuestCategory[]).map((cat) => (
+                <option key={cat} value={cat}>
+                  {CATEGORY_CONFIG[cat].label}
+                </option>
+              ))}
+            </select>
+
+            <select
+              aria-label="Filter sumber registrasi"
+              value={sourceFilter}
+              onChange={(e) => {
+                setSourceFilter(e.target.value);
+                setPage(1);
+              }}
+              className="control h-9 rounded-lg px-3 text-xs sm:text-sm bg-brand-surface border border-brand-border text-brand-text"
+            >
+              <option value="">Semua Sumber</option>
+              {(Object.keys(SOURCE_CONFIG) as RegistrationSource[]).map((src) => (
+                <option key={src} value={src}>
+                  {SOURCE_CONFIG[src].label}
+                </option>
+              ))}
+            </select>
+
+            {eventCfg?.enableSouvenir && (
+              <select
+                aria-label="Filter status souvenir"
+                value={souvenirFilter}
+                onChange={(e) => {
+                  setSouvenirFilter(e.target.value as 'all' | 'true' | 'false');
+                  setPage(1);
+                }}
+                className="control h-9 rounded-lg px-3 text-xs sm:text-sm bg-brand-surface border border-brand-border text-brand-text"
+              >
+                <option value="all">Semua Souvenir</option>
+                <option value="true">Sudah Ambil Souvenir</option>
+                <option value="false">Belum Ambil Souvenir</option>
+              </select>
+            )}
+
+            {(statusFilter !== 'all' || categoryFilter || sourceFilter || souvenirFilter !== 'all' || q.trim()) && (
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  setQ('');
+                  setStatusFilter('all');
+                  setCategoryFilter('');
+                  setSourceFilter('');
+                  setSouvenirFilter('all');
+                  setPage(1);
+                }}
+                className="text-brand-textMuted hover:text-brand-primary"
+              >
+                <X size={14} />
+                Reset Filter
+              </Button>
+            )}
+          </div>
+        )}
 
         <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-sm">
           <input

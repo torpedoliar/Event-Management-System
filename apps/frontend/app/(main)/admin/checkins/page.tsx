@@ -112,6 +112,8 @@ export default function AdminCheckinHistoryPage() {
     if (typeof window === 'undefined') return '';
     return new URLSearchParams(window.location.search).get('table') || '';
   });
+  const [statusFilter, setStatusFilter] = useState<'true' | 'false' | 'all'>('true');
+  const [categoryFilter, setCategoryFilter] = useState<string>('');
   const [sortOption, setSortOption] = useState<'checkedInAt:desc' | 'checkedInAt:asc' | 'queueNumber:asc'>('checkedInAt:desc');
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
@@ -131,12 +133,13 @@ export default function AdminCheckinHistoryPage() {
     try {
       const [sortBy, sortOrder] = sortOption.split(':');
       const params = new URLSearchParams({
-        checkedIn: 'true',
         page: String(page),
         pageSize: String(pageSize),
         sortBy,
         sortOrder,
       });
+      if (statusFilter !== 'all') params.set('checkedIn', statusFilter);
+      if (categoryFilter) params.set('category', categoryFilter);
       if (q.trim()) params.set('q', q.trim());
       if (tableFilter.trim()) params.set('table', tableFilter.trim());
 
@@ -155,7 +158,7 @@ export default function AdminCheckinHistoryPage() {
     } finally {
       if (!silent) setLoading(false);
     }
-  }, [page, pageSize, q, tableFilter, sortOption]);
+  }, [page, pageSize, q, tableFilter, statusFilter, categoryFilter, sortOption]);
 
   useEffect(() => {
     load();
@@ -188,7 +191,15 @@ export default function AdminCheckinHistoryPage() {
 
   const totalPages = Math.max(1, Math.ceil(total / pageSize));
   const attendancePct = stats && stats.total > 0 ? Math.round((stats.checkedIn / stats.total) * 100) : 0;
-  const hasActiveFilter = Boolean(q.trim() || tableFilter.trim());
+  const hasActiveFilter = Boolean(
+    q.trim() || tableFilter.trim() || categoryFilter || statusFilter !== 'true',
+  );
+  const statusLabel =
+    statusFilter === 'true'
+      ? 'Sudah Check-in'
+      : statusFilter === 'false'
+        ? 'Belum Check-in'
+        : 'Semua Tamu';
 
   return (
     <RequireAuth>
@@ -305,11 +316,14 @@ export default function AdminCheckinHistoryPage() {
             <div className="mt-2 text-2xl sm:text-3xl font-bold text-brand-text font-mono">{total}</div>
             <div className="mt-1 flex items-center justify-between gap-2 text-xs text-brand-textDim">
               <span className="truncate">
-                {tableFilter.trim()
-                  ? `Meja: ${tableFilter.trim()}`
-                  : q.trim()
-                    ? `Cari: "${q.trim()}"`
-                    : 'Semua tamu hadir'}
+                {[
+                  statusLabel,
+                  categoryFilter ? CATEGORY_CONFIG[categoryFilter as GuestCategory]?.label || categoryFilter : '',
+                  tableFilter.trim() ? `Meja: ${tableFilter.trim()}` : '',
+                  q.trim() ? `"${q.trim()}"` : '',
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
               </span>
               {hasActiveFilter && (
                 <button
@@ -317,6 +331,8 @@ export default function AdminCheckinHistoryPage() {
                   onClick={() => {
                     setQ('');
                     setTableFilter('');
+                    setStatusFilter('true');
+                    setCategoryFilter('');
                     setPage(1);
                   }}
                   className="inline-flex items-center gap-0.5 text-brand-primary hover:underline shrink-0"
@@ -344,7 +360,7 @@ export default function AdminCheckinHistoryPage() {
 
         {/* Search & Filters */}
         <Card className="p-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1fr_220px_220px_140px_auto] gap-3 items-center">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1fr_170px_170px_170px_190px_120px_auto] gap-3 items-center">
             <div className="relative">
               <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-brand-textMuted pointer-events-none" />
               <Input
@@ -360,6 +376,37 @@ export default function AdminCheckinHistoryPage() {
                 className="pl-9"
               />
             </div>
+
+            <select
+              value={statusFilter}
+              onChange={(e) => {
+                setStatusFilter(e.target.value as 'true' | 'false' | 'all');
+                setPage(1);
+              }}
+              aria-label="Filter status check-in"
+              className="control h-10 rounded-lg px-3 text-sm bg-brand-surface border border-brand-border text-brand-text"
+            >
+              <option value="true">Sudah Check-in</option>
+              <option value="false">Belum Check-in</option>
+              <option value="all">Semua Tamu</option>
+            </select>
+
+            <select
+              value={categoryFilter}
+              onChange={(e) => {
+                setCategoryFilter(e.target.value);
+                setPage(1);
+              }}
+              aria-label="Filter kategori tamu"
+              className="control h-10 rounded-lg px-3 text-sm bg-brand-surface border border-brand-border text-brand-text"
+            >
+              <option value="">Semua Kategori</option>
+              {(Object.keys(CATEGORY_CONFIG) as GuestCategory[]).map((cat) => (
+                <option key={cat} value={cat}>
+                  {CATEGORY_CONFIG[cat].label}
+                </option>
+              ))}
+            </select>
 
             <Input
               value={tableFilter}
@@ -407,7 +454,7 @@ export default function AdminCheckinHistoryPage() {
                 load();
               }}
               disabled={loading}
-              className="w-full lg:w-auto"
+              className="w-full xl:w-auto"
             >
               Terapkan
             </Button>

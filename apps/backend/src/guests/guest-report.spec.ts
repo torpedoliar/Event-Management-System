@@ -1,5 +1,5 @@
 import PDFDocument from 'pdfkit';
-import * as XLSX from 'xlsx';
+import ExcelJS from 'exceljs';
 import { buildFullEventReportXlsx, buildSimpleGuestsXlsx } from './guest-report-xlsx';
 import { renderEventReportPdf } from './guest-report-pdf';
 
@@ -56,32 +56,43 @@ const sampleGuests = [
   },
 ];
 
-describe('Guest Executive Reports (Excel & PDF)', () => {
-  it('builds simple Excel export with auto-fitted columns and autofilter', () => {
-    const buf = buildSimpleGuestsXlsx(sampleGuests);
-    const wb = XLSX.read(buf, { type: 'buffer' });
-    expect(wb.SheetNames).toEqual(['Guests']);
-    expect(wb.Sheets['Guests']['!autofilter']).toBeDefined();
+describe('Guest Executive Reports (ExcelJS & PDFKit)', () => {
+  it('builds styled simple Excel export with autofilter and category pill styling', async () => {
+    const buf = await buildSimpleGuestsXlsx(sampleGuests);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(buf as any);
+    const ws = wb.getWorksheet('Guests');
+    expect(ws).toBeDefined();
+    expect(ws?.autoFilter).toBeDefined();
+    // Header row has navy fill
+    const headerFill = ws?.getRow(1).getCell(1).fill as ExcelJS.FillPattern;
+    expect(headerFill?.fgColor?.argb).toBe('FF1E293B');
   });
 
-  it('builds multi-sheet Executive Event Excel report', () => {
-    const buf = buildFullEventReportXlsx(sampleGuests, {
+  it('builds styled multi-sheet Executive Event Excel report', async () => {
+    const buf = await buildFullEventReportXlsx(sampleGuests, {
       name: 'Gala Apresiasi 2026',
       date: 'Senin, 7 Desember 2026',
       time: '09:00',
       location: 'Ballroom Utama',
     });
-    const wb = XLSX.read(buf, { type: 'buffer' });
-    expect(wb.SheetNames).toEqual([
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(buf as any);
+    expect(wb.worksheets.map((w) => w.name)).toEqual([
       'Ringkasan Event',
       'Riwayat Check-in',
       'Semua Tamu',
       'Pemenang Lucky Draw',
       'Pengambilan Souvenir',
     ]);
+    const summary = wb.getWorksheet('Ringkasan Event');
+    expect(summary?.getCell(1, 1).value).toContain('Gala Apresiasi 2026');
+    const allSheet = wb.getWorksheet('Semua Tamu');
+    const checkinCellFill = allSheet?.getRow(4).getCell(12).fill as ExcelJS.FillPattern;
+    expect(checkinCellFill?.fgColor?.argb).toBe('FFDCFCE7');
   });
 
-  it('renders a valid multi-page Executive PDF report with charts and tables', async () => {
+  it('renders a valid multi-page Executive PDF report with donut chart and tables', async () => {
     const doc = new PDFDocument({ size: 'A4', layout: 'landscape', margin: 30, bufferPages: true });
     const chunks: Buffer[] = [];
     doc.on('data', (c: Buffer) => chunks.push(c));
@@ -101,6 +112,6 @@ describe('Guest Executive Reports (Excel & PDF)', () => {
 
     const pdfBuf = await done;
     expect(pdfBuf.subarray(0, 5).toString('ascii')).toBe('%PDF-');
-    expect(pdfBuf.length).toBeGreaterThan(2000);
+    expect(pdfBuf.length).toBeGreaterThan(2500);
   });
 });
