@@ -522,222 +522,229 @@ export default function GuestsListPage() {
   return (
     <RequireAuth>
       <div className="min-h-screen w-full p-4 sm:p-6 lg:px-8 mx-auto max-w-[1800px] space-y-5 sm:space-y-6">
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-          <Input
-            className="w-full sm:max-w-sm text-brand-text placeholder:text-brand-textMuted"
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                setPage(1);
-                load();
-              }
-            }}
-            placeholder="Search..."
-          />
-          <Button
-            size="sm"
-            disabled={loading}
-            onClick={() => { setPage(1); load(); }}
-          >
-            {loading ? 'Mencari...' : 'Cari'}
-          </Button>
-          <Link
-            href="/admin/guests/new"
-            className="sm:ml-auto inline-flex items-center rounded-full bg-brand-surface px-3 py-1.5 text-sm font-medium text-brand-text shadow-soft hover:bg-brand-primarySoft"
-          >
-            + Tambah
-          </Link>
-          <Button
-            size="sm"
-            variant={showDuplicatesOnly ? "primary" : "secondary"}
-            className={showDuplicatesOnly ? "bg-brand-danger hover:bg-brand-danger/80 text-white border-brand-danger" : ""}
-            onClick={() => {
-              const newMode = !showDuplicatesOnly;
-              setShowDuplicatesOnly(newMode);
-              setPage(1);
-            }}
-          >
-            {showDuplicatesOnly ? "Kembali ke Semua Data" : "Cek Data Ganda"}
-          </Button>
-        </div>
-
-        {/* Filter Bar */}
-        {!showDuplicatesOnly && (
-          <div className="flex flex-wrap items-center gap-2.5 text-sm">
-            <select
-              aria-label="Filter status check-in"
-              value={statusFilter}
-              onChange={(e) => {
-                setStatusFilter(e.target.value as 'all' | 'true' | 'false');
-                setPage(1);
-              }}
-              className="control h-9 rounded-lg px-3 text-xs sm:text-sm bg-brand-surface border border-brand-border text-brand-text"
-            >
-              <option value="all">Semua Status Check-in</option>
-              <option value="true">Sudah Check-in</option>
-              <option value="false">Belum Check-in</option>
-            </select>
-
-            <select
-              aria-label="Filter kategori tamu"
-              value={categoryFilter}
-              onChange={(e) => {
-                setCategoryFilter(e.target.value);
-                setPage(1);
-              }}
-              className="control h-9 rounded-lg px-3 text-xs sm:text-sm bg-brand-surface border border-brand-border text-brand-text"
-            >
-              <option value="">Semua Kategori</option>
-              {(Object.keys(CATEGORY_CONFIG) as GuestCategory[]).map((cat) => (
-                <option key={cat} value={cat}>
-                  {CATEGORY_CONFIG[cat].label}
-                </option>
-              ))}
-            </select>
-
-            <select
-              aria-label="Filter sumber registrasi"
-              value={sourceFilter}
-              onChange={(e) => {
-                setSourceFilter(e.target.value);
-                setPage(1);
-              }}
-              className="control h-9 rounded-lg px-3 text-xs sm:text-sm bg-brand-surface border border-brand-border text-brand-text"
-            >
-              <option value="">Semua Sumber</option>
-              {(Object.keys(SOURCE_CONFIG) as RegistrationSource[]).map((src) => (
-                <option key={src} value={src}>
-                  {SOURCE_CONFIG[src].label}
-                </option>
-              ))}
-            </select>
-
-            {eventCfg?.enableSouvenir && (
-              <select
-                aria-label="Filter status souvenir"
-                value={souvenirFilter}
-                onChange={(e) => {
-                  setSouvenirFilter(e.target.value as 'all' | 'true' | 'false');
-                  setPage(1);
+        <div className="surface p-3.5 sm:p-4 space-y-3">
+          {/* Row 1: Search, Filters & Primary Actions */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <Input
+                className="w-full sm:w-60 lg:w-64 h-9 text-brand-text placeholder:text-brand-textMuted"
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    setPage(1);
+                    load();
+                  }
                 }}
-                className="control h-9 rounded-lg px-3 text-xs sm:text-sm bg-brand-surface border border-brand-border text-brand-text"
-              >
-                <option value="all">Semua Souvenir</option>
-                <option value="true">Sudah Ambil Souvenir</option>
-                <option value="false">Belum Ambil Souvenir</option>
-              </select>
-            )}
-
-            {(statusFilter !== 'all' || categoryFilter || sourceFilter || souvenirFilter !== 'all' || q.trim()) && (
+                placeholder="Cari nama, ID, meja..."
+              />
               <Button
                 size="sm"
-                variant="ghost"
+                disabled={loading}
+                onClick={() => { setPage(1); load(); }}
+              >
+                {loading ? 'Mencari...' : 'Cari'}
+              </Button>
+            </div>
+
+            {!showDuplicatesOnly && (
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Filter status check-in"
+                  value={statusFilter}
+                  onChange={(e) => {
+                    setStatusFilter(e.target.value as 'all' | 'true' | 'false');
+                    setPage(1);
+                  }}
+                  className="h-9 w-full sm:w-auto rounded-lg border border-brand-border bg-brand-bgSubtle px-3 text-xs sm:text-sm text-brand-text focus:border-brand-primary focus:outline-none"
+                >
+                  <option value="all">Semua Status</option>
+                  <option value="true">Sudah Check-in</option>
+                  <option value="false">Belum Check-in</option>
+                </select>
+
+                <select
+                  aria-label="Filter kategori tamu"
+                  value={categoryFilter}
+                  onChange={(e) => {
+                    setCategoryFilter(e.target.value);
+                    setPage(1);
+                  }}
+                  className="h-9 w-full sm:w-auto rounded-lg border border-brand-border bg-brand-bgSubtle px-3 text-xs sm:text-sm text-brand-text focus:border-brand-primary focus:outline-none"
+                >
+                  <option value="">Semua Kategori</option>
+                  {(Object.keys(CATEGORY_CONFIG) as GuestCategory[]).map((cat) => (
+                    <option key={cat} value={cat}>
+                      {CATEGORY_CONFIG[cat].label}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  aria-label="Filter sumber registrasi"
+                  value={sourceFilter}
+                  onChange={(e) => {
+                    setSourceFilter(e.target.value);
+                    setPage(1);
+                  }}
+                  className="h-9 w-full sm:w-auto rounded-lg border border-brand-border bg-brand-bgSubtle px-3 text-xs sm:text-sm text-brand-text focus:border-brand-primary focus:outline-none"
+                >
+                  <option value="">Semua Sumber</option>
+                  {(Object.keys(SOURCE_CONFIG) as RegistrationSource[]).map((src) => (
+                    <option key={src} value={src}>
+                      {SOURCE_CONFIG[src].label}
+                    </option>
+                  ))}
+                </select>
+
+                {eventCfg?.enableSouvenir && (
+                  <select
+                    aria-label="Filter status souvenir"
+                    value={souvenirFilter}
+                    onChange={(e) => {
+                      setSouvenirFilter(e.target.value as 'all' | 'true' | 'false');
+                      setPage(1);
+                    }}
+                    className="h-9 w-full sm:w-auto rounded-lg border border-brand-border bg-brand-bgSubtle px-3 text-xs sm:text-sm text-brand-text focus:border-brand-primary focus:outline-none"
+                  >
+                    <option value="all">Semua Souvenir</option>
+                    <option value="true">Sudah Ambil</option>
+                    <option value="false">Belum Ambil</option>
+                  </select>
+                )}
+
+                {(statusFilter !== 'all' || categoryFilter || sourceFilter || souvenirFilter !== 'all' || q.trim()) && (
+                  <Button
+                    size="sm"
+                    variant="ghost"
+                    onClick={() => {
+                      setQ('');
+                      setStatusFilter('all');
+                      setCategoryFilter('');
+                      setSourceFilter('');
+                      setSouvenirFilter('all');
+                      setPage(1);
+                    }}
+                    className="text-brand-textMuted hover:text-brand-primary"
+                  >
+                    <X size={14} />
+                    Reset
+                  </Button>
+                )}
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center gap-2 xl:ml-auto">
+              <Link
+                href="/admin/guests/new"
+                className="inline-flex items-center rounded-lg bg-brand-primary/15 border border-brand-primary/35 px-3 py-1.5 text-xs sm:text-sm font-medium text-brand-primary hover:bg-brand-primary/25 transition-colors"
+              >
+                + Tambah
+              </Link>
+              <Button
+                size="sm"
+                variant={showDuplicatesOnly ? "primary" : "secondary"}
+                className={showDuplicatesOnly ? "bg-brand-danger hover:bg-brand-danger/80 text-white border-brand-danger" : ""}
                 onClick={() => {
-                  setQ('');
-                  setStatusFilter('all');
-                  setCategoryFilter('');
-                  setSourceFilter('');
-                  setSouvenirFilter('all');
+                  const newMode = !showDuplicatesOnly;
+                  setShowDuplicatesOnly(newMode);
                   setPage(1);
                 }}
-                className="text-brand-textMuted hover:text-brand-primary"
               >
-                <X size={14} />
-                Reset Filter
+                {showDuplicatesOnly ? "Kembali ke Semua Data" : "Cek Data Ganda"}
               </Button>
-            )}
+            </div>
           </div>
-        )}
 
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 text-sm">
-          <input
-            type="file"
-            accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            onChange={(e) => setImportFile(e.target.files?.[0] || null)}
-            className="w-full sm:w-auto max-w-full text-xs sm:text-sm"
-          />
-          <Button
-            size="sm"
-            variant="secondary"
-            disabled={!importFile || importing}
-            onClick={doImport}
-          >
-            {importing ? 'Mengimpor...' : 'Import Excel'}
-          </Button>
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={async () => {
-              try {
-                setError(null);
-                const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
-                const res = await fetch(`${apiBase()}/guests/template`, {
-                  headers: token ? { Authorization: `Bearer ${token}` } : undefined,
-                });
-                if (!res.ok) {
-                  if (res.status === 401) {
-                    throw new Error('Sesi telah berakhir. Silakan login kembali untuk mendownload template.');
+          {/* Row 2: Import & Export */}
+          <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-brand-border/60 text-sm">
+            <input
+              type="file"
+              accept=".xlsx,.xls,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+              onChange={(e) => setImportFile(e.target.files?.[0] || null)}
+              className="w-full sm:w-auto max-w-full text-xs text-brand-textMuted file:mr-2 file:rounded-lg file:border file:border-brand-border file:bg-brand-bgSubtle file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-brand-text hover:file:bg-white/[0.06]"
+            />
+            <Button
+              size="sm"
+              variant="secondary"
+              disabled={!importFile || importing}
+              onClick={doImport}
+            >
+              {importing ? 'Mengimpor...' : 'Import Excel'}
+            </Button>
+            <Button
+              size="sm"
+              variant="secondary"
+              onClick={async () => {
+                try {
+                  setError(null);
+                  const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
+                  const res = await fetch(`${apiBase()}/guests/template`, {
+                    headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+                  });
+                  if (!res.ok) {
+                    if (res.status === 401) {
+                      throw new Error('Sesi telah berakhir. Silakan login kembali untuk mendownload template.');
+                    }
+                    const contentType = res.headers.get('content-type');
+                    if (contentType?.includes('application/json')) {
+                      const errData = await res.json();
+                      throw new Error(errData.message || errData.error || 'Gagal mendownload template');
+                    }
+                    throw new Error(`Gagal mendownload template (HTTP ${res.status})`);
                   }
-                  // Try to parse JSON error from backend
-                  const contentType = res.headers.get('content-type');
-                  if (contentType?.includes('application/json')) {
-                    const errData = await res.json();
-                    throw new Error(errData.message || errData.error || 'Gagal mendownload template');
+
+                  const contentType = res.headers.get('content-type') || '';
+                  if (!contentType.includes('spreadsheet') && !contentType.includes('octet-stream')) {
+                    console.warn('[Download Template] Unexpected content-type:', contentType);
                   }
-                  throw new Error(`Gagal mendownload template (HTTP ${res.status})`);
-                }
 
-                // Verify response is actually an XLSX file
-                const contentType = res.headers.get('content-type') || '';
-                if (!contentType.includes('spreadsheet') && !contentType.includes('octet-stream')) {
-                  console.warn('[Download Template] Unexpected content-type:', contentType);
+                  const blob = await res.blob();
+                  const url = window.URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = 'template_import_tamu.xlsx';
+                  document.body.appendChild(a);
+                  a.click();
+                  a.remove();
+                  window.URL.revokeObjectURL(url);
+                } catch (e: any) {
+                  setError(e.message || 'Gagal mendownload template');
                 }
-
-                const blob = await res.blob();
-                const url = window.URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'template_import_tamu.xlsx';
-                document.body.appendChild(a);
-                a.click();
-                a.remove();
-                window.URL.revokeObjectURL(url);
-              } catch (e: any) {
-                setError(e.message || 'Gagal mendownload template');
-              }
-            }}
-          >
-            <Download size={14} className="mr-1" />
-            Download Template
-          </Button>
-          <Button
-            size="sm"
-            variant="secondary"
-            className="sm:ml-auto"
-            onClick={doExport}
-            disabled={exporting}
-            title="Export data tamu untuk import ulang"
-          >
-            {exporting ? 'Exporting...' : 'Export Data Tamu'}
-          </Button>
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={doExportFull}
-            disabled={exportingFull}
-            title="Export laporan lengkap event (termasuk check-in, souvenir, hadiah)"
-          >
-            {exportingFull ? 'Exporting...' : 'Export Laporan Event'}
-          </Button>
-          <Button
-            size="sm"
-            variant="secondary"
-            onClick={doExportPdf}
-            disabled={exportingPdf}
-          >
-            {exportingPdf ? 'Exporting...' : 'Export PDF'}
-          </Button>
+              }}
+            >
+              <Download size={14} className="mr-1" />
+              Download Template
+            </Button>
+            <div className="flex flex-wrap items-center gap-2 lg:ml-auto">
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={doExport}
+                disabled={exporting}
+                title="Export data tamu untuk import ulang"
+              >
+                {exporting ? 'Exporting...' : 'Export Data Tamu'}
+              </Button>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={doExportFull}
+                disabled={exportingFull}
+                title="Export laporan lengkap event (termasuk check-in, souvenir, hadiah)"
+              >
+                {exportingFull ? 'Exporting...' : 'Export Laporan Event'}
+              </Button>
+              <Button
+                size="sm"
+                variant="secondary"
+                onClick={doExportPdf}
+                disabled={exportingPdf}
+              >
+                {exportingPdf ? 'Exporting...' : 'Export PDF'}
+              </Button>
+            </div>
+          </div>
         </div>
 
         {/* Bulk Actions Bar */}

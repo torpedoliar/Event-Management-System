@@ -746,7 +746,10 @@ export function renderEventReportPdf(
   const pageCount = doc.bufferedPageRange().count;
   for (let i = 0; i < pageCount; i++) {
     doc.switchToPage(i);
-    const footY = doc.page.height - 26;
+    // Temporarily zero bottom margin so footer text below margin=30 never triggers PDFKit auto-addPage()
+    const prevBottomMargin = doc.page.margins.bottom;
+    doc.page.margins.bottom = 0;
+    const footY = doc.page.height - 24;
     doc.save();
     doc.moveTo(marginLeft, footY - 5).lineTo(marginLeft + pageWidth, footY - 5).stroke(PALETTE.border);
     doc.fontSize(7.5).font('Helvetica').fillColor(PALETTE.slateLight)
@@ -754,5 +757,6 @@ export function renderEventReportPdf(
     doc.fontSize(7.5).font('Helvetica-Bold').fillColor(PALETTE.slateMuted)
       .text(`Halaman ${i + 1} dari ${pageCount}`, marginLeft + pageWidth / 2, footY, { width: pageWidth / 2, align: 'right', lineBreak: false });
     doc.restore();
+    doc.page.margins.bottom = prevBottomMargin;
   }
 }

@@ -108,10 +108,47 @@ describe('Guest Executive Reports (ExcelJS & PDFKit)', () => {
       time: '09:00',
       location: 'Ballroom Utama',
     });
+    // Exact page count: 1 executive dashboard + 1 guest table + 1 prize winners + 1 souvenir distribution (no trailing blank pages)
+    expect(doc.bufferedPageRange().count).toBe(4);
     doc.end();
 
     const pdfBuf = await done;
     expect(pdfBuf.subarray(0, 5).toString('ascii')).toBe('%PDF-');
     expect(pdfBuf.length).toBeGreaterThan(2500);
+  });
+
+  it('does not append trailing blank pages when rendering multi-page guest list', async () => {
+    const manyGuests = Array.from({ length: 45 }, (_, i) => ({
+      ...sampleGuests[1],
+      id: `g-${i + 1}`,
+      queueNumber: i + 1,
+      guestId: `G${String(i + 1).padStart(3, '0')}`,
+      name: `Tamu Uji ${i + 1}`,
+      checkedIn: i % 2 === 0,
+      checkinCount: i % 2 === 0 ? 1 : 0,
+      checkedInAt: i % 2 === 0 ? '2026-12-07T02:15:00.000Z' : null,
+      checkedInByName: i % 2 === 0 ? 'Admin A' : null,
+    }));
+
+    const doc = new PDFDocument({ size: 'A4', layout: 'landscape', margin: 30, bufferPages: true });
+    const chunks: Buffer[] = [];
+    doc.on('data', (c: Buffer) => chunks.push(c));
+    const done = new Promise<Buffer>((resolve, reject) => {
+      doc.on('end', () => resolve(Buffer.concat(chunks)));
+      doc.on('error', reject);
+    });
+
+    renderEventReportPdf(doc, manyGuests, {
+      name: 'Gala Apresiasi 2026',
+      date: 'Senin, 7 Desember 2026',
+      time: '09:00',
+      location: 'Ballroom Utama',
+    });
+
+    // 1 dashboard page + ceil(45 / 19) = 3 guest table pages = 4 total pages
+    expect(doc.bufferedPageRange().count).toBe(4);
+    doc.end();
+    const pdfBuf = await done;
+    expect(pdfBuf.subarray(0, 5).toString('ascii')).toBe('%PDF-');
   });
 });
